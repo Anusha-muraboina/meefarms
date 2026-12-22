@@ -1,0 +1,761 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Booking Confirmed - {{ booking.booking_id }}
+{% endblock %}
+
+{% block content %}
+
+<section class="bg-slate-50 min-h-screen py-10 md:py-16 antialiased">
+
+    <div class="max-w-5xl mx-auto px-4">
+
+        <!-- =====================================================
+             MAIN CARD
+        ====================================================== -->
+        <div class="bg-white rounded-[2rem] shadow-xl border border-slate-100 overflow-hidden">
+
+            <!-- =================================================
+                 SUCCESS HEADER
+            ================================================== -->
+            <div class="bg-[#071B3B] text-white text-center py-12 px-6 relative overflow-hidden">
+
+                <!-- Decorative circles -->
+                <div class="absolute -top-20 -right-20 w-48 h-48 bg-emerald-500/10 rounded-full"></div>
+                <div class="absolute -bottom-24 -left-20 w-56 h-56 bg-blue-500/10 rounded-full"></div>
+
+                <div class="relative z-10">
+
+                    <!-- Success Icon -->
+                    <div class="w-20 h-20 mx-auto bg-orange-500 rounded-full flex items-center justify-center shadow-xl shadow-emerald-900/40">
+
+                        <i class="fa-solid fa-check text-white text-3xl"></i>
+
+                    </div>
+
+                    {% comment %} <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight mt-6">
+
+                        Booking Created!
+
+                    </h1> {% endcomment %}
+
+
+                    <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight mt-6">
+                        {% if booking.status == "pending" %}
+                            Booking Created!
+                        {% else %}
+                            Booking Confirmed!
+                        {% endif %}
+                    </h1>
+
+                    <p class="mt-3 text-slate-300 text-sm md:text-base max-w-xl mx-auto">
+
+                        Thank you for booking with us. Your farmhouse reservation has been successfully created.
+
+                    </p>
+
+                    <!-- Booking ID -->
+                    <div class="inline-flex items-center gap-2 mt-5 px-4 py-2 bg-white/10 border border-white/10 rounded-full">
+
+                        <i class="fa-solid fa-receipt text-emerald-400"></i>
+
+                        <span class="text-sm text-slate-300">
+                            Booking ID:
+                        </span>
+
+                        <strong class="font-mono text-white">
+                            {{ booking.booking_id }}
+                        </strong>
+
+                    </div>
+
+                    <!-- Countdown -->
+                    <div class="inline-flex items-center gap-2 mt-4 px-4 py-2 bg-white/10 rounded-full text-xs text-slate-200">
+
+                        <i class="fa-regular fa-clock"></i>
+
+                        <span>
+                            Redirecting home in
+                            <strong
+                                id="redirectTimer"
+                                class="text-emerald-400 font-mono"
+                            >
+                                02:00
+                            </strong>
+                        </span>
+
+                    </div>
+                </div>
+            </div>
+        {% comment %} <div class="mt-4 rounded-lg border-l-4 border-amber-500 bg-amber-50 px-4 py-3">
+            <p class="text-sm leading-6 text-amber-800">
+                <span class="font-semibold">Note:</span>
+                Your booking is not confirmed yet. Our team will contact you shortly
+                to check availability and confirm your booking.
+            </p>
+        </div> {% endcomment %}
+
+
+        {% if booking.payment_status == "pending" %}
+        <div class="mt-4 rounded-lg border-l-4 border-amber-500 bg-amber-50 px-4 py-3">
+            <p class="text-sm leading-6 text-amber-800">
+                <span class="font-semibold">Note:</span>
+                Your payment is pending. Your booking is not confirmed yet.
+                Our team will contact you shortly to check availability
+                and confirm your booking.
+            </p>
+        </div>
+        {% endif %}
+        <!-- =================================================
+                CONTENT
+        ================================================== -->
+            <div class="p-5 md:p-10 space-y-8">
+                <!-- =================================================
+                     BOOKING + PAYMENT STATUS
+                ================================================== -->
+                <div class="grid md:grid-cols-2 gap-6">
+                    <!-- BOOKING DETAILS -->
+                    <div class="bg-slate-50 rounded-2xl p-5 md:p-6 border border-slate-100">
+                        <h2 class="text-lg font-bold text-slate-900 mb-5 flex items-center gap-2">
+                            <i class="fa-solid fa-calendar-check text-emerald-600"></i>
+                            Booking Details
+                        </h2>
+                        <div class="space-y-4 text-sm">
+                            <!-- Booking ID -->
+                            <div class="flex justify-between gap-4 pb-3 border-b border-slate-200">
+
+                                <span class="text-slate-500">
+                                    Booking ID
+                                </span>
+
+                                <span class="font-mono font-bold text-slate-900 text-right">
+                                    #{{ booking.booking_id }}
+                                </span>
+
+                            </div>
+
+
+                            <!-- Status -->
+                            <div class="flex justify-between items-center pb-3 border-b border-slate-200">
+
+                                <span class="text-slate-500">
+                                    Booking Status
+                                </span>
+
+                                {% if booking.status == "confirmed" %}
+
+                                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+
+                                        <span class="w-1.5 h-1.5 bg-emerald-500 rounded-full"></span>
+
+                                        Confirmed
+
+                                    </span>
+
+                                {% elif booking.status == "pending" %}
+
+                                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200">
+
+                                        <span class="w-1.5 h-1.5 bg-amber-500 rounded-full"></span>
+
+                                        Pending
+
+                                    </span>
+
+                                {% elif booking.status == "cancelled" %}
+
+                                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-red-50 text-red-700 border border-red-200">
+
+                                        Cancelled
+
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-blue-50 text-blue-700 border border-blue-200">
+
+                                        {{ booking.status|title }}
+
+                                    </span>
+
+                                {% endif %}
+
+                            </div>
+
+
+                            <!-- Check In -->
+                            <div class="flex justify-between gap-4 pb-3 border-b border-slate-200">
+
+                                <span class="text-slate-500">
+                                    Check-in
+                                </span>
+
+                                <span class="font-semibold text-slate-900 text-right">
+                                    {{ booking.check_in|date:"d M Y" }}
+                                </span>
+
+                            </div>
+
+
+                            <!-- Check Out -->
+                            <div class="flex justify-between gap-4 pb-3 border-b border-slate-200">
+
+                                <span class="text-slate-500">
+                                    Check-out
+                                </span>
+
+                                <span class="font-semibold text-slate-900 text-right">
+                                    {{ booking.check_out|date:"d M Y" }}
+                                </span>
+
+                            </div>
+
+
+                            <!-- Nights -->
+                            <div class="flex justify-between gap-4">
+
+                                <span class="text-slate-500">
+                                    Duration
+                                </span>
+
+                                <span class="font-semibold text-slate-900">
+
+                                    {{ booking.nights }}
+                                    {% if booking.nights == 1 %}
+                                        Night
+                                    {% else %}
+                                        Nights
+                                    {% endif %}
+
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- PAYMENT STATUS -->
+                    <div class="bg-slate-50 rounded-2xl p-5 md:p-6 border border-slate-100">
+
+                        <h2 class="text-lg font-bold text-slate-900 mb-5 flex items-center gap-2">
+
+                            <i class="fa-solid fa-credit-card text-emerald-600"></i>
+
+                            Payment Status
+
+                        </h2>
+
+
+                        <div class="space-y-4 text-sm">
+
+
+                            <!-- Payment Method -->
+                            <div class="flex justify-between gap-4 pb-3 border-b border-slate-200">
+
+                                <span class="text-slate-500">
+                                    Payment Method
+                                </span>
+
+                                <span class="font-semibold text-slate-900 text-right">
+
+                                    {% if booking.payment_method == "farmhouse" %}
+
+                                        Pay at Farmhouse
+
+                                    {% elif booking.payment_method == "partial_razorpay" %}
+
+                                        30% Advance
+
+                                    {% elif booking.payment_method == "full_razorpay" %}
+
+                                        Full Online Payment
+
+                                    {% else %}
+
+                                        {{ booking.payment_method|title }}
+
+                                    {% endif %}
+
+                                </span>
+
+                            </div>
+
+
+                            <!-- Payment Status -->
+                            <div class="flex justify-between gap-4 pb-3 border-b border-slate-200">
+
+                                <span class="text-slate-500">
+                                    Payment Status
+                                </span>
+
+                                {% if booking.payment_status == "paid" %}
+
+                                    <span class="text-emerald-600 font-bold">
+                                        Paid
+                                    </span>
+
+                                {% elif booking.payment_status == "partial" %}
+
+                                    <span class="text-amber-600 font-bold">
+                                        Partial Paid
+                                    </span>
+
+                                {% elif booking.payment_status == "failed" %}
+
+                                    <span class="text-red-600 font-bold">
+                                        Failed
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="text-slate-600 font-bold">
+                                        Pending
+                                    </span>
+
+                                {% endif %}
+
+                            </div>
+
+
+                            <!-- Total -->
+                            <div class="flex justify-between gap-4 pb-3 border-b border-slate-200">
+
+                                <span class="text-slate-500">
+                                    Total Amount
+                                </span>
+
+                                <span class="font-bold text-slate-900 text-lg">
+                                    ₹{{ booking.total_amount|floatformat:2 }}
+                                </span>
+
+                            </div>
+
+
+                            <!-- Paid -->
+                            <div class="flex justify-between gap-4">
+
+                                <span class="text-slate-500">
+                                    Amount Paid
+                                </span>
+
+                                <span class="font-bold text-emerald-600">
+
+                                    ₹{{ booking.advance_amount|floatformat:2 }}
+
+                                </span>
+
+                            </div>
+
+
+                            <!-- Remaining -->
+                            <div class="flex justify-between gap-4">
+
+                                <span class="text-slate-500">
+                                    Balance Due
+                                </span>
+
+                                <span class="font-bold text-amber-600">
+
+                                    ₹{{ booking.remaining_amount|floatformat:2 }}
+
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     FARMHOUSE
+                ================================================== -->
+
+                <div>
+
+                    <h2 class="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
+
+                        <i class="fa-solid fa-house text-emerald-600"></i>
+
+                        Farmhouse Details
+
+                    </h2>
+
+
+                    <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+
+                        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-5">
+
+
+                            <div>
+
+                                <h3 class="text-xl md:text-2xl font-bold text-slate-900">
+
+                                    {{ booking.farmhouse.name }}
+
+                                </h3>
+
+
+                                {% if booking.farmhouse.location %}
+
+                                    <p class="text-slate-500 text-sm mt-2 flex items-center gap-2">
+
+                                        <i class="fa-solid fa-location-dot text-red-500"></i>
+
+                                        {{ booking.farmhouse.location }}
+
+                                    </p>
+
+                                {% endif %}
+
+                            </div>
+
+
+                            <div class="inline-flex items-center gap-2 px-4 py-2 bg-emerald-50 text-emerald-700 rounded-xl text-sm font-semibold self-start">
+
+                                <i class="fa-solid fa-calendar-check"></i>
+
+                                Reservation Confirmed
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     PAYMENT BREAKDOWN
+                ================================================== -->
+
+                <div>
+
+                    <h2 class="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
+
+                        <i class="fa-solid fa-receipt text-emerald-600"></i>
+
+                        Payment Breakdown
+
+                    </h2>
+
+
+                    <div class="bg-white border border-slate-200 rounded-2xl p-5 md:p-6 shadow-sm">
+
+
+                        <div class="space-y-4 text-sm">
+
+
+                            <!-- Subtotal -->
+                            <div class="flex justify-between">
+
+                                <span class="text-slate-500">
+                                    Subtotal
+                                </span>
+
+                                <span class="font-medium text-slate-900">
+
+                                    ₹{{ booking.sub_total|floatformat:2 }}
+
+                                </span>
+
+                            </div>
+
+
+                            <!-- Discount -->
+                            {% if booking.disc_price and booking.disc_price > 0 %}
+
+                            <div class="flex justify-between text-emerald-600">
+
+                                <span>
+                                    Discount
+                                </span>
+
+                                <span class="font-semibold">
+
+                                    - ₹{{ booking.disc_price|floatformat:2 }}
+
+                                </span>
+
+                            </div>
+
+                            {% endif %}
+
+
+                            <!-- Tax -->
+                            {% if booking.tax_price and booking.tax_price > 0 %}
+
+                            <div class="flex justify-between">
+
+                                <span class="text-slate-500">
+                                    Tax & Service Fee
+                                </span>
+
+                                <span class="font-medium text-slate-900">
+
+                                    ₹{{ booking.tax_price|floatformat:2 }}
+
+                                </span>
+
+                            </div>
+
+                            {% endif %}
+
+
+                            <!-- Total -->
+                            <div class="border-t border-slate-200 pt-4 flex justify-between items-center">
+
+                                <span class="font-bold text-slate-900 text-base">
+                                    Total Amount
+                                </span>
+
+                                <span class="font-extrabold text-slate-900 text-xl">
+
+                                    ₹{{ booking.total_amount|floatformat:2 }}
+
+                                </span>
+
+                            </div>
+
+
+                            <!-- Paid / Balance -->
+                            <div class="bg-slate-50 rounded-xl p-4 border border-slate-100 space-y-3">
+
+
+                                <div class="flex justify-between">
+
+                                    <span class="text-emerald-700 font-semibold">
+                                        Amount Paid
+                                    </span>
+
+                                    <span class="text-emerald-700 font-bold">
+
+                                        ₹{{ booking.advance_amount|floatformat:2 }}
+
+                                    </span>
+
+                                </div>
+
+
+                                <div class="flex justify-between">
+
+                                    <span class="text-amber-700 font-semibold">
+                                        Balance Due
+                                    </span>
+
+                                    <span class="text-amber-700 font-bold">
+
+                                        ₹{{ booking.remaining_amount|floatformat:2 }}
+
+                                    </span>
+
+                                </div>
+
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     IMPORTANT MESSAGE
+                ================================================== -->
+
+                <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-5">
+
+                    <div class="flex gap-4">
+
+                        <div class="flex-shrink-0">
+
+                            <div class="w-10 h-10 bg-emerald-100 rounded-full flex items-center justify-center">
+
+                                <i class="fa-solid fa-circle-info text-emerald-600"></i>
+
+                            </div>
+
+                        </div>
+
+
+                        <div>
+
+                            <h3 class="font-bold text-emerald-900">
+
+                                Booking Successfully Received
+
+                            </h3>
+
+                            <p class="text-sm text-emerald-800 mt-1 leading-relaxed">
+
+                                Please keep your booking ID
+                                <strong>{{ booking.booking_id }}</strong>
+                                for future reference.
+
+                                {% if booking.payment_method == "farmhouse" %}
+
+                                    The remaining amount can be paid at the farmhouse.
+
+                                {% elif booking.payment_method == "partial_razorpay" %}
+
+                                    Your advance payment has been recorded. The remaining amount is payable at the farmhouse.
+
+                                {% else %}
+
+                                    Your online payment has been successfully processed.
+
+                                {% endif %}
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =================================================
+                     ACTIONS
+                ================================================== -->
+
+                <div class="grid sm:grid-cols-2 gap-4 pt-2">
+
+
+                    <!-- Home -->
+                    <a
+                        href="/"
+                        class="w-full bg-[#071B3B] hover:bg-blue-900 text-white font-bold py-4 rounded-2xl text-sm transition shadow-md flex items-center justify-center gap-2"
+                    >
+
+                        <i class="fa-solid fa-house text-xs"></i>
+
+                        Return to Homepage
+
+                    </a>
+
+
+                    <!-- My Bookings -->
+                    {% if request.user.is_authenticated %}
+
+                    <a
+                        href="/booking/my-bookings/"
+                        class="w-full bg-white hover:bg-slate-50 text-[#071B3B] font-bold py-4 rounded-2xl text-sm transition border border-slate-200 flex items-center justify-center gap-2"
+                    >
+
+                        <i class="fa-solid fa-calendar-days text-xs"></i>
+
+                        My Bookings
+
+                    </a>
+
+                    {% else %}
+
+                    <a
+                        href="/"
+                        class="w-full bg-white hover:bg-slate-50 text-[#071B3B] font-bold py-4 rounded-2xl text-sm transition border border-slate-200 flex items-center justify-center gap-2"
+                    >
+
+                        <i class="fa-solid fa-arrow-left text-xs"></i>
+
+                        Continue Browsing
+
+                    </a>
+
+                    {% endif %}
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     AUTO REDIRECT
+========================================================== -->
+
+<script>
+
+document.addEventListener(
+    "DOMContentLoaded",
+    function () {
+
+        /* Clear booking draft */
+        localStorage.removeItem("bookingDraft");
+        localStorage.removeItem("bookingExpiry");
+        localStorage.removeItem("bookingSeconds");
+
+
+        /* 2 minutes */
+        let totalSeconds = 120;
+
+
+        const timerElement =
+            document.getElementById(
+                "redirectTimer"
+            );
+
+
+        const countdownInterval =
+            setInterval(
+                function () {
+
+                    totalSeconds--;
+
+
+                    const minutes =
+                        Math.floor(
+                            totalSeconds / 60
+                        );
+
+
+                    const seconds =
+                        totalSeconds % 60;
+
+
+                    if (timerElement) {
+
+                        timerElement.innerText =
+                            `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
+
+                    }
+
+
+                    if (totalSeconds <= 0) {
+
+                        clearInterval(
+                            countdownInterval
+                        );
+
+                        window.location.href = "/";
+
+                    }
+
+                },
+                1000
+            );
+
+    }
+);
+
+</script>
+
+{% endblock %}

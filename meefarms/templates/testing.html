@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="INDEX,FOLLOW" />
+  <title>Sunlit Farm Stay | Luxury Farmhouse Near Hyderabad</title>
+  <meta
+    name="description"
+    content="Experience Sunlit Farm Stay, a luxury farmhouse in Maheshwaram near Hyderabad. Enjoy a swimming pool, campfire, barbecue, indoor and outdoor games, spacious gathering areas and memorable stays with family and friends."
+  />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Font Awesome & Phosphor Icons -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+  />
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css"
+  />
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forest: {
+              50: "#f1f7f1",
+              100: "#d9f8d3",
+              500: "#2e6b3f",
+              600: "#1f5330",
+              700: "#173d24",
+              900: "#0d2415",
+            },
+            gold: {
+              100: "#fffadb",
+              400: "#e6b84c",
+              500: "#c8962e",
+              600: "#a6791e",
+            },
+          },
+          fontFamily: {
+            heading: ['"Cormorant Garamond"', "Georgia", "serif"],
+            body: ['"Plus Jakarta Sans"', "system-ui", "sans-serif"],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Custom CSS -->
+  <style>
+    @keyframes marqueeScroll {
+      0% {
+        transform: translateX(0);
+      }
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 28s linear infinite;
+    }
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    @keyframes pulseRing {
+      0% {
+        box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.55);
+      }
+      70% {
+        box-shadow: 0 0 0 14px rgba(37, 211, 102, 0);
+      }
+      100% {
+        box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+      }
+    }
+    .wa-pulse {
+      animation: pulseRing 2.2s infinite;
+    }
+
+    #bookingForm.active {
+      display: flex;
+    }
+  </style>
+</head>
+
+<body class="font-body text-neutral-800 bg-white antialiased overflow-x-hidden">
+  <!-- Mobile Drawer Overlay -->
+  <div
+    id="mobileOverlay"
+    class="fixed inset-0 bg-black/50 z-40 hidden lg:hidden transition-opacity"
+    onclick="closeMobileMenu()"
+  ></div>
+
+  <!-- Mobile Navigation Drawer -->
+  <aside
+    id="mobileMenu"
+    class="fixed top-0 left-0 h-full w-72 bg-forest-900 text-white z-50 transform -translate-x-full transition-transform duration-300 lg:hidden flex flex-col p-6 shadow-2xl"
+  >
+    <div class="flex items-center justify-between mb-8">
+      <a href="#home" class="flex items-center gap-2.5">
+        <span class="w-9 h-9 rounded-full bg-gold-500 text-forest-900 flex items-center justify-center font-bold">
+          <i class="fa-solid fa-sun"></i>
+        </span>
+        <span class="font-heading text-2xl font-bold tracking-wide text-white">Sunlit</span>
+      </a>
+      <button
+        type="button"
+        onclick="closeMobileMenu()"
+        aria-label="Close menu"
+        class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition"
+      >
+        <i class="ph ph-x text-lg"></i>
+      </button>
+    </div>
+
+    <ul class="flex flex-col gap-2 text-base font-medium">
+      <li><a href="#home" onclick="closeMobileMenu()" class="block py-2.5 px-3 rounded-lg hover:bg-white/10 transition">Home</a></li>
+      <li><a href="#about" onclick="closeMobileMenu()" class="block py-2.5 px-3 rounded-lg hover:bg-white/10 transition">About Us</a></li>
+      <li><a href="#farmhouses" onclick="closeMobileMenu()" class="block py-2.5 px-3 rounded-lg hover:bg-white/10 transition">Farmhouses</a></li>
+      <li><a href="#highlights" onclick="closeMobileMenu()" class="block py-2.5 px-3 rounded-lg hover:bg-white/10 transition">Highlights</a></li>
+      <li><a href="#amenities" onclick="closeMobileMenu()" class="block py-2.5 px-3 rounded-lg hover:bg-white/10 transition">Amenities</a></li>
+      <li><a href="#review" onclick="closeMobileMenu()" class="block py-2.5 px-3 rounded-lg hover:bg-white/10 transition">Reviews</a></li>
+      <li><a href="#location" onclick="closeMobileMenu()" class="block py-2.5 px-3 rounded-lg hover:bg-white/10 transition">Location</a></li>
+      <li><a href="#contact" onclick="closeMobileMenu()" class="block py-2.5 px-3 rounded-lg hover:bg-white/10 transition">Contact</a></li>
+    </ul>
+
+    <div class="mt-auto pt-6 border-t border-white/15">
+      <button
+        onclick="closeMobileMenu(); openForm();"
+        class="w-full py-3.5 bg-gold-500 hover:bg-gold-400 text-forest-900 font-semibold rounded-lg transition"
+      >
+        BOOKING NOW
+      </button>
+    </div>
+  </aside>
+
+  <!-- Desktop Header -->
+  <header
+    id="siteHeader"
+    class="fixed top-0 inset-x-0 z-30 transition-all duration-300 bg-gradient-to-b from-black/70 to-transparent"
+  >
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <nav class="flex items-center justify-between h-20">
+        <!-- Brand Logo -->
+        <a href="#home" class="flex items-center gap-2.5 shrink-0">
+          <span class="w-10 h-10 rounded-full bg-gold-500 text-forest-900 flex items-center justify-center text-lg shadow">
+            <i class="fa-solid fa-sun"></i>
+          </span>
+          <div class="leading-none">
+            <span class="font-heading text-2xl font-bold text-white block">Sunlit</span>
+            <span class="text-[10px] tracking-[0.25em] uppercase text-gold-400">Farm Stay</span>
+          </div>
+        </a>
+
+        <!-- Desktop Links -->
+        <ul class="hidden lg:flex items-center gap-7 text-sm font-medium text-white/95">
+          <li><a href="#home" class="hover:text-gold-400 transition">Home</a></li>
+          <li><a href="#about" class="hover:text-gold-400 transition">About Us</a></li>
+          <li><a href="#farmhouses" class="hover:text-gold-400 transition">Farmhouses</a></li>
+          <li><a href="#highlights" class="hover:text-gold-400 transition">Highlights</a></li>
+          <li><a href="#amenities" class="hover:text-gold-400 transition">Amenities</a></li>
+          <li><a href="#review" class="hover:text-gold-400 transition">Reviews</a></li>
+          <li><a href="#location" class="hover:text-gold-400 transition">Location</a></li>
+          <li><a href="#contact" class="hover:text-gold-400 transition">Contact</a></li>
+        </ul>
+
+        <!-- CTA + Mobile Toggle -->
+        <div class="flex items-center gap-3">
+          <button
+            onclick="openForm()"
+            class="hidden sm:inline-flex items-center gap-2 bg-white text-forest-900 hover:bg-gold-400 font-semibold text-xs tracking-wider uppercase px-6 py-3 rounded-lg shadow transition"
+          >
+            Booking Now
+          </button>
+          <button
+            type="button"
+            onclick="openMobileMenu()"
+            aria-label="Open menu"
+            class="lg:hidden text-white p-2 text-2xl"
+          >
+            <i class="ph ph-list"></i>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- WhatsApp Floating Button -->
+  <a
+    href="https://api.whatsapp.com/send?phone=918695667788&text=Hello,%20I%E2%80%99m%20looking%20to%20book%20a%20stay.%20Please%20share%20the%20details%20and%20availability%3F"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Chat on WhatsApp"
+    class="wa-pulse fixed bottom-6 right-6 z-40 w-14 h-14 rounded-full bg-[#25D366] hover:bg-[#1ebe5d] text-white flex items-center justify-center text-3xl shadow-xl transition-transform hover:scale-110"
+  >
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+  <!-- Booking Modal Popup -->
+  <div
+    id="bookingForm"
+    onclick="closeOutside(event)"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4 overflow-y-auto"
+  >
+    <div class="relative w-full max-w-xl bg-white rounded-2xl shadow-2xl p-6 sm:p-8 my-auto">
+      <button
+        type="button"
+        onclick="closeForm()"
+        aria-label="Close modal"
+        class="absolute top-4 right-4 w-9 h-9 rounded-full bg-neutral-100 hover:bg-neutral-200 flex items-center justify-center text-neutral-700 transition"
+      >
+        <i class="ph ph-x text-lg"></i>
+      </button>
+
+      <div class="mb-6">
+        <h2 class="font-heading text-3xl font-bold text-forest-900">Reserve Your Farm Stay</h2>
+        <p id="selectedFarmLabel" class="text-sm text-neutral-500 mt-1">
+          Share your details with us and our team will contact you shortly.
+        </p>
+      </div>
+
+      <form onsubmit="sendToWhatsApp(event)" class="space-y-4">
+        <input type="hidden" name="farmhouse" id="modalFarmhouseInput" value="" />
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-neutral-700 mb-1.5">Name *</label>
+            <input
+              type="text"
+              name="name"
+              required
+              placeholder="Enter your full name"
+              class="w-full rounded-lg border border-neutral-300 px-3.5 py-2.5 text-sm focus:border-forest-600 focus:ring-2 focus:ring-forest-600/20 outline-none"
+            />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-neutral-700 mb-1.5">Mobile Number *</label>
+            <input
+              type="tel"
+              name="phone"
+              required
+              maxlength="10"
+              pattern="[0-9]{10}"
+              inputmode="numeric"
+              oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0,10);"
+              placeholder="10-digit mobile number"
+              class="w-full rounded-lg border border-neutral-300 px-3.5 py-2.5 text-sm focus:border-forest-600 focus:ring-2 focus:ring-forest-600/20 outline-none"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-neutral-700 mb-1.5">Email Address *</label>
+          <input
+            type="email"
+            name="email"
+            required
+            placeholder="Enter your email address"
+            class="w-full rounded-lg border border-neutral-300 px-3.5 py-2.5 text-sm focus:border-forest-600 focus:ring-2 focus:ring-forest-600/20 outline-none"
+          />
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-neutral-700 mb-1.5">Check In *</label>
+            <input
+              type="date"
+              name="checkin"
+              required
+              onclick="this.showPicker && this.showPicker()"
+              class="w-full rounded-lg border border-neutral-300 px-3.5 py-2.5 text-sm focus:border-forest-600 focus:ring-2 focus:ring-forest-600/20 outline-none"
+            />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-neutral-700 mb-1.5">Check Out *</label>
+            <input
+              type="date"
+              name="checkout"
+              required
+              onclick="this.showPicker && this.showPicker()"
+              class="w-full rounded-lg border border-neutral-300 px-3.5 py-2.5 text-sm focus:border-forest-600 focus:ring-2 focus:ring-forest-600/20 outline-none"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-neutral-700 mb-1.5">Booking Type</label>
+          <select
+            name="booking_type"
+            class="w-full rounded-lg border border-neutral-300 px-3.5 py-2.5 text-sm bg-white focus:border-forest-600 focus:ring-2 focus:ring-forest-600/20 outline-none"
+          >
+            <option value="">Select option</option>
+            <option value="Party">Party</option>
+            <option value="Wedding">Wedding</option>
+            <option value="Day Outing">Day Outing</option>
+            <option value="Event/Photoshoot">Event / Photoshoot</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-neutral-700 mb-1.5">Message *</label>
+          <textarea
+            name="message"
+            required
+            rows="3"
+            placeholder="Tell us about your stay, occasion, or any special requests..."
+            class="w-full rounded-lg border border-neutral-300 px-3.5 py-2.5 text-sm focus:border-forest-600 focus:ring-2 focus:ring-forest-600/20 outline-none resize-none"
+          ></textarea>
+        </div>
+
+        <button
+          type="submit"
+          class="w-full py-3.5 bg-forest-600 hover:bg-forest-700 text-white font-semibold text-sm tracking-wider uppercase rounded-lg shadow-lg transition"
+        >
+          Confirm Booking on WhatsApp
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Hero Section -->
+  <section id="home" class="relative w-full min-h-[85vh] flex flex-col justify-end bg-forest-900">
+    <!-- Desktop Banner -->
+    <img
+      src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1920&q=80"
+      alt="Sunlit Farm Stay Luxury Farmhouse"
+      class="hidden md:block absolute inset-0 w-full h-full object-cover"
+    />
+    <!-- Mobile Banner -->
+    <img
+      src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=900&q=80"
+      alt="Sunlit Farm Stay Mobile Banner"
+      class="block md:hidden absolute inset-0 w-full h-full object-cover"
+    />
+    <!-- Gradient Overlay -->
+    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/35"></div>
+
+    <!-- Hero Quick Booking Bar -->
+    <div class="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pb-10 pt-28">
+      <div class="bg-forest-900/85 backdrop-blur-md border border-white/15 rounded-2xl p-5 sm:p-6 shadow-2xl">
+        <form
+          onsubmit="sendToWhatsApp(event)"
+          class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-4 items-end"
+        >
+          <div>
+            <label class="flex items-center gap-2 text-xs text-white/80 mb-1.5">
+              <i class="ph ph-user text-gold-400"></i> Name
+            </label>
+            <input
+              type="text"
+              name="name"
+              required
+              placeholder="Enter name"
+              class="w-full bg-white/10 border border-white/20 rounded-lg px-3 py-2.5 text-sm text-white placeholder-white/50 focus:border-gold-400 outline-none"
+            />
+          </div>
+
+          <div>
+            <label class="flex items-center gap-2 text-xs text-white/80 mb-1.5">
+              <i class="ph ph-phone text-gold-400"></i> Number
+            </label>
+            <input
+              type="tel"
+              name="phone"
+              required
+              maxlength="10"
+              pattern="[0-9]{10}"
+              inputmode="numeric"
+              oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0,10);"
+              placeholder="Enter number"
+              class="w-full bg-white/10 border border-white/20 rounded-lg px-3 py-2.5 text-sm text-white placeholder-white/50 focus:border-gold-400 outline-none"
+            />
+          </div>
+
+          <div>
+            <label class="flex items-center gap-2 text-xs text-white/80 mb-1.5">
+              <i class="ph ph-envelope text-gold-400"></i> Email
+            </label>
+            <input
+              type="email"
+              name="email"
+              required
+              placeholder="Enter email"
+              class="w-full bg-white/10 border border-white/20 rounded-lg px-3 py-2.5 text-sm text-white placeholder-white/50 focus:border-gold-400 outline-none"
+            />
+          </div>
+
+          <div>
+            <label class="flex items-center gap-2 text-xs text-white/80 mb-1.5">
+              <i class="ph ph-calendar text-gold-400"></i> Check In
+            </label>
+            <input
+              type="date"
+              name="checkin"
+              required
+              onclick="this.showPicker && this.showPicker()"
+              class="w-full bg-white/10 border border-white/20 rounded-lg px-3 py-2.5 text-sm text-white [color-scheme:dark] focus:border-gold-400 outline-none"
+            />
+          </div>
+
+          <div>
+            <label class="flex items-center gap-2 text-xs text-white/80 mb-1.5">
+              <i class="ph ph-calendar text-gold-400"></i> Check Out
+            </label>
+            <input
+              type="date"
+              name="checkout"
+              required
+              onclick="this.showPicker && this.showPicker()"
+              class="w-full bg-white/10 border border-white/20 rounded-lg px-3 py-2.5 text-sm text-white [color-scheme:dark] focus:border-gold-400 outline-none"
+            />
+          </div>
+
+          <div>
+            <label class="flex items-center gap-2 text-xs text-white/80 mb-1.5">
+              <i class="ph ph-sparkle text-gold-400"></i> Option
+            </label>
+            <select
+              name="booking_type"
+              required
+              class="w-full bg-white/10 border border-white/20 rounded-lg px-3 py-2.5 text-sm text-white focus:border-gold-400 outline-none"
+            >
+              <option value="" class="text-neutral-900">Select option</option>
+              <option value="Party" class="text-neutral-900">Party</option>
+              <option value="Wedding" class="text-neutral-900">Wedding</option>
+              <option value="Day Outing" class="text-neutral-900">Day Outing</option>
+              <option value="Event/Photoshoot" class="text-neutral-900">Event / Photoshoot</option>
+              <option value="Other" class="text-neutral-900">Other</option>
+            </select>
+          </div>
+
+          <div>
+            <button
+              type="submit"
+              class="w-full py-2.5 px-4 bg-gold-500 hover:bg-gold-400 text-forest-900 font-bold text-xs tracking-wider uppercase rounded-lg transition shadow-lg h-[42px]"
+            >
+              Confirm Booking
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="py-20 lg:py-28 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-10 mb-14">
+        <div class="max-w-3xl">
+          <p class="text-sm font-semibold uppercase tracking-[0.2em] text-forest-600 mb-3">
+            Best Farmhouse In Hyderabad
+          </p>
+          <h1 class="font-heading text-4xl sm:text-5xl lg:text-6xl font-semibold text-neutral-900 leading-tight">
+            Welcome To Sunlit Farm Stay, The Ideal Farmhouse Retreat To Relax, Reconnect With Nature, And Enjoy Peaceful Moments.
+          </h1>
+        </div>
+        <button
+          onclick="openForm()"
+          class="shrink-0 w-36 h-36 sm:w-44 sm:h-44 rounded-full bg-forest-600 hover:bg-forest-700 text-white font-semibold text-sm flex flex-col items-center justify-center gap-1 shadow-xl transition-transform hover:scale-105 text-center p-4"
+        >
+          <i class="ph ph-arrow-up-right text-2xl"></i>
+          <span>BOOK YOUR<br />STAY</span>
+        </button>
+      </div>
+
+      <p class="text-lg text-neutral-600 max-w-2xl lg:ml-[25%] mb-14 leading-relaxed">
+        Sunlit Farm Stay is a peaceful retreat where nature, comfort, and warm hospitality come together to create unforgettable guest experiences.
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="overflow-hidden rounded-2xl shadow-md">
+          <img
+            src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=800&q=80"
+            alt="Sunlit Farm Stay Exterior"
+            class="w-full h-80 object-cover hover:scale-105 transition duration-500"
+          />
+        </div>
+        <div class="overflow-hidden rounded-2xl shadow-md md:-translate-y-4">
+          <img
+            src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=800&q=80"
+            alt="Sunlit Farm Stay Poolside"
+            class="w-full h-80 md:h-96 object-cover hover:scale-105 transition duration-500"
+          />
+        </div>
+        <div class="overflow-hidden rounded-2xl shadow-md">
+          <img
+            src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=800&q=80"
+            alt="Sunlit Farm Stay Garden View"
+            class="w-full h-80 object-cover hover:scale-105 transition duration-500"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 Farmhouse Listings Section -->
+  <section id="farmhouses" class="py-20 lg:py-24 bg-neutral-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+        <div class="max-w-2xl">
+          <p class="text-sm font-semibold uppercase tracking-[0.2em] text-forest-600 mb-3">
+            Our Signature Stays
+          </p>
+          <h2 class="font-heading text-4xl sm:text-5xl font-semibold text-neutral-900">
+            Explore Our Handpicked Farmhouses
+          </h2>
+        </div>
+        <p class="text-neutral-600 max-w-md text-sm sm:text-base">
+          Choose the perfect private farmhouse for family get-togethers, weekend escapes, birthday parties, and intimate celebrations near Hyderabad.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Listing 1 -->
+        <article class="group bg-white rounded-3xl overflow-hidden shadow-md hover:shadow-2xl border border-neutral-100 transition-all duration-300 flex flex-col">
+          <div class="relative h-64 overflow-hidden">
+            <img
+              src="https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=900&q=80"
+              alt="Sunlit Meadow Villa"
+              class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent"></div>
+            <span class="absolute top-4 left-4 bg-forest-600 text-white text-xs font-semibold uppercase tracking-wider px-3.5 py-1.5 rounded-full shadow">
+              Most Popular
+            </span>
+            <span class="absolute top-4 right-4 bg-white/95 backdrop-blur-sm text-neutral-900 text-xs font-bold px-2.5 py-1 rounded-full flex items-center gap-1 shadow">
+              <i class="ph-fill ph-star text-gold-500"></i> 4.9
+            </span>
+            <p class="absolute bottom-3.5 left-4 text-white text-xs font-medium flex items-center gap-1.5">
+              <i class="ph-fill ph-map-pin text-gold-400"></i> Maheshwaram, Hyderabad
+            </p>
+          </div>
+
+          <div class="p-6 sm:p-7 flex flex-col flex-1">
+            <h3 class="font-heading text-3xl font-semibold text-neutral-900 mb-2">
+              Sunlit Meadow Villa
+            </h3>
+            <p class="text-sm text-neutral-600 mb-5 line-clamp-2">
+              A lush green retreat featuring a private swimming pool, outdoor kitchen, bonfire deck, and wide lawn for family celebrations.
+            </p>
+
+
+            <!-- Feature Tags -->
+     
+
+            <!-- Price & CTA -->
+            <div class="mt-auto pt-5 border-t border-neutral-100 flex items-center justify-between gap-4">
+              <div>
+                <p class="text-[11px] uppercase tracking-wider text-neutral-500">Starting at</p>
+                <p class="font-heading text-3xl font-bold text-forest-700 leading-none">
+                  ₹15,000<span class="text-xs font-body font-normal text-neutral-500"> / day</span>
+                </p>
+              </div>
+              <button
+                onclick="openForm('Sunlit Meadow Villa')"
+                class="px-5 py-3 rounded-xl bg-forest-600 hover:bg-forest-700 text-white text-xs font-semibold tracking-wider uppercase flex items-center gap-2 transition shadow-md"
+              >
+                Book Now <i class="ph ph-arrow-right"></i>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Listing 2 -->
+        <article class="group bg-white rounded-3xl overflow-hidden shadow-md hover:shadow-2xl border border-gold-400/40 transition-all duration-300 flex flex-col">
+          <div class="relative h-64 overflow-hidden">
+            <img
+              src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80"
+              alt="The Courtyard Estate"
+              class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent"></div>
+            <span class="absolute top-4 left-4 bg-gold-500 text-forest-900 text-xs font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-full shadow">
+              Luxury Pick
+            </span>
+            <span class="absolute top-4 right-4 bg-white/95 backdrop-blur-sm text-neutral-900 text-xs font-bold px-2.5 py-1 rounded-full flex items-center gap-1 shadow">
+              <i class="ph-fill ph-star text-gold-500"></i> 5.0
+            </span>
+            <p class="absolute bottom-3.5 left-4 text-white text-xs font-medium flex items-center gap-1.5">
+              <i class="ph-fill ph-map-pin text-gold-400"></i> Moinabad, Hyderabad
+            </p>
+          </div>
+
+          <div class="p-6 sm:p-7 flex flex-col flex-1">
+            <h3 class="font-heading text-3xl font-semibold text-neutral-900 mb-2">
+              The Courtyard Estate
+            </h3>
+            <p class="text-sm text-neutral-600 mb-5 line-clamp-2">
+              Modern architectural villa with an infinity-edge pool, dedicated party gazebo, surround music system, and manicured event lawn.
+            </p>
+
+     
+     
+            <!-- Price & CTA -->
+            <div class="mt-auto pt-5 border-t border-neutral-100 flex items-center justify-between gap-4">
+              <div>
+                <p class="text-[11px] uppercase tracking-wider text-neutral-500">Starting at</p>
+                <p class="font-heading text-3xl font-bold text-gold-600 leading-none">
+                  ₹20,000<span class="text-xs font-body font-normal text-neutral-500"> / day</span>
+                </p>
+              </div>
+              <button
+                onclick="openForm('The Courtyard Estate')"
+                class="px-5 py-3 rounded-xl bg-gold-500 hover:bg-gold-600 text-forest-900 text-xs font-bold tracking-wider uppercase flex items-center gap-2 transition shadow-md"
+              >
+                Book Now <i class="ph ph-arrow-right"></i>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Listing 3 -->
+        <article class="group bg-white rounded-3xl overflow-hidden shadow-md hover:shadow-2xl border border-neutral-100 transition-all duration-300 flex flex-col">
+          <div class="relative h-64 overflow-hidden">
+            <img
+              src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=900&q=80"
+              alt="Emerald Palm Retreat"
+              class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent"></div>
+            <span class="absolute top-4 left-4 bg-forest-900 text-white text-xs font-semibold uppercase tracking-wider px-3.5 py-1.5 rounded-full shadow">
+              Great for Groups
+            </span>
+            <span class="absolute top-4 right-4 bg-white/95 backdrop-blur-sm text-neutral-900 text-xs font-bold px-2.5 py-1 rounded-full flex items-center gap-1 shadow">
+              <i class="ph-fill ph-star text-gold-500"></i> 4.8
+            </span>
+            <p class="absolute bottom-3.5 left-4 text-white text-xs font-medium flex items-center gap-1.5">
+              <i class="ph-fill ph-map-pin text-gold-400"></i> Shankarpally, Hyderabad
+            </p>
+          </div>
+
+          <div class="p-6 sm:p-7 flex flex-col flex-1">
+            <h3 class="font-heading text-3xl font-semibold text-neutral-900 mb-2">
+              Emerald Palm Retreat
+            </h3>
+            <p class="text-sm text-neutral-600 mb-5 line-clamp-2">
+              Spacious palm-lined farmhouse built for big reunions and corporate outings with indoor &amp; outdoor games and full power backup.
+            </p>
+
+
+            <!-- Price & CTA -->
+            <div class="mt-auto pt-5 border-t border-neutral-100 flex items-center justify-between gap-4">
+              <div>
+                <p class="text-[11px] uppercase tracking-wider text-neutral-500">Starting at</p>
+                <p class="font-heading text-3xl font-bold text-forest-700 leading-none">
+                  ₹25,000<span class="text-xs font-body font-normal text-neutral-500"> / day</span>
+                </p>
+              </div>
+              <button
+                onclick="openForm('Emerald Palm Retreat')"
+                class="px-5 py-3 rounded-xl bg-forest-600 hover:bg-forest-700 text-white text-xs font-semibold tracking-wider uppercase flex items-center gap-2 transition shadow-md"
+              >
+                Book Now <i class="ph ph-arrow-right"></i>
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Highlights Section -->
+  <section id="highlights" class="py-20 lg:py-28 bg-forest-900 text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-14">
+        <p class="text-sm font-semibold uppercase tracking-[0.2em] text-gold-400 mb-3">
+          Plan Your Perfect Farm Stay Getaway
+        </p>
+        <h2 class="font-heading text-4xl sm:text-5xl font-semibold leading-tight">
+          Best Farm Stay Experiences For Relaxation, Fun, And Celebration
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
+        <div class="bg-[#d9f8d3] text-neutral-900 rounded-2xl p-4 shadow-lg hover:-translate-y-2 transition duration-300">
+          <img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=600&q=80" alt="Outdoor Kitchen" class="w-full h-48 object-cover rounded-xl mb-4" />
+          <h3 class="font-heading text-2xl font-semibold mb-1.5">Outdoor Kitchen</h3>
+          <p class="text-sm text-neutral-700">Outdoor kitchen where guests can cook and enjoy meals together.</p>
+        </div>
+
+        <div class="bg-[#fffadb] text-neutral-900 rounded-2xl p-4 shadow-lg hover:-translate-y-2 transition duration-300">
+          <img src="https://images.unsplash.com/photo-1575429198097-0414ec08e8cd?auto=format&fit=crop&w=600&q=80" alt="Swimming Pool" class="w-full h-48 object-cover rounded-xl mb-4" />
+          <h3 class="font-heading text-2xl font-semibold mb-1.5">Swimming Pool</h3>
+          <p class="text-sm text-neutral-700">A refreshing swimming pool designed for both adults and children to relax and have fun.</p>
+        </div>
+
+        <div class="bg-[#d3e6d2] text-neutral-900 rounded-2xl p-4 shadow-lg hover:-translate-y-2 transition duration-300">
+          <img src="https://images.unsplash.com/photo-1545454675-3531b543be5d?auto=format&fit=crop&w=600&q=80" alt="Music System" class="w-full h-48 object-cover rounded-xl mb-4" />
+          <h3 class="font-heading text-2xl font-semibold mb-1.5">Music System</h3>
+          <p class="text-sm text-neutral-700">High-quality music system with powerful speakers for lively celebrations.</p>
+        </div>
+
+        <div class="bg-[#f8f2b9] text-neutral-900 rounded-2xl p-4 shadow-lg hover:-translate-y-2 transition duration-300">
+          <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=600&q=80" alt="AC Hall" class="w-full h-48 object-cover rounded-xl mb-4" />
+          <h3 class="font-heading text-2xl font-semibold mb-1.5">AC Hall</h3>
+          <p class="text-sm text-neutral-700">Spacious AC hall for relaxing gatherings. Extra mattresses available.</p>
+        </div>
+
+        <div class="bg-[#ffdbdc] text-neutral-900 rounded-2xl p-4 shadow-lg hover:-translate-y-2 transition duration-300">
+          <img src="https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=600&q=80" alt="Campfire" class="w-full h-48 object-cover rounded-xl mb-4" />
+          <h3 class="font-heading text-2xl font-semibold mb-1.5">Campfire</h3>
+          <p class="text-sm text-neutral-700">Cozy campfire area with seating, perfect for relaxing evenings with friends and family.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Marquee Banner -->
+  <div class="bg-white overflow-hidden">
+    <div class="py-10 overflow-hidden border-b border-neutral-100">
+      <div class="marquee-track flex items-center gap-12">
+        <div class="flex items-center gap-10">
+          <i class="fa-solid fa-sun text-gold-500 text-3xl"></i>
+          <span class="font-heading text-5xl md:text-6xl font-normal text-neutral-900 whitespace-nowrap">Sunlit Luxury Farmhouse</span>
+          <i class="fa-solid fa-leaf text-forest-600 text-3xl"></i>
+          <span class="font-heading text-5xl md:text-6xl font-normal text-neutral-900 whitespace-nowrap">Sunlit Luxury Farmhouse</span>
+        </div>
+        <div class="flex items-center gap-10" aria-hidden="true">
+          <i class="fa-solid fa-sun text-gold-500 text-3xl"></i>
+          <span class="font-heading text-5xl md:text-6xl font-normal text-neutral-900 whitespace-nowrap">Sunlit Luxury Farmhouse</span>
+          <i class="fa-solid fa-leaf text-forest-600 text-3xl"></i>
+          <span class="font-heading text-5xl md:text-6xl font-normal text-neutral-900 whitespace-nowrap">Sunlit Luxury Farmhouse</span>
+        </div>
+      </div>
+    </div>
+    <div class="w-full h-64 sm:h-96 overflow-hidden">
+      <img
+        src="https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=1920&q=80"
+        alt="Sunlit Farm Stay Grounds"
+        class="w-full h-full object-cover"
+      />
+    </div>
+  </div>
+
+  <!-- Amenities Gallery Section -->
+  <section id="amenities" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12">
+        <div class="max-w-2xl">
+          <p class="text-sm font-semibold uppercase tracking-[0.2em] text-forest-600 mb-3">
+            Amenities For A Perfect Stay
+          </p>
+          <h2 class="font-heading text-4xl sm:text-5xl font-semibold text-neutral-900">
+            Relax, Refresh, And Enjoy A Variety Of Amenities Designed For A Perfect Farm Stay Experience
+          </h2>
+        </div>
+
+        <div class="flex items-center gap-3 shrink-0">
+          <button
+            type="button"
+            onclick="scrollAmenities(-1)"
+            aria-label="Scroll left"
+            class="w-12 h-12 rounded-full border border-neutral-300 hover:bg-forest-600 hover:border-forest-600 hover:text-white flex items-center justify-center transition"
+          >
+            <i class="fa-solid fa-arrow-left"></i>
+          </button>
+          <button
+            type="button"
+            onclick="scrollAmenities(1)"
+            aria-label="Scroll right"
+            class="w-12 h-12 rounded-full border border-neutral-300 hover:bg-forest-600 hover:border-forest-600 hover:text-white flex items-center justify-center transition"
+          >
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Horizontal Cards -->
+      <div
+        id="amenitiesTrack"
+        class="flex gap-6 overflow-x-auto no-scrollbar scroll-smooth pb-4 snap-x snap-mandatory"
+      >
+        <div class="snap-start shrink-0 w-72 sm:w-80 group relative rounded-2xl overflow-hidden shadow-md">
+          <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=700&q=80" alt="Farmhouse" class="w-full h-80 object-cover group-hover:scale-105 transition duration-500" />
+          <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-5">
+            <h3 class="font-heading text-2xl text-white">Farmhouse</h3>
+          </div>
+        </div>
+        <div class="snap-start shrink-0 w-72 sm:w-80 group relative rounded-2xl overflow-hidden shadow-md">
+          <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=700&q=80" alt="Hall" class="w-full h-80 object-cover group-hover:scale-105 transition duration-500" />
+          <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-5">
+            <h3 class="font-heading text-2xl text-white">Hall</h3>
+          </div>
+        </div>
+        <div class="snap-start shrink-0 w-72 sm:w-80 group relative rounded-2xl overflow-hidden shadow-md">
+          <img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=700&q=80" alt="Outdoor Kitchen" class="w-full h-80 object-cover group-hover:scale-105 transition duration-500" />
+          <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-5">
+            <h3 class="font-heading text-2xl text-white">Outdoor Kitchen</h3>
+          </div>
+        </div>
+        <div class="snap-start shrink-0 w-72 sm:w-80 group relative rounded-2xl overflow-hidden shadow-md">
+          <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&w=700&q=80" alt="Indoor Kitchen" class="w-full h-80 object-cover group-hover:scale-105 transition duration-500" />
+          <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-5">
+            <h3 class="font-heading text-2xl text-white">Indoor Kitchen</h3>
+          </div>
+        </div>
+        <div class="snap-start shrink-0 w-72 sm:w-80 group relative rounded-2xl overflow-hidden shadow-md">
+          <img src="https://images.unsplash.com/photo-1575429198097-0414ec08e8cd?auto=format&fit=crop&w=700&q=80" alt="Swimming Pool" class="w-full h-80 object-cover group-hover:scale-105 transition duration-500" />
+          <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-5">
+            <h3 class="font-heading text-2xl text-white">Swimming Pool</h3>
+          </div>
+        </div>
+        <div class="snap-start shrink-0 w-72 sm:w-80 group relative rounded-2xl overflow-hidden shadow-md">
+          <img src="https://images.unsplash.com/photo-1545454675-3531b543be5d?auto=format&fit=crop&w=700&q=80" alt="Music System" class="w-full h-80 object-cover group-hover:scale-105 transition duration-500" />
+          <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-5">
+            <h3 class="font-heading text-2xl text-white">Music System</h3>
+          </div>
+        </div>
+        <div class="snap-start shrink-0 w-72 sm:w-80 group relative rounded-2xl overflow-hidden shadow-md">
+          <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=700&q=80" alt="Barbecue" class="w-full h-80 object-cover group-hover:scale-105 transition duration-500" />
+          <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-5">
+            <h3 class="font-heading text-2xl text-white">Barbecue</h3>
+          </div>
+        </div>
+        <div class="snap-start shrink-0 w-72 sm:w-80 group relative rounded-2xl overflow-hidden shadow-md">
+          <img src="https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=700&q=80" alt="Campfire" class="w-full h-80 object-cover group-hover:scale-105 transition duration-500" />
+          <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-5">
+            <h3 class="font-heading text-2xl text-white">Campfire</h3>
+          </div>
+        </div>
+        <div class="snap-start shrink-0 w-72 sm:w-80 group relative rounded-2xl overflow-hidden shadow-md">
+          <img src="https://images.unsplash.com/photo-1526232761682-d26e03ac148e?auto=format&fit=crop&w=700&q=80" alt="Outdoor Games" class="w-full h-80 object-cover group-hover:scale-105 transition duration-500" />
+          <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-5">
+            <h3 class="font-heading text-2xl text-white">Outdoor Games</h3>
+          </div>
+        </div>
+        <div class="snap-start shrink-0 w-72 sm:w-80 group relative rounded-2xl overflow-hidden shadow-md">
+          <img src="https://images.unsplash.com/photo-1610890716171-6b1bb98ffd09?auto=format&fit=crop&w=700&q=80" alt="Indoor Games" class="w-full h-80 object-cover group-hover:scale-105 transition duration-500" />
+          <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-5">
+            <h3 class="font-heading text-2xl text-white">Indoor Games</h3>
+          </div>
+        </div>
+        <div class="snap-start shrink-0 w-72 sm:w-80 group relative rounded-2xl overflow-hidden shadow-md">
+          <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=700&q=80" alt="2 KVA Inverter" class="w-full h-80 object-cover group-hover:scale-105 transition duration-500" />
+          <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-5">
+            <h3 class="font-heading text-2xl text-white">2 KVA Inverter</h3>
+          </div>
+        </div>
+      </div>
+
+      <!-- Amenities Icon Grid -->
+      <div class="mt-16 pt-12 border-t border-neutral-100">
+        <ul class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-6">
+          <li class="flex flex-col items-center text-center gap-3 p-5 rounded-xl bg-neutral-50 hover:bg-forest-50 transition">
+            <i class="fa-solid fa-person-swimming text-2xl text-forest-600"></i>
+            <span class="text-sm font-medium">Swimming Pool</span>
+          </li>
+          <li class="flex flex-col items-center text-center gap-3 p-5 rounded-xl bg-neutral-50 hover:bg-forest-50 transition">
+            <i class="fa-solid fa-utensils text-2xl text-forest-600"></i>
+            <span class="text-sm font-medium">Outdoor Kitchen</span>
+          </li>
+          <li class="flex flex-col items-center text-center gap-3 p-5 rounded-xl bg-neutral-50 hover:bg-forest-50 transition">
+            <i class="fa-solid fa-kitchen-set text-2xl text-forest-600"></i>
+            <span class="text-sm font-medium">Indoor Kitchen</span>
+          </li>
+          <li class="flex flex-col items-center text-center gap-3 p-5 rounded-xl bg-neutral-50 hover:bg-forest-50 transition">
+            <i class="fa-solid fa-couch text-2xl text-forest-600"></i>
+            <span class="text-sm font-medium">AC Hall</span>
+          </li>
+          <li class="flex flex-col items-center text-center gap-3 p-5 rounded-xl bg-neutral-50 hover:bg-forest-50 transition">
+            <i class="fa-solid fa-fire text-2xl text-forest-600"></i>
+            <span class="text-sm font-medium">Campfire Area</span>
+          </li>
+          <li class="flex flex-col items-center text-center gap-3 p-5 rounded-xl bg-neutral-50 hover:bg-forest-50 transition">
+            <i class="fa-solid fa-fire-burner text-2xl text-forest-600"></i>
+            <span class="text-sm font-medium">Barbecue</span>
+          </li>
+          <li class="flex flex-col items-center text-center gap-3 p-5 rounded-xl bg-neutral-50 hover:bg-forest-50 transition">
+            <i class="fa-solid fa-music text-2xl text-forest-600"></i>
+            <span class="text-sm font-medium">Music System</span>
+          </li>
+          <li class="flex flex-col items-center text-center gap-3 p-5 rounded-xl bg-neutral-50 hover:bg-forest-50 transition">
+            <i class="fa-solid fa-volleyball text-2xl text-forest-600"></i>
+            <span class="text-sm font-medium">Outdoor Games</span>
+          </li>
+          <li class="flex flex-col items-center text-center gap-3 p-5 rounded-xl bg-neutral-50 hover:bg-forest-50 transition">
+            <i class="fa-solid fa-chess text-2xl text-forest-600"></i>
+            <span class="text-sm font-medium">Indoor Games</span>
+          </li>
+          <li class="flex flex-col items-center text-center gap-3 p-5 rounded-xl bg-neutral-50 hover:bg-forest-50 transition">
+            <i class="fa-solid fa-bolt text-2xl text-forest-600"></i>
+            <span class="text-sm font-medium">2 KVA Inverter</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Full-bleed Divider Photo -->
+  <div class="w-full h-64 sm:h-96 overflow-hidden">
+    <img
+      src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1920&q=80"
+      alt="Sunlit Farm Stay Nature View"
+      class="w-full h-full object-cover"
+    />
+  </div>
+
+  <!-- Contact Section -->
+  <section id="contact" class="py-20 bg-neutral-50">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-white rounded-3xl shadow-xl border border-neutral-100 p-8 sm:p-12">
+        <div class="text-center mb-10">
+          <p class="text-sm font-semibold uppercase tracking-[0.2em] text-forest-600 mb-3">
+            Get In Touch
+          </p>
+          <h2 class="font-heading text-4xl sm:text-5xl font-semibold text-neutral-900">
+            Connect With Us And Plan Your Perfect Getaway
+          </h2>
+        </div>
+
+        <form onsubmit="sendToWhatsApp(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div>
+            <label class="block text-sm font-semibold text-neutral-700 mb-1.5">Name</label>
+            <div class="relative">
+              <input
+                type="text"
+                name="name"
+                required
+                placeholder="Enter your name"
+                class="w-full rounded-xl border border-neutral-300 px-4 py-3 pr-10 text-sm focus:border-forest-600 focus:ring-2 focus:ring-forest-600/20 outline-none"
+              />
+              <i class="ph ph-user absolute right-3.5 top-1/2 -translate-y-1/2 text-neutral-400"></i>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-sm font-semibold text-neutral-700 mb-1.5">Phone Number</label>
+            <div class="relative">
+              <input
+                type="tel"
+                name="phone"
+                required
+                maxlength="10"
+                pattern="[0-9]{10}"
+                inputmode="numeric"
+                oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0,10);"
+                placeholder="Enter phone number"
+                class="w-full rounded-xl border border-neutral-300 px-4 py-3 pr-10 text-sm focus:border-forest-600 focus:ring-2 focus:ring-forest-600/20 outline-none"
+              />
+              <i class="ph ph-phone-call absolute right-3.5 top-1/2 -translate-y-1/2 text-neutral-400"></i>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-sm font-semibold text-neutral-700 mb-1.5">Check In</label>
+            <input
+              type="date"
+              name="checkin"
+              required
+              onclick="this.showPicker && this.showPicker()"
+              class="w-full rounded-xl border border-neutral-300 px-4 py-3 text-sm focus:border-forest-600 focus:ring-2 focus:ring-forest-600/20 outline-none"
+            />
+          </div>
+
+          <div>
+            <label class="block text-sm font-semibold text-neutral-700 mb-1.5">Check Out</label>
+            <input
+              type="date"
+              name="checkout"
+              required
+              onclick="this.showPicker && this.showPicker()"
+              class="w-full rounded-xl border border-neutral-300 px-4 py-3 text-sm focus:border-forest-600 focus:ring-2 focus:ring-forest-600/20 outline-none"
+            />
+          </div>
+
+          <div>
+            <label class="block text-sm font-semibold text-neutral-700 mb-1.5">Booking Type</label>
+            <select
+              name="booking_type"
+              required
+              class="w-full rounded-xl border border-neutral-300 px-4 py-3 text-sm bg-white focus:border-forest-600 focus:ring-2 focus:ring-forest-600/20 outline-none"
+            >
+              <option value="">Select Option</option>
+              <option value="Party">Party</option>
+              <option value="Wedding">Wedding</option>
+              <option value="Day Outing">Day Outing</option>
+              <option value="Event / Photoshoot">Event / Photoshoot</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-sm font-semibold text-neutral-700 mb-1.5">Message</label>
+            <div class="relative">
+              <input
+                type="text"
+                name="message"
+                required
+                placeholder="Your message"
+                class="w-full rounded-xl border border-neutral-300 px-4 py-3 pr-10 text-sm focus:border-forest-600 focus:ring-2 focus:ring-forest-600/20 outline-none"
+              />
+              <i class="ph ph-chat-circle-text absolute right-3.5 top-1/2 -translate-y-1/2 text-neutral-400"></i>
+            </div>
+          </div>
+
+          <div class="sm:col-span-2 pt-2">
+            <button
+              type="submit"
+              class="w-full py-4 rounded-xl bg-forest-600 hover:bg-forest-700 text-white font-semibold tracking-wider text-sm uppercase flex items-center justify-center gap-2 transition shadow-lg"
+            >
+              Submit <i class="ph ph-arrow-right"></i>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reviews Section -->
+  <section id="review" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <p class="text-sm font-semibold uppercase tracking-[0.2em] text-forest-600 mb-3">
+          Guest Experiences
+        </p>
+        <h2 class="font-heading text-4xl sm:text-5xl font-semibold text-neutral-900">
+          Real Experiences From Our Happy Guests
+        </h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-7">
+        <!-- Review 1 -->
+        <article class="rounded-2xl border border-forest-600/20 p-8 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+          <div>
+            <div class="flex gap-1 text-gold-500 mb-5">
+              <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
+            </div>
+            <p class="text-neutral-700 leading-relaxed mb-8">
+              “It was an amazing experience staying here. The hospitality was excellent, and the team made sure we were comfortable throughout our stay. The food was delicious, and the outdoor setup was perfect for a peaceful evening. Thank you to the entire staff for making our visit memorable.”
+            </p>
+          </div>
+          <div class="flex items-center gap-4 pt-4 border-t border-neutral-100">
+            <img src="https://i.pravatar.cc/100?img=11" alt="Karthik" class="w-12 h-12 rounded-full object-cover" />
+            <div>
+              <h4 class="font-semibold text-neutral-900">Karthik</h4>
+              <p class="text-xs text-neutral-500">Jubilee Hills</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Review 2 -->
+        <article class="rounded-2xl border border-forest-600/20 p-8 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+          <div>
+            <div class="flex gap-1 text-gold-500 mb-5">
+              <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
+            </div>
+            <p class="text-neutral-700 leading-relaxed mb-8">
+              “Such a beautiful and relaxing place! The atmosphere is calm and refreshing, surrounded by nature. The rooms are clean and well maintained with all the necessary amenities. We especially loved the campfire experience and the peaceful area, which made the evening even more enjoyable.”
+            </p>
+          </div>
+          <div class="flex items-center gap-4 pt-4 border-t border-neutral-100">
+            <img src="https://i.pravatar.cc/100?img=5" alt="Meghana" class="w-12 h-12 rounded-full object-cover" />
+            <div>
+              <h4 class="font-semibold text-neutral-900">Meghana</h4>
+              <p class="text-xs text-neutral-500">Madhapur</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Review 3 -->
+        <article class="rounded-2xl border border-forest-600/20 p-8 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+          <div>
+            <div class="flex gap-1 text-gold-500 mb-5">
+              <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
+            </div>
+            <p class="text-neutral-700 leading-relaxed mb-8">
+              “We had a wonderful weekend at Sunlit Farm Stay. The property is beautifully maintained and offers a calm and peaceful environment, perfect for relaxing and spending quality time with family and friends. The staff were friendly, helpful, and always ready to assist whenever needed.”
+            </p>
+          </div>
+          <div class="flex items-center gap-4 pt-4 border-t border-neutral-100">
+            <img src="https://i.pravatar.cc/100?img=12" alt="Rahul" class="w-12 h-12 rounded-full object-cover" />
+            <div>
+              <h4 class="font-semibold text-neutral-900">Rahul</h4>
+              <p class="text-xs text-neutral-500">Ameerpet</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Location Section -->
+  <section id="location" class="w-full h-[450px] bg-neutral-200">
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d104572.18395208615!2d78.46308916359419!3d17.171245662522097!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcbb1003d837ca1%3A0x3cb410c6bb2f87d3!2sSunlit%20Farm%20Stay!5e1!3m2!1sen!2sin!4v1777012156893!5m2!1sen!2sin"
+      class="w-full h-full border-0"
+      allowfullscreen=""
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+      title="Sunlit Farm Stay Location Map"
+    ></iframe>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-forest-900 text-white pt-16 pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-center pb-12 border-b border-white/15">
+        <a href="#home" class="flex items-center gap-3">
+          <span class="w-12 h-12 rounded-full bg-gold-500 text-forest-900 flex items-center justify-center text-xl shadow">
+            <i class="fa-solid fa-sun"></i>
+          </span>
+          <div class="leading-none">
+            <span class="font-heading text-3xl font-bold text-white block">Sunlit</span>
+            <span class="text-[11px] tracking-[0.25em] uppercase text-gold-400">Farm Stay</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-12 py-12 text-center md:text-left">
+        <div>
+          <h3 class="font-heading text-2xl font-semibold mb-4 text-gold-400">Quick Links</h3>
+          <ul class="space-y-2.5 text-white/80">
+            <li><a href="#about" class="hover:text-gold-400 transition">About Us</a></li>
+            <li><a href="#farmhouses" class="hover:text-gold-400 transition">Farmhouses</a></li>
+            <li><a href="#highlights" class="hover:text-gold-400 transition">Highlights</a></li>
+            <li><a href="#amenities" class="hover:text-gold-400 transition">Amenities</a></li>
+            <li><a href="#contact" class="hover:text-gold-400 transition">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="md:text-center">
+          <h3 class="font-heading text-2xl font-semibold mb-4 text-gold-400">Contact</h3>
+          <div class="space-y-2">
+            <a href="tel:+918695667788" class="block text-2xl font-heading hover:text-gold-400 transition">
+              +91 86956 67788
+            </a>
+            <a href="mailto:info@sunlitfarmstay.in" class="block text-lg text-white/90 hover:text-gold-400 transition">
+              info@sunlitfarmstay.in
+            </a>
+            <a
+              href="https://maps.app.goo.gl/d8doKT1gPcuXj5sn8"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-block text-sm text-white/70 hover:text-gold-400 transition pt-2"
+            >
+              Maheshwaram, Telangana 501359.
+            </a>
+          </div>
+        </div>
+
+        <div class="md:text-right">
+          <h3 class="font-heading text-2xl font-semibold mb-4 text-gold-400">Follow Us</h3>
+          <div class="flex justify-center md:justify-end gap-3">
+            <a href="https://www.facebook.com/people/Sunlit-Farm-Stay/61573425751461/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="w-10 h-10 rounded-full bg-white/10 hover:bg-gold-500 hover:text-forest-900 flex items-center justify-center transition">
+              <i class="fab fa-facebook-f"></i>
+            </a>
+            <a href="https://x.com/Sunlitfarmstay" target="_blank" rel="noopener noreferrer" aria-label="X" class="w-10 h-10 rounded-full bg-white/10 hover:bg-gold-500 hover:text-forest-900 flex items-center justify-center transition">
+              <i class="fa-brands fa-x-twitter"></i>
+            </a>
+            <a href="https://www.instagram.com/sunlitfarmstay/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-10 h-10 rounded-full bg-white/10 hover:bg-gold-500 hover:text-forest-900 flex items-center justify-center transition">
+              <i class="fab fa-instagram"></i>
+            </a>
+            <a href="https://www.youtube.com/@SunlitFarmstay" target="_blank" rel="noopener noreferrer" aria-label="YouTube" class="w-10 h-10 rounded-full bg-white/10 hover:bg-gold-500 hover:text-forest-900 flex items-center justify-center transition">
+              <i class="fab fa-youtube"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-8 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/60">
+        <p>© 2026 <span class="text-gold-400">Sunlit Farm Stay</span>. All Rights Reserved.</p>
+        <p>
+          Designed &amp; Developed by
+          <a href="https://creativeethics.com/" target="_blank" rel="noopener noreferrer" class="text-gold-400 hover:text-white transition">
+            Creative Ethics Pvt Ltd.
+          </a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script>
+    // Header scroll background
+    const header = document.getElementById("siteHeader");
+    window.addEventListener("scroll", () => {
+      if (window.scrollY > 50) {
+        header.classList.add("bg-forest-900/95", "backdrop-blur-md", "shadow-lg");
+        header.classList.remove("bg-gradient-to-b", "from-black/70", "to-transparent");
+      } else {
+        header.classList.remove("bg-forest-900/95", "backdrop-blur-md", "shadow-lg");
+        header.classList.add("bg-gradient-to-b", "from-black/70", "to-transparent");
+      }
+    });
+
+    // Mobile drawer
+    const mobileMenu = document.getElementById("mobileMenu");
+    const mobileOverlay = document.getElementById("mobileOverlay");
+
+    function openMobileMenu() {
+      mobileMenu.classList.remove("-translate-x-full");
+      mobileOverlay.classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeMobileMenu() {
+      mobileMenu.classList.add("-translate-x-full");
+      mobileOverlay.classList.add("hidden");
+      document.body.style.overflow = "";
+    }
+
+    // Booking modal (with optional pre-selected farmhouse)
+    const bookingModal = document.getElementById("bookingForm");
+    const modalFarmhouseInput = document.getElementById("modalFarmhouseInput");
+    const selectedFarmLabel = document.getElementById("selectedFarmLabel");
+
+    function openForm(farmhouseName = "") {
+      modalFarmhouseInput.value = farmhouseName;
+      selectedFarmLabel.textContent = farmhouseName
+        ? `Enquiring for ${farmhouseName} — share your details and our team will contact you shortly.`
+        : "Share your details with us and our team will contact you shortly.";
+      bookingModal.classList.add("active");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeForm() {
+      bookingModal.classList.remove("active");
+      document.body.style.overflow = "";
+    }
+
+    function closeOutside(event) {
+      if (event.target === bookingModal) closeForm();
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeForm();
+        closeMobileMenu();
+      }
+    });
+
+    // Amenities horizontal scroll
+    function scrollAmenities(direction) {
+      const track = document.getElementById("amenitiesTrack");
+      track.scrollBy({ left: 340 * direction, behavior: "smooth" });
+    }
+
+    // WhatsApp Enquiry Handler
+    function sendToWhatsApp(e) {
+      e.preventDefault();
+      const form = e.target;
+
+      const farmhouse = form.querySelector('[name="farmhouse"]')?.value.trim() || "";
+      const name = form.querySelector('[name="name"]')?.value.trim() || "";
+      const phone = form.querySelector('[name="phone"]')?.value.trim() || "";
+      const email = form.querySelector('[name="email"]')?.value.trim() || "N/A";
+      const checkin = form.querySelector('[name="checkin"]')?.value || "";
+      const checkout = form.querySelector('[name="checkout"]')?.value || "";
+      const bookingType = form.querySelector('[name="booking_type"]')?.value || "N/A";
+      const message = form.querySelector('[name="message"]')?.value.trim() || "N/A";
+
+      if (!name || !phone) {
+        alert("Please fill all required fields.");
+        return;
+      }
+
+      const farmhouseLine = farmhouse ? `🏡 Farmhouse: ${farmhouse}\n\n` : "";
+
+      const text = `🌿 *Sunlit Farm Stay Booking Enquiry*
+
+${farmhouseLine}👤 Name: ${name}
+📞 Mobile: ${phone}
+📧 Email: ${email}
+
+📅 Check-in: ${checkin}
+📅 Check-out: ${checkout}
+
+🎉 Booking Type: ${bookingType}
+
+📝 Message: ${message}`;
+
+      const whatsappNumber = "918695667788";
+      window.open(
+        `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(text)}`,
+        "_blank",
+        "noopener,noreferrer"
+      );
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,1045 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+<style>
+  /* =========================================
+     GLOBAL SCROLL & ENTRANCE ANIMATIONS
+  ========================================= */
+  @keyframes slowHeroZoom {
+    from { transform: scale(1.08); }
+    to   { transform: scale(1); }
+  }
+  .hero-zoom {
+    animation: slowHeroZoom 10s ease-out forwards;
+  }
+
+  @keyframes heroBarRise {
+    from {
+      opacity: 0;
+      transform: translateY(36px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  .hero-bar-animate {
+    animation: heroBarRise 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
+  }
+
+  @keyframes gentleFloat {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-8px); }
+  }
+  .float-badge {
+    animation: gentleFloat 4s ease-in-out infinite;
+  }
+
+  /* Base reveal states */
+  .reveal-up,
+  .reveal-left,
+  .reveal-right,
+  .reveal-zoom,
+  .reveal-card {
+    opacity: 0;
+    transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+  }
+
+  .reveal-up,
+  .reveal-card {
+    transform: translateY(32px);
+  }
+  .reveal-left {
+    transform: translateX(-36px);
+  }
+  .reveal-right {
+    transform: translateX(36px);
+  }
+  .reveal-zoom {
+    transform: scale(0.94);
+  }
+
+  .reveal-up.is-visible,
+  .reveal-left.is-visible,
+  .reveal-right.is-visible,
+  .reveal-zoom.is-visible,
+  .reveal-card.is-visible {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+
+  /* Respect reduced motion preferences */
+  @media (prefers-reduced-motion: reduce) {
+    .hero-zoom,
+    .hero-bar-animate,
+    .float-badge {
+      animation: none !important;
+    }
+    .reveal-up,
+    .reveal-left,
+    .reveal-right,
+    .reveal-zoom,
+    .reveal-card {
+      opacity: 1 !important;
+      transform: none !important;
+      transition: none !important;
+    }
+  }
+</style>
+
+<!-- ================================================= -->
+<!-- STATIC HERO IMAGE + OVERLAY ENQUIRY FORM (SUNLIT STYLE) -->
+<!-- ================================================= -->
+<section
+  id="home"
+  class="relative w-full mt-20 min-h-[82vh] md:min-h-[88vh] flex flex-col justify-end overflow-hidden bg-stone-950"
+>
+  <!-- Background Hero Image -->
+  <img
+    src="{% static 'images/Greenouter.jpeg' %}"
+    onerror="this.src='https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1920&q=80';"
+    alt="MeeFarm Stays Luxury Farmhouse"
+    class="hero-zoom absolute inset-0 w-full h-full object-cover"
+  >
+
+  <!-- Dark Gradient Overlay -->
+  <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/25 pointer-events-none"></div>
+
+  <!-- Sunlit-Style Quick Contact Form Bar on Hero Image -->
+  <div class="hero-bar-animate relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pb-8 md:pb-12">
+    <div class="bg-black/65 backdrop-blur-xl border border-white/20 rounded-2xl p-5 sm:p-6 shadow-2xl">
+      <form
+        method="POST"
+        action="{% url 'home' %}"
+        class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-3.5 items-end"
+      >
+        {% csrf_token %}
+        <input type="hidden" name="form_type" value="contact">
+
+        <div>
+          <label class="flex items-center gap-1.5 text-[11px] uppercase tracking-wider text-white/80 mb-1.5">
+            <i class="fas fa-user text-brand-orange"></i> First Name
+          </label>
+          <input
+            type="text"
+            name="first_name"
+            required
+            placeholder="First name"
+            class="w-full h-11 rounded-lg bg-white/10 border border-white/25 px-3 text-sm text-white placeholder-white/50 focus:border-brand-orange focus:bg-white/15 outline-none transition"
+          >
+        </div>
+
+        <div>
+          <label class="flex items-center gap-1.5 text-[11px] uppercase tracking-wider text-white/80 mb-1.5">
+            <i class="fas fa-user text-brand-orange"></i> Last Name
+          </label>
+          <input
+            type="text"
+            name="last_name"
+            required
+            placeholder="Last name"
+            class="w-full h-11 rounded-lg bg-white/10 border border-white/25 px-3 text-sm text-white placeholder-white/50 focus:border-brand-orange focus:bg-white/15 outline-none transition"
+          >
+        </div>
+
+        <div>
+          <label class="flex items-center gap-1.5 text-[11px] uppercase tracking-wider text-white/80 mb-1.5">
+            <i class="fas fa-envelope text-brand-orange"></i> Email
+          </label>
+          <input
+            type="email"
+            name="email"
+            required
+            placeholder="Email address"
+            class="w-full h-11 rounded-lg bg-white/10 border border-white/25 px-3 text-sm text-white placeholder-white/50 focus:border-brand-orange focus:bg-white/15 outline-none transition"
+          >
+        </div>
+
+        <div>
+          <label class="flex items-center gap-1.5 text-[11px] uppercase tracking-wider text-white/80 mb-1.5">
+            <i class="fas fa-phone text-brand-orange"></i> Phone
+          </label>
+          <input
+            type="tel"
+            name="phone"
+            placeholder="Phone number"
+            class="w-full h-11 rounded-lg bg-white/10 border border-white/25 px-3 text-sm text-white placeholder-white/50 focus:border-brand-orange focus:bg-white/15 outline-none transition"
+          >
+        </div>
+
+        <div>
+          <label class="flex items-center gap-1.5 text-[11px] uppercase tracking-wider text-white/80 mb-1.5">
+            <i class="fas fa-house text-brand-orange"></i> Farmhouse
+          </label>
+          <select
+            name="farmhouse"
+            required
+            class="w-full h-11 rounded-lg bg-white/10 border border-white/25 px-3 text-sm text-white focus:border-brand-orange focus:bg-stone-900 outline-none transition"
+          >
+            <option value="" class="text-stone-900">Select stay</option>
+            {% for farmhouse in farmhouses %}
+              <option value="{{ farmhouse.pk }}" class="text-stone-900">{{ farmhouse.name }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div>
+          <label class="flex items-center gap-1.5 text-[11px] uppercase tracking-wider text-white/80 mb-1.5">
+            <i class="fas fa-comment-dots text-brand-orange"></i> Message
+          </label>
+          <input
+            type="text"
+            name="message"
+            required
+            placeholder="Dates / details"
+            class="w-full h-11 rounded-lg bg-white/10 border border-white/25 px-3 text-sm text-white placeholder-white/50 focus:border-brand-orange focus:bg-white/15 outline-none transition"
+          >
+        </div>
+
+        <div>
+          <button
+            type="submit"
+            class="w-full h-11 rounded-lg bg-brand-orange hover:bg-orange-500 text-white font-bold text-xs uppercase tracking-wider transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] shadow-lg flex items-center justify-center gap-2"
+          >
+            Send <i class="fas fa-arrow-right text-[10px]"></i>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================= -->
+<!-- FARMHOUSES LISTING SECTION -->
+<!-- ================================================= -->
+<section id="experiences" class="relative py-12 md:py-20 bg-stone-50 overflow-hidden">
+  <!-- Dummy Background Image -->
+  <div
+    class="pointer-events-none absolute inset-0 bg-cover bg-center bg-no-repeat opacity-20"
+    style="background-image: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1920&q=80');"
+  ></div>
+  <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-stone-50/85 via-stone-50/75 to-stone-50/95"></div>
+
+  <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <div class="reveal-up text-center max-w-2xl mx-auto mb-10 md:mb-16">
+      <span class="inline-flex items-center text-brand-orange font-semibold uppercase tracking-wider text-xs px-3 py-1.5 bg-orange-500/10 rounded-full border border-orange-500/20">
+        Our Farmhouses
+      </span>
+      <h2 class="text-3xl md:text-3xl font-bold text-brand-green font-serif mt-3 mb-3">
+        Our Farmhouses in Moinabad, Hyderabad
+      </h2>
+      <p class="text-stone-600 text-sm md:text-md leading-relaxed">
+        MeeFarm Stays offers two beautiful farmhouse options in Moinabad, Hyderabad – Green View Farmhouse and RS Farmhouse.
+      </p>
+    </div>
+
+    {% if farmhouses %}
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      {% for farmhouse in farmhouses %}
+      <article
+        class="reveal-card group bg-white/95 backdrop-blur-sm rounded-3xl overflow-hidden shadow-md hover:shadow-2xl hover:-translate-y-2 border border-stone-200/80 transition-all duration-500 flex flex-col"
+        style="transition-delay: {{ forloop.counter0 }}20ms;"
+      >
+
+        <div class="relative h-64 overflow-hidden bg-stone-100">
+          {% if farmhouse.image %}
+            <img
+              src="{{ farmhouse.image.url }}"
+              alt="{{ farmhouse.name }}"
+              loading="lazy"
+              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+            >
+          {% else %}
+            <div class="w-full h-full flex flex-col items-center justify-center text-stone-400">
+              <i class="fas fa-image text-4xl mb-2"></i>
+              <span class="text-sm">Image coming soon</span>
+            </div>
+          {% endif %}
+          <div class="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent"></div>
+
+          {% if farmhouse.is_featured %}
+            <span class="absolute top-4 left-4 bg-brand-orange text-white text-xs font-semibold uppercase tracking-wider px-3.5 py-1.5 rounded-full shadow">
+              Featured
+            </span>
+          {% endif %}
+
+          {% if farmhouse.location %}
+            <p class="absolute bottom-3.5 left-4 text-white text-xs font-medium flex items-center gap-1.5">
+              <i class="fas fa-location-dot text-brand-orange"></i>
+              {{ farmhouse.location }}
+            </p>
+          {% endif %}
+        </div>
+
+        <div class="p-3 sm:p-3 flex flex-col flex-1">
+          <h3 class="font-serif text-xl font-semibold text-stone-900 mb-2">
+            {{ farmhouse.name }}
+          </h3>
+          <p class="text-sm text-stone-600 mb-5 line-clamp-2">
+            {% if farmhouse.short_description %}
+              {{ farmhouse.short_description }}
+            {% elif farmhouse.description %}
+              {{ farmhouse.description|truncatewords:25 }}
+            {% else %}
+              Enjoy a peaceful and memorable stay surrounded by beautiful nature.
+            {% endif %}
+          </p>
+
+          <div class="mt-auto pt-5 border-t border-stone-100 flex items-center justify-between gap-4">
+            <div>
+              {% if farmhouse.pricing %}
+                <p class="text-[11px] uppercase tracking-wider text-stone-500">Starting at</p>
+                <p class="font-serif text-3xl font-bold text-brand-green leading-none">
+                  ₹{{ farmhouse.pricing.weekday_price|floatformat:0 }}
+                  <span class="text-xs font-sans font-normal text-stone-500"> / night</span>
+                </p>
+              {% else %}
+                <p class="text-sm font-semibold text-brand-orange">Price on request</p>
+              {% endif %}
+            </div>
+
+            <a
+              href="{% url 'farmhouse_detail' farmhouse.slug %}"
+              class="px-5 py-3 rounded-xl bg-brand-green hover:bg-brand-orange text-white text-xs font-semibold tracking-wider uppercase flex items-center gap-2 transition-all duration-300 shadow-md shrink-0"
+            >
+              View Stay <i class="fas fa-arrow-right text-[11px] group-hover:translate-x-1 transition-transform"></i>
+            </a>
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="reveal-zoom max-w-xl mx-auto text-center py-16 px-6 bg-white/95 backdrop-blur-sm rounded-[2rem] border border-stone-200">
+      <div class="w-16 h-16 mx-auto mb-5 rounded-full bg-orange-50 flex items-center justify-center">
+        <i class="fas fa-house text-brand-orange text-2xl"></i>
+      </div>
+      <p class="text-2xl font-serif font-bold text-brand-green mb-2">Farmhouses Coming Soon</p>
+      <p class="text-stone-500 text-sm">We are preparing beautiful stays for you. Please check back soon.</p>
+    </div>
+    {% endif %}
+  </div>
+</section>
+<!-- ================================================= -->
+<!-- ABOUT SECTION -->
+<!-- ================================================= -->
+<section id="about" class="relative py-20 lg:py-28 bg-stone-950 text-white overflow-hidden">
+  <!-- Background Image -->
+  <div
+    class="absolute inset-0 bg-cover bg-center"
+    style="background-image: url('https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1920&q=80');"
+  ></div>
+
+  <!-- Black Color Overlay -->
+  <div class="absolute inset-0 bg-gradient-to-b from-black/85 via-black/75 to-black/90"></div>
+
+  <!-- Content -->
+  <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-10 mb-14">
+      <div class="reveal-left max-w-3xl">
+        <p class="text-sm font-semibold uppercase tracking-[0.2em] text-brand-orange mb-3">
+          Best Farmhouse In Hyderabad
+        </p>
+        <h2 class="font-serif text-2xl sm:text-3xl lg:text-4xl font-semibold text-white leading-tight">
+          Welcome To MeeFarm Stays, The Ideal Farmhouse Retreat To Relax.
+        </h2>
+      </div>
+      <a
+        href="#contact"
+        class="reveal-zoom float-badge shrink-0 w-36 h-36 sm:w-44 sm:h-44 rounded-full bg-brand-green hover:bg-brand-orange text-white font-semibold text-sm flex flex-col items-center justify-center gap-1 shadow-xl transition-all duration-300 hover:scale-110 text-center p-4 border border-white/15"
+      >
+        <i class="fas fa-arrow-up-right-from-square text-xl mb-1"></i>
+        <span>BOOK YOUR<br>STAY</span>
+      </a>
+    </div>
+
+    <p class="reveal-up text-lg text-stone-200 max-w-2xl lg:ml-[25%] mb-14 leading-relaxed">
+      MeeFarm Stays is a peaceful retreat in Moinabad where nature, comfort, and warm hospitality come together to create unforgettable guest experiences.
+    </p>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="reveal-card overflow-hidden rounded-2xl shadow-xl border border-white/10" style="transition-delay: 0ms;">
+        <img
+          src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=800&q=80"
+          alt="MeeFarm Stays Exterior"
+          class="w-full h-80 object-cover hover:scale-110 transition-transform duration-700"
+        >
+      </div>
+      <div class="reveal-card overflow-hidden rounded-2xl shadow-xl border border-white/10 md:-translate-y-4" style="transition-delay: 150ms;">
+        <img
+          src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=800&q=80"
+          alt="MeeFarm Stays Poolside"
+          class="w-full h-80 md:h-96 object-cover hover:scale-110 transition-transform duration-700"
+        >
+      </div>
+      <div class="reveal-card overflow-hidden rounded-2xl shadow-xl border border-white/10" style="transition-delay: 300ms;">
+        <img
+          src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=800&q=80"
+          alt="MeeFarm Stays Garden View"
+          class="w-full h-80 object-cover hover:scale-110 transition-transform duration-700"
+        >
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================= -->
+<!-- ANIMATED VENUE HIGHLIGHTS (WHITE BACKGROUND) -->
+<!-- ================================================= -->
+<section id="highlights" class="relative py-20 md:py-28 bg-stone-50 overflow-hidden">
+  <!-- Soft Background Image + Light Fade -->
+  <div
+    class="pointer-events-none absolute inset-0 bg-cover bg-center bg-no-repeat opacity-20"
+    style="background-image: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1920&q=80');"
+  ></div>
+  <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/90 via-stone-50/80 to-white/95"></div>
+
+  <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="reveal-up text-center max-w-2xl mx-auto mb-14">
+      <span class="text-brand-green font-semibold uppercase tracking-[0.22em] text-xs px-4 py-1.5 bg-brand-green/10 rounded-full border border-brand-green/15">
+        Features
+      </span>
+      <h3 class="text-3xl md:text-5xl font-bold font-serif text-stone-900 mt-4 mb-3">
+        Venue Highlights
+      </h3>
+      <p class="text-stone-600 text-sm md:text-lg">
+        Everything you need for a comfortable, luxurious, and memorable gathering.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      {% for feature in features %}
+      <div
+        class="reveal-card group rounded-3xl border border-stone-200/80 bg-white/95 backdrop-blur-sm p-8 text-center shadow-sm transition-all duration-500 hover:-translate-y-2 hover:bg-white hover:shadow-xl hover:border-brand-orange/50"
+        style="transition-delay: {{ forloop.counter0 }}00ms;"
+      >
+        <div class="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl border border-brand-orange/30 bg-orange-50 text-brand-orange transition-all duration-500 group-hover:scale-110 group-hover:rotate-6 group-hover:bg-brand-orange group-hover:text-white">
+          <i class="{{ feature.icon }} text-2xl"></i>
+        </div>
+        <p class="mb-2 text-xl font-semibold text-stone-900">
+          {{ feature.title }}
+        </p>
+        <p class="text-sm leading-relaxed text-stone-600">
+          {{ feature.description }}
+        </p>
+      </div>
+      {% empty %}
+      <p class="col-span-full text-center text-stone-500">
+        Venue highlights will be available soon.
+      </p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ================================================= -->
+<!-- REVIEWS SLIDER + ADD REVIEW MODAL (WITH BG IMAGE) -->
+<!-- ================================================= -->
+<section id="reviews" class="relative py-16 md:py-28 bg-stone-950 overflow-hidden">
+  <!-- Background Image -->
+  <div
+    class="absolute inset-0 bg-cover bg-center bg-fixed opacity-30"
+    style="background-image: url('https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1920&q=80');"
+  ></div>
+  <!-- Soft Dark Overlay -->
+  <div class="absolute inset-0 bg-gradient-to-b from-black/80 via-black/65 to-black/85"></div>
+
+  <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <div class="reveal-up flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 md:mb-16">
+      <div class="max-w-2xl">
+        <span class="text-brand-orange font-semibold uppercase tracking-wider text-xs px-3.5 py-1.5 bg-white/10 backdrop-blur-md rounded-full border border-white/15">
+          Testimonials
+        </span>
+        <h5 class="text-3xl md:text-5xl font-bold text-white font-serif mt-4">
+          What Our Guests Say
+        </h5>
+        <p class="text-stone-300 mt-2 text-sm md:text-base">
+          Real experiences from guests who stayed at our farmhouses.
+        </p>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <button
+          type="button"
+          onclick="openReviewModal()"
+          class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-brand-orange text-white font-semibold text-sm hover:bg-orange-600 transition-all duration-300 hover:scale-105 shadow-lg"
+        >
+          <i class="fas fa-pen text-xs"></i> Write a Review
+        </button>
+
+        {% if ratings %}
+        <div class="hidden sm:flex items-center gap-2 ml-2">
+          <button
+            type="button"
+            onclick="shiftReviewSlide(-1)"
+            aria-label="Previous review"
+            class="w-11 h-11 rounded-full border border-white/25 bg-white/10 backdrop-blur-md text-white hover:bg-brand-orange hover:border-brand-orange flex items-center justify-center transition shadow-sm"
+          >
+            <i class="fas fa-arrow-left text-xs"></i>
+          </button>
+          <button
+            type="button"
+            onclick="shiftReviewSlide(1)"
+            aria-label="Next review"
+            class="w-11 h-11 rounded-full border border-white/25 bg-white/10 backdrop-blur-md text-white hover:bg-brand-orange hover:border-brand-orange flex items-center justify-center transition shadow-sm"
+          >
+            <i class="fas fa-arrow-right text-xs"></i>
+          </button>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+
+    {% if ratings %}
+    <div class="reveal-up relative overflow-hidden" style="transition-delay: 150ms;">
+      <div
+        id="reviewsTrack"
+        class="flex gap-6 transition-transform duration-700 ease-out will-change-transform"
+      >
+        {% for rating in ratings %}
+        <div class="review-slide flex-shrink-0 w-full sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)]">
+          <div class="bg-white/95 backdrop-blur-sm rounded-3xl p-6 md:p-8 shadow-xl border border-white/20 h-full flex flex-col hover:shadow-2xl hover:-translate-y-1 transition-all duration-300">
+            <div class="flex items-center justify-between mb-5">
+              <div class="text-brand-orange text-sm flex gap-0.5">
+                {{ rating.display_stars }}
+              </div>
+              <span class="text-xs text-stone-400">
+                {{ rating.created_at|date:"M d, Y" }}
+              </span>
+            </div>
+
+            {% if rating.review %}
+              <p class="text-stone-600 leading-relaxed mb-5 flex-1 line-clamp-5">
+                {{ rating.review }}
+              </p>
+            {% else %}
+              <p class="text-stone-400 text-sm mb-5 flex-1">No written review</p>
+            {% endif %}
+
+            {% with images=rating.images.all %}
+            {% if images %}
+            <div class="flex gap-2 mb-5 overflow-x-auto pb-1">
+              {% for img in images %}
+                {% if img.active and img.photo %}
+                <img
+                  src="{{ img.photo.url }}"
+                  alt="Guest photo"
+                  loading="lazy"
+                  class="w-16 h-16 object-cover rounded-xl border border-stone-100 flex-shrink-0 cursor-pointer hover:scale-105 transition"
+                  onclick="window.open('{{ img.photo.url }}', '_blank')"
+                >
+                {% endif %}
+              {% endfor %}
+            </div>
+            {% endif %}
+            {% endwith %}
+
+            <div class="flex items-center gap-4 pt-5 border-t border-stone-100 mt-auto">
+              <div class="w-11 h-11 rounded-full bg-brand-green/10 flex items-center justify-center text-brand-green font-bold text-sm shrink-0">
+                {% if rating.anonymous %}
+                  A
+                {% else %}
+                  {{ rating.user.get_full_name|default:rating.user.username|first|upper }}
+                {% endif %}
+              </div>
+              <div class="min-w-0">
+                <p class="font-semibold text-brand-green text-sm truncate">
+                  {% if rating.anonymous %}
+                    Anonymous Guest
+                  {% else %}
+                    {{ rating.user.get_full_name|default:rating.user.username }}
+                  {% endif %}
+                </p>
+                <p class="text-xs text-stone-500 truncate">
+                  Stayed at {{ rating.farmhouse.name }}
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+
+      <div id="reviewDots" class="flex justify-center items-center gap-2.5 mt-10"></div>
+    </div>
+    {% else %}
+    <div class="reveal-zoom max-w-md mx-auto text-center py-16 px-6 bg-white/95 backdrop-blur-sm rounded-[2rem] border border-white/20 shadow-xl">
+      <div class="w-16 h-16 mx-auto mb-5 rounded-full bg-orange-50 flex items-center justify-center">
+        <i class="fas fa-star text-brand-orange text-2xl"></i>
+      </div>
+      <p class="text-xl font-serif font-bold text-brand-green mb-2">No Reviews Yet</p>
+      <p class="text-stone-500 text-sm">Be the first to share your experience with us.</p>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<!-- ADD REVIEW MODAL -->
+<div
+  id="reviewModal"
+  class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-black/50 backdrop-blur-sm"
+>
+  <div class="bg-white rounded-[2rem] w-full max-w-lg max-h-[90vh] overflow-y-auto shadow-2xl relative">
+    <button
+      type="button"
+      onclick="closeReviewModal()"
+      class="absolute top-5 right-5 w-9 h-9 rounded-full bg-stone-100 hover:bg-stone-200 flex items-center justify-center text-stone-600 transition z-10"
+    >
+      <i class="fas fa-times text-sm"></i>
+    </button>
+
+    <div class="p-6 md:p-8">
+      <p class="text-xl md:text-2xl font-serif font-bold text-brand-green mb-1">
+        Share Your Experience
+      </p>
+      <p class="text-stone-500 text-sm mb-6">
+        Your review helps other guests choose the perfect stay.
+      </p>
+
+      <div
+        id="reviewLoginRequired"
+        class="hidden mb-5 p-4 bg-orange-50 border border-orange-200 rounded-xl text-sm text-stone-700"
+      >
+        Please <a href="{% url 'login' %}" class="text-brand-orange font-semibold underline">log in</a> to submit a review.
+      </div>
+
+      <form id="reviewForm" class="space-y-5" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <div>
+          <label class="block text-sm font-medium text-stone-700 mb-1.5">Select Farmhouse *</label>
+          <select
+            name="farmhouse_id"
+            id="modalFarmhouseSelect"
+            required
+            class="w-full px-4 py-3 bg-stone-50 border border-stone-300 rounded-xl focus:ring-2 focus:ring-brand-green focus:bg-white outline-none transition text-sm"
+          >
+            <option value="">Choose a farmhouse...</option>
+            {% for farmhouse in farmhouses %}
+              <option value="{{ farmhouse.id }}">{{ farmhouse.name }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-stone-700 mb-2">Your Rating *</label>
+          <div class="flex items-center gap-1" id="modalStarPicker"></div>
+          <input type="hidden" name="rating" id="modalRatingValue" value="0">
+          <p class="text-xs text-stone-400 mt-1.5">Click to rate (supports half stars)</p>
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-stone-700 mb-1.5">Your Review</label>
+          <textarea
+            name="review"
+            id="modalReviewText"
+            rows="4"
+            maxlength="1000"
+            placeholder="Tell us about your stay, the property, staff, facilities..."
+            class="w-full px-4 py-3 bg-stone-50 border border-stone-300 rounded-xl focus:ring-2 focus:ring-brand-green focus:bg-white outline-none transition resize-none text-sm"
+          ></textarea>
+          <p class="text-xs text-stone-400 mt-1 text-right"><span id="modalCharCount">0</span>/1000</p>
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-stone-700 mb-1.5">Photos (optional, max 5)</label>
+          <input
+            type="file"
+            name="images"
+            id="modalReviewImages"
+            accept="image/*"
+            multiple
+            class="w-full text-sm text-stone-500 file:mr-4 file:py-2.5 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-orange-50 file:text-brand-orange hover:file:bg-orange-100"
+          >
+          <div id="modalImagePreview" class="flex flex-wrap gap-3 mt-3"></div>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <input
+            type="checkbox"
+            name="anonymous"
+            id="modalAnonymousCheck"
+            value="true"
+            class="w-4 h-4 rounded border-stone-300 text-brand-orange focus:ring-brand-orange"
+          >
+          <label for="modalAnonymousCheck" class="text-sm text-stone-600">Post as Anonymous Guest</label>
+        </div>
+
+        <div id="modalFormMessage" class="hidden text-sm rounded-xl px-4 py-3"></div>
+
+        <button
+          type="submit"
+          id="modalSubmitBtn"
+          class="w-full bg-brand-green hover:bg-brand-orange text-white font-semibold py-3.5 rounded-xl transition-all duration-300 shadow-lg flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
+        >
+          <span id="modalSubmitText">Submit Review</span>
+          <i class="fas fa-paper-plane text-xs" id="modalSubmitIcon"></i>
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ================================================= -->
+<!-- CONTACT SECTION — EDITORIAL MINIMALIST (BLACK OVERLAY) -->
+<!-- ================================================= -->
+<section id="contact" class="py-20 md:py-28 bg-white overflow-hidden">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-stretch">
+
+      <div class="reveal-left lg:col-span-5 relative rounded-[2.5rem] overflow-hidden min-h-[420px] shadow-xl flex flex-col justify-end p-8 sm:p-10 group">
+        <img
+          src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1000&q=80"
+          alt="MeeFarm Stays"
+          class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+        >
+        <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/50 to-black/10"></div>
+
+        <div class="relative z-10 text-white space-y-4">
+          <span class="text-brand-orange text-xs font-semibold uppercase tracking-[0.25em]">
+            Direct Hospitality
+          </span>
+          <h4 class="font-serif text-3xl sm:text-4xl font-bold leading-tight">
+            We're here to host your best weekend.
+          </h4>
+          <div class="pt-4 border-t border-white/20 space-y-2 text-sm text-white/85">
+            <p><i class="fas fa-phone text-brand-orange w-5"></i> +91 77024 93890</p>
+            <p><i class="fas fa-envelope text-brand-orange w-5"></i> hrfarmstays@gmail.com</p>
+            <p class="text-xs text-white/75 flex items-start gap-1">
+              <i class="fas fa-map-marker-alt text-brand-orange w-5 mt-0.5 shrink-0"></i>
+              <span>Green view farmhouse, near s.v.college, Tolkatta, Hyderabad 501504</span>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal-right lg:col-span-7 flex flex-col justify-center">
+        <span class="text-brand-green text-xs font-bold uppercase tracking-[0.22em] mb-3">
+          Contact Us
+        </span>
+        <h5 class="font-serif text-4xl sm:text-5xl font-bold text-stone-900 mb-3">
+          Send us a message
+        </h5>
+        <p class="text-stone-500 text-sm sm:text-base mb-10 max-w-lg">
+          Tell us which farmhouse you're interested in and we'll respond with availability and details.
+        </p>
+
+        <form method="POST" action="{% url 'home' %}" class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-7">
+          {% csrf_token %}
+          <input type="hidden" name="form_type" value="contact">
+
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-[0.16em] text-stone-500 mb-1">First Name *</label>
+            <input type="text" name="first_name" placeholder="John" required
+                   class="w-full bg-transparent border-0 border-b-2 border-stone-200 focus:border-brand-green py-2.5 text-sm text-stone-900 placeholder-stone-400 outline-none transition">
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-[0.16em] text-stone-500 mb-1">Last Name *</label>
+            <input type="text" name="last_name" placeholder="Doe" required
+                   class="w-full bg-transparent border-0 border-b-2 border-stone-200 focus:border-brand-green py-2.5 text-sm text-stone-900 placeholder-stone-400 outline-none transition">
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-[0.16em] text-stone-500 mb-1">Email Address *</label>
+            <input type="email" name="email" placeholder="you@example.com" required
+                   class="w-full bg-transparent border-0 border-b-2 border-stone-200 focus:border-brand-green py-2.5 text-sm text-stone-900 placeholder-stone-400 outline-none transition">
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-[0.16em] text-stone-500 mb-1">Phone Number</label>
+            <input type="tel" name="phone" placeholder="+91 98765 43210"
+                   class="w-full bg-transparent border-0 border-b-2 border-stone-200 focus:border-brand-green py-2.5 text-sm text-stone-900 placeholder-stone-400 outline-none transition">
+          </div>
+
+          <div class="sm:col-span-2">
+            <label class="block text-[11px] font-bold uppercase tracking-[0.16em] text-stone-500 mb-1">Select Farmhouse *</label>
+            <select name="farmhouse" required
+                    class="w-full bg-transparent border-0 border-b-2 border-stone-200 focus:border-brand-green py-2.5 text-sm text-stone-900 outline-none transition">
+              <option value="">Choose a farmhouse...</option>
+              {% for farmhouse in farmhouses %}
+                <option value="{{ farmhouse.pk }}">{{ farmhouse.name }}</option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <div class="sm:col-span-2">
+            <label class="block text-[11px] font-bold uppercase tracking-[0.16em] text-stone-500 mb-1">Message *</label>
+            <textarea name="message" rows="3" placeholder="Tell us about your event or stay dates..." required
+                      class="w-full bg-transparent border-0 border-b-2 border-stone-200 focus:border-brand-green py-2.5 text-sm text-stone-900 placeholder-stone-400 outline-none transition resize-none"></textarea>
+          </div>
+
+          <div class="sm:col-span-2 pt-3">
+            <button type="submit"
+                    class="inline-flex items-center justify-center gap-3 px-10 py-4 rounded-full bg-black hover:bg-brand-orange text-white hover:text-black text-xs font-bold uppercase tracking-[0.18em] transition-all duration-300 hover:scale-[1.03] shadow-lg">
+              Send Message <i class="fas fa-arrow-right text-xs"></i>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================= -->
+<!-- SCRIPTS: SCROLL REVEAL + REVIEWS SLIDER + MODAL -->
+<!-- ================================================= -->
+<script>
+  /* ---------- Universal Scroll Reveal (All Sections) ---------- */
+/* ---------- Universal Scroll Reveal (Repeats Every Scroll) ---------- */
+  document.addEventListener("DOMContentLoaded", function () {
+    const revealEls = document.querySelectorAll(
+      ".reveal-up, .reveal-left, .reveal-right, .reveal-zoom, .reveal-card"
+    );
+    if (!revealEls.length) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+          } else {
+            entry.target.classList.remove("is-visible");
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+    );
+
+    revealEls.forEach((el) => observer.observe(el));
+  });
+
+  /* ---------- Add Review Modal ---------- */
+  const IS_AUTHENTICATED = {{ request.user.is_authenticated|yesno:"true,false" }};
+  const API_BASE = "/rating/api";
+  let modalSelectedRating = 0;
+
+  function openReviewModal() {
+    const modal = document.getElementById("reviewModal");
+    modal.classList.remove("hidden");
+    modal.classList.add("flex");
+    document.body.style.overflow = "hidden";
+    document.getElementById("reviewLoginRequired").classList.toggle("hidden", IS_AUTHENTICATED);
+    document.getElementById("reviewForm").reset();
+    modalSelectedRating = 0;
+    document.getElementById("modalRatingValue").value = 0;
+    previewModalRating(0);
+    document.getElementById("modalImagePreview").innerHTML = "";
+    document.getElementById("modalCharCount").textContent = "0";
+    document.getElementById("modalFormMessage").classList.add("hidden");
+  }
+
+  function closeReviewModal() {
+    const modal = document.getElementById("reviewModal");
+    modal.classList.add("hidden");
+    modal.classList.remove("flex");
+    document.body.style.overflow = "";
+  }
+
+  document.getElementById("reviewModal")?.addEventListener("click", function (e) {
+    if (e.target === this) closeReviewModal();
+  });
+
+  function buildModalStarPicker() {
+    const container = document.getElementById("modalStarPicker");
+    if (!container) return;
+    container.innerHTML = "";
+    for (let i = 1; i <= 5; i++) {
+      const star = document.createElement("button");
+      star.type = "button";
+      star.className = "text-2xl text-stone-300 hover:text-brand-orange transition-colors focus:outline-none";
+      star.innerHTML = '<i class="far fa-star"></i>';
+      star.addEventListener("click", () => setModalRating(i));
+      star.addEventListener("mousemove", (e) => {
+        const rect = star.getBoundingClientRect();
+        previewModalRating((e.clientX - rect.left) < rect.width / 2 ? i - 0.5 : i);
+      });
+      star.addEventListener("mouseleave", () => previewModalRating(modalSelectedRating));
+      container.appendChild(star);
+    }
+  }
+
+  function setModalRating(value) {
+    modalSelectedRating = value;
+    document.getElementById("modalRatingValue").value = value;
+    previewModalRating(value);
+  }
+
+  function previewModalRating(value) {
+    document.querySelectorAll("#modalStarPicker button").forEach((btn, idx) => {
+      const starValue = idx + 1;
+      const icon = btn.querySelector("i");
+      if (value >= starValue) icon.className = "fas fa-star text-brand-orange";
+      else if (value >= starValue - 0.5) icon.className = "fas fa-star-half-alt text-brand-orange";
+      else icon.className = "far fa-star text-stone-300";
+    });
+  }
+
+  document.getElementById("modalReviewText")?.addEventListener("input", function () {
+    document.getElementById("modalCharCount").textContent = this.value.length;
+  });
+
+  document.getElementById("modalReviewImages")?.addEventListener("change", function () {
+    const preview = document.getElementById("modalImagePreview");
+    preview.innerHTML = "";
+    Array.from(this.files).slice(0, 5).forEach((file) => {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = document.createElement("img");
+        img.src = e.target.result;
+        img.className = "w-16 h-16 object-cover rounded-xl border border-stone-200";
+        preview.appendChild(img);
+      };
+      reader.readAsDataURL(file);
+    });
+  });
+
+  document.getElementById("reviewForm")?.addEventListener("submit", async function (e) {
+    e.preventDefault();
+    if (!IS_AUTHENTICATED) {
+      document.getElementById("reviewLoginRequired").classList.remove("hidden");
+      return;
+    }
+    const farmhouseId = document.getElementById("modalFarmhouseSelect").value;
+    const rating = parseFloat(document.getElementById("modalRatingValue").value);
+    if (!farmhouseId) return showModalMessage("Please select a farmhouse.", "error");
+    if (rating < 1 || rating > 5) return showModalMessage("Please select a rating between 1 and 5.", "error");
+
+    const formData = new FormData(this);
+    formData.set("rating", rating);
+    formData.set("anonymous", document.getElementById("modalAnonymousCheck").checked ? "true" : "false");
+
+    const btn = document.getElementById("modalSubmitBtn");
+    const txt = document.getElementById("modalSubmitText");
+    const icon = document.getElementById("modalSubmitIcon");
+    btn.disabled = true;
+    txt.textContent = "Submitting...";
+    icon.className = "fas fa-spinner fa-spin text-xs";
+
+    try {
+      const res = await fetch(`${API_BASE}/farmhouses/${farmhouseId}/ratings/create/`, {
+        method: "POST",
+        body: formData,
+        headers: { "X-CSRFToken": document.querySelector("[name=csrfmiddlewaretoken]").value }
+      });
+      const data = await res.json();
+      if (data.success) {
+        showModalMessage(data.message || "Review submitted successfully!", "success");
+        setTimeout(() => { closeReviewModal(); window.location.reload(); }, 1500);
+      } else {
+        showModalMessage(data.message || "Something went wrong.", "error");
+      }
+    } catch {
+      showModalMessage("Network error. Please try again.", "error");
+    } finally {
+      btn.disabled = false;
+      txt.textContent = "Submit Review";
+      icon.className = "fas fa-paper-plane text-xs";
+    }
+  });
+
+  function showModalMessage(msg, type) {
+    const el = document.getElementById("modalFormMessage");
+    el.textContent = msg;
+    el.className = `text-sm rounded-xl px-4 py-3 ${
+      type === "success"
+        ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
+        : "bg-red-50 text-red-700 border border-red-200"
+    }`;
+    el.classList.remove("hidden");
+  }
+
+  /* ---------- Reviews Slider with Prev/Next ---------- */
+  let currentReviewSlide = 0;
+  let reviewSlidesPerView = 1;
+  let totalReviewSlides = 0;
+  let reviewTrack = null;
+  let reviewDotsContainer = null;
+  let reviewAutoplay = null;
+
+  function getReviewSlidesPerView() {
+    if (window.innerWidth >= 1024) return 3;
+    if (window.innerWidth >= 640) return 2;
+    return 1;
+  }
+
+  function updateReviewSlider() {
+    if (!reviewTrack) return;
+    const slides = reviewTrack.querySelectorAll(".review-slide");
+    if (!slides.length) return;
+
+    totalReviewSlides = slides.length;
+    reviewSlidesPerView = getReviewSlidesPerView();
+    const maxIndex = Math.max(0, totalReviewSlides - reviewSlidesPerView);
+    if (currentReviewSlide > maxIndex) currentReviewSlide = maxIndex;
+    if (currentReviewSlide < 0) currentReviewSlide = 0;
+
+    const offset = currentReviewSlide * (slides[0].getBoundingClientRect().width + 24);
+    reviewTrack.style.transform = `translateX(-${offset}px)`;
+
+    if (reviewDotsContainer) {
+      reviewDotsContainer.innerHTML = "";
+      for (let i = 0; i <= maxIndex; i++) {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.setAttribute("aria-label", `Go to slide ${i + 1}`);
+        dot.className = i === currentReviewSlide
+          ? "w-8 h-1.5 rounded-full bg-brand-orange transition-all duration-300"
+          : "w-2.5 h-2.5 rounded-full bg-stone-300 hover:bg-stone-400 transition-all duration-300";
+        dot.addEventListener("click", () => {
+          currentReviewSlide = i;
+          updateReviewSlider();
+          restartReviewAutoplay();
+        });
+        reviewDotsContainer.appendChild(dot);
+      }
+    }
+  }
+
+  function shiftReviewSlide(direction) {
+    const maxIndex = Math.max(0, totalReviewSlides - reviewSlidesPerView);
+    if (maxIndex === 0) return;
+    currentReviewSlide += direction;
+    if (currentReviewSlide > maxIndex) currentReviewSlide = 0;
+    if (currentReviewSlide < 0) currentReviewSlide = maxIndex;
+    updateReviewSlider();
+    restartReviewAutoplay();
+  }
+
+  function startReviewAutoplay() {
+    clearInterval(reviewAutoplay);
+    reviewAutoplay = setInterval(() => shiftReviewSlide(1), 5000);
+  }
+
+  function restartReviewAutoplay() {
+    clearInterval(reviewAutoplay);
+    startReviewAutoplay();
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    buildModalStarPicker();
+    reviewTrack = document.getElementById("reviewsTrack");
+    reviewDotsContainer = document.getElementById("reviewDots");
+    if (reviewTrack) {
+      setTimeout(() => {
+        updateReviewSlider();
+        startReviewAutoplay();
+      }, 100);
+      reviewTrack.addEventListener("mouseenter", () => clearInterval(reviewAutoplay));
+      reviewTrack.addEventListener("mouseleave", startReviewAutoplay);
+      let resizeTimer;
+      window.addEventListener("resize", () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(updateReviewSlider, 150);
+      });
+    }
+  });
+</script>
+
+{% endblock %}

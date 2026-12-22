@@ -1,0 +1,422 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+
+
+    
+
+    <meta name="google-site-verification" content="U6AKSfNLptGd6Lm9GYsS9EYsC_e7wssI2Wm9cB2PmCU" />
+
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TBWHJBJ9"></script>
+    <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    </script>
+
+
+    
+    {% block seo %}
+        {% if page_seo %}
+            <title>{{ page_seo.meta_title }}</title>
+
+            <meta name="description"
+                  content="{{ page_seo.meta_description }}">
+
+            {% if page_seo.meta_keywords %}
+                <meta name="keywords"
+                      content="{{ page_seo.meta_keywords }}">
+            {% endif %}
+        {% else %}
+            <title>Farmhouses in Moinabad, Hyderabad | HR Farm Stays</title>
+
+            <meta name="description"
+                  content="Explore the best farmhouses in Moinabad, Hyderabad with private pools, spacious lawns and comfortable stays. Book RS Farmhouse and Gold Finch Farmhouse at HR Farm Stays.">
+        {% endif %}
+
+        {% comment %} <link rel="canonical" href="https://hrfarmstays.com/"> {% endcomment %}
+
+         <link rel="canonical" href="https://hrfarmstays.com{{ request.path }}">
+    {% endblock %}
+
+    
+    {% comment %} <title>
+        {% block title %}
+            HR Farm Stays - Crafted for Recreation
+        {% endblock %}
+    </title> {% endcomment %}
+
+
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    >
+
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+
+
+    
+
+
+
+
+
+
+
+
+    <!-- Tailwind Configuration -->
+
+    <script>
+
+        tailwind.config = {
+
+            theme: {
+
+                extend: {
+
+                    colors: {
+
+                        brand: {
+
+                            green: "#2d4a36",
+
+                            orange: "#f58c22",
+
+                            light: "#f9f9f6"
+
+                        }
+
+                    },
+
+
+                    fontFamily: {
+
+                        sans: [
+                            "Poppins",
+                            "sans-serif"
+                        ],
+
+                        serif: [
+                            "Playfair Display",
+                            "serif"
+                        ]
+
+                    }
+
+                }
+
+            }
+
+        }
+
+    </script>
+
+
+    <!-- Common CSS -->
+
+    <style>
+
+        body {
+            font-family: "Poppins", sans-serif;
+        }
+
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+
+            font-family: "Playfair Display", serif;
+
+        }
+
+
+        .font-serif {
+
+            font-family: "Playfair Display", serif;
+
+        }
+
+
+        /* =========================
+           HOME PAGE
+        ========================= */
+
+        .hero-bg {
+
+            background:
+
+                linear-gradient(
+                    rgba(45, 74, 54, 0.70),
+                    rgba(0, 0, 0, 0.55)
+                ),
+
+                url("https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1920&q=80");
+
+            background-size: cover;
+
+            background-position: center;
+
+            background-attachment: fixed;
+
+        }
+
+
+        /* =========================
+           GLASS
+        ========================= */
+
+        .glass {
+
+            background: rgba(255, 255, 255, 0.12);
+
+            backdrop-filter: blur(12px);
+
+            -webkit-backdrop-filter: blur(12px);
+
+            border: 1px solid rgba(255, 255, 255, 0.20);
+
+        }
+
+
+        /* =========================
+           LOGIN / AUTH
+        ========================= */
+
+        .auth-bg {
+
+            background:
+
+                linear-gradient(
+                    rgba(0, 0, 0, 0.55),
+                    rgba(0, 0, 0, 0.78)
+                ),
+
+                url("https://images.unsplash.com/photo-1499696010180-025ef6e1a8f9?auto=format&fit=crop&w=1920&q=80");
+
+            background-size: cover;
+
+            background-position: center;
+
+            background-attachment: fixed;
+
+        }
+
+
+        .glass-card {
+
+            background: rgba(255, 255, 255, 0.14);
+
+            backdrop-filter: blur(18px);
+
+            -webkit-backdrop-filter: blur(18px);
+
+            border: 1px solid rgba(255, 255, 255, 0.22);
+
+        }
+
+
+        .glass-input {
+
+            background: rgba(255, 255, 255, 0.10);
+
+            border: 1px solid rgba(255, 255, 255, 0.20);
+
+            color: white;
+
+        }
+
+
+        .glass-input::placeholder {
+
+            color: rgba(255, 255, 255, 0.50);
+
+        }
+
+
+        .glass-input:focus {
+
+            outline: none;
+
+            border-color: #f58c22;
+
+            box-shadow:
+                0 0 0 2px rgba(245, 140, 34, 0.25);
+
+        }
+
+
+        /* =========================
+           MOBILE MENU
+        ========================= */
+
+        #mobileMenu {
+
+            transition: all 0.3s ease;
+
+        }
+
+
+        /* =========================
+           SCROLLBAR
+        ========================= */
+
+        .scrollbar-hide::-webkit-scrollbar {
+
+            display: none;
+
+        }
+
+
+        .scrollbar-hide {
+
+            scrollbar-width: none;
+
+        }
+
+
+        /* =========================
+           SMOOTH SCROLL
+        ========================= */
+
+        html {
+
+            scroll-behavior: smooth;
+
+        }
+
+
+        main {
+
+            padding-top: 0;
+
+        }
+
+    </style>
+
+
+    {% block extra_css %}
+    {% endblock %}
+
+</head>
+
+
+<body class="bg-brand-light text-stone-800">
+
+       {% include "header.html" %}
+
+       <!-- Django Success / Error Messages -->
+{% if messages %}
+<div id="djangoMessages"
+     class="fixed top-24 left-1/2 -translate-x-1/2 z-[9999]
+            w-[calc(100%-2rem)] max-w-2xl px-4">
+
+    {% for message in messages %}
+
+    <div class="flex items-center gap-3 p-4 mb-3 rounded-xl border shadow-xl
+        {% if message.tags == 'success' %}
+            bg-emerald-50 border-emerald-300 text-emerald-800
+        {% elif message.tags == 'error' %}
+            bg-red-50 border-red-300 text-red-800
+        {% else %}
+            bg-blue-50 border-blue-300 text-blue-800
+        {% endif %}">
+
+        <i class="fas
+            {% if message.tags == 'success' %}
+                fa-check-circle
+            {% elif message.tags == 'error' %}
+                fa-exclamation-circle
+            {% else %}
+                fa-info-circle
+            {% endif %}
+            text-xl">
+        </i>
+
+        <p class="text-sm font-medium flex-1">
+            {{ message }}
+        </p>
+
+        <button type="button"
+                onclick="this.parentElement.remove()"
+                class="text-current opacity-60 hover:opacity-100">
+            <i class="fas fa-times"></i>
+        </button>
+
+    </div>
+
+    {% endfor %}
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const messages = document.getElementById("djangoMessages");
+
+    if (messages) {
+        setTimeout(function () {
+            messages.style.transition = "opacity 0.5s ease";
+            messages.style.opacity = "0";
+
+            setTimeout(function () {
+                messages.remove();
+            }, 500);
+        }, 5000);
+    }
+});
+</script>
+{% endif %}
+
+
+    {% block content %}
+    {% endblock %}
+
+
+    {% block extra_js %}
+    {% endblock %}
+
+    {% include "footer.html" %}
+</body>
+
+</html>
+
+
+
+
+
+
+
+
+

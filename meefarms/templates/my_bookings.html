@@ -1,0 +1,840 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}My Bookings | HR Farm Stays{% endblock %}
+
+{% block content %}
+<div class="min-h-screen bg-[#f6f7f2]">
+
+    <!-- Header -->
+    <header class="bg-[#173f32] text-white">
+        <div class="mx-auto flex max-w-7xl flex-col justify-between gap-4 px-4 pb-8 pt-24 sm:flex-row sm:items-center sm:px-6 lg:px-8">
+            <div>
+                <p class="text-xs font-bold uppercase tracking-[0.22em] text-lime-300">HR Farm Stays</p>
+                <h1 class="mt-2 text-3xl font-extrabold sm:text-4xl">My Bookings</h1>
+                <p class="mt-2 text-sm text-emerald-100">Manage reservations, payments and cancellation requests.</p>
+            </div>
+            <a href="/" class="inline-flex items-center justify-center rounded-xl bg-lime-300 px-5 py-3 text-sm font-bold text-[#173f32] hover:bg-lime-200">
+                + Book a Farmhouse
+            </a>
+        </div>
+    </header>
+
+    <main class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+
+        <!-- Messages -->
+        {% if messages %}
+        <div class="mb-5 space-y-3" aria-live="polite">
+            {% for message in messages %}
+            <div class="rounded-xl border px-4 py-3 text-sm font-medium
+                {% if message.tags == 'success' %}
+                    border-emerald-200 bg-emerald-50 text-emerald-800
+                {% elif message.tags == 'error' %}
+                    border-rose-200 bg-rose-50 text-rose-800
+                {% else %}
+                    border-slate-200 bg-white text-slate-700
+                {% endif %}">
+                {{ message }}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+      
+        <div class="grid min-w-0 grid-cols-1 items-start gap-5 lg:grid-cols-12">
+
+            <!-- RIGHT DETAILS: top on mobile, right on desktop -->
+            <section class="order-1 min-w-0 lg:order-2 lg:col-span-7">
+                <div class="overflow-hidden rounded-2xl border border-[#e5e8de] bg-white shadow-sm">
+
+                    <!-- Empty state -->
+                    <div id="detailPlaceholder" class="px-5 py-14 text-center sm:px-10">
+                        <div class="mx-auto flex h-20 w-20 items-center justify-center rounded-3xl bg-[#edf3e9] text-4xl">🌿</div>
+                        <h2 class="mt-5 text-xl font-extrabold text-[#173f32]">Your Booking Details</h2>
+                        <p class="mx-auto mt-2 max-w-sm text-sm leading-6 text-slate-500">
+                            Select a reservation from your booking list below to view all details.
+                        </p>
+                    </div>
+
+                    <!-- Selected booking details -->
+                    <div id="selectedBookingDetails" class="hidden">
+
+                        <div class="bg-gradient-to-br from-[#173f32] to-[#285d45] p-5 text-white sm:p-8">
+                            <p class="text-xs font-bold uppercase tracking-[0.2em] text-emerald-100">Reservation Details</p>
+                            <h2 id="detailFarmhouse" class="mt-3 break-words text-2xl font-extrabold sm:text-3xl"></h2>
+                            <p class="mt-2 break-all text-sm text-emerald-100">
+                                Booking ID: <span id="detailReference" class="font-bold text-white"></span>
+                            </p>
+                            <div class="mt-5 flex flex-wrap items-center gap-3">
+                                <span id="detailStatus" class="rounded-full bg-white/15 px-3 py-1.5 text-xs font-bold"></span>
+                                <span class="text-xs text-emerald-100">Booked on <span id="detailCreated"></span></span>
+                            </div>
+                        </div>
+
+                        <div class="space-y-7 p-4 sm:p-7">
+
+                            <!-- Stay information -->
+                            <section>
+                                <div class="mb-4 flex items-center justify-between gap-3">
+                                    <h3 class="font-extrabold text-[#173f32]">Stay Information</h3>
+                                    <span class="rounded-lg bg-[#f0f5ed] px-3 py-1.5 text-xs font-bold text-[#245b43]">
+                                        <span id="detailNights"></span> night(s)
+                                    </span>
+                                </div>
+
+                                <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                                    <div class="rounded-2xl border border-[#e6e9df] bg-[#fafbf8] p-4">
+                                        <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Check-in</p>
+                                        <p id="detailCheckin" class="mt-2 font-extrabold text-[#173f32]"></p>
+                                        <p id="detailCheckinTime" class="mt-1 text-xs text-slate-500"></p>
+                                    </div>
+                                    <div class="rounded-2xl border border-[#e6e9df] bg-[#fafbf8] p-4">
+                                        <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Check-out</p>
+                                        <p id="detailCheckout" class="mt-2 font-extrabold text-[#173f32]"></p>
+                                        <p class="mt-1 text-xs text-slate-500">Departure date</p>
+                                    </div>
+                                </div>
+
+                                <div id="addressSection" class="mt-3 hidden rounded-xl border border-slate-100 p-4">
+                                    <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Guest Address</p>
+                                    <p id="detailAddress" class="mt-2 whitespace-pre-line text-sm leading-6 text-slate-700"></p>
+                                </div>
+                            </section>
+
+                            <!-- Price breakdown -->
+                            <section>
+                                <h3 class="mb-4 font-extrabold text-[#173f32]">Price Breakdown</h3>
+                                <div class="rounded-2xl border border-[#e6e9df] p-4 sm:p-5">
+                                    <div class="space-y-3 text-sm">
+                                        <div class="flex items-center justify-between gap-4">
+                                            <span class="text-slate-500">Subtotal</span>
+                                            <span id="detailSubtotal" class="font-semibold text-slate-700"></span>
+                                        </div>
+                                        <div class="flex items-center justify-between gap-4">
+                                            <span class="text-slate-500">Discount</span>
+                                            <span id="detailDiscount" class="font-semibold text-emerald-700"></span>
+                                        </div>
+                                        <div class="flex items-center justify-between gap-4">
+                                            <span class="text-slate-500">Taxes / Charges</span>
+                                            <span id="detailTax" class="font-semibold text-slate-700"></span>
+                                        </div>
+                                        <div id="couponRow" class="hidden items-center justify-between gap-4 rounded-lg bg-emerald-50 px-3 py-2">
+                                            <span class="text-emerald-800">Coupon Applied</span>
+                                            <span id="detailCoupon" class="font-extrabold text-emerald-800"></span>
+                                        </div>
+                                    </div>
+                                    <div class="my-4 border-t border-dashed border-slate-200"></div>
+                                    <div class="flex items-center justify-between gap-4">
+                                        <span class="font-bold text-[#173f32]">Total Booking Amount</span>
+                                        <span id="detailTotal" class="text-xl font-extrabold text-[#173f32]"></span>
+                                    </div>
+                                </div>
+                            </section>
+
+                            <!-- Payment details -->
+                            <section>
+                                <h3 class="mb-4 font-extrabold text-[#173f32]">Payment Details</h3>
+                                <div class="rounded-2xl border border-[#e6e9df] p-4 sm:p-5">
+                                    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                                        <div class="rounded-xl bg-[#fafbf8] p-3">
+                                            <p class="text-xs text-slate-500">Payment Plan</p>
+                                            <p id="detailPaymentMethod" class="mt-1 text-sm font-bold text-slate-800"></p>
+                                        </div>
+                                        <div class="rounded-xl bg-[#fafbf8] p-3">
+                                            <p class="text-xs text-slate-500">Payment Status</p>
+                                            <p id="detailPaymentStatus" class="mt-1 text-sm font-extrabold"></p>
+                                        </div>
+                                        <div class="rounded-xl bg-[#fafbf8] p-3">
+                                            <p class="text-xs text-slate-500">Amount Recorded as Paid</p>
+                                            <p id="detailAdvance" class="mt-1 text-sm font-bold text-emerald-700"></p>
+                                        </div>
+                                        <div class="rounded-xl bg-[#fafbf8] p-3">
+                                            <p class="text-xs text-slate-500">Payment Received Via</p>
+                                            <p id="detailActualMethod" class="mt-1 text-sm font-bold text-slate-800"></p>
+                                        </div>
+                                    </div>
+                                    <div class="mt-4 flex items-center justify-between gap-4 rounded-xl bg-amber-50 px-4 py-3">
+                                        <span class="text-sm font-semibold text-amber-900">Remaining Amount</span>
+                                        <span id="detailRemaining" class="text-lg font-extrabold text-amber-900"></span>
+                                    </div>
+                                    <p class="mt-3 text-xs leading-5 text-slate-500">
+                                        Contact support if your recorded payment details appear incorrect.
+                                    </p>
+                                </div>
+                            </section>
+<!-- Cancellation Refund Details -->
+<section id="detailRefundSection"
+         class="hidden rounded-2xl border border-emerald-200 bg-emerald-50 p-4 sm:p-5">
+
+    <h3 class="font-extrabold text-emerald-900">
+        Cancellation Refund Details
+    </h3>
+
+    <div class="mt-4 space-y-3">
+        <div class="flex items-center justify-between gap-3">
+            <span class="text-sm text-emerald-700">Refund Percentage</span>
+            <span id="detailRefundPercent"
+                  class="font-bold text-emerald-900">0%</span>
+        </div>
+
+        <div class="flex items-center justify-between gap-3 border-t border-emerald-200 pt-3">
+            <span class="text-sm font-semibold text-emerald-800">
+                Refund Amount
+            </span>
+            <span id="detailRefundAmount"
+                  class="text-xl font-extrabold text-emerald-800">
+                ₹0.00
+            </span>
+        </div>
+    </div>
+
+    <p class="mt-3 text-xs text-emerald-700">
+        This is the refund amount calculated for your cancelled booking.
+    </p>
+</section>
+                            <!-- Special requests -->
+                            <section id="specialRequestSection" class="hidden">
+                                <h3 class="mb-3 font-extrabold text-[#173f32]">Special Requests</h3>
+                                <div id="detailSpecial" class="whitespace-pre-line rounded-2xl bg-[#fafbf8] p-4 text-sm leading-6 text-slate-600"></div>
+                            </section>
+
+                            <!-- Action buttons -->
+                            <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                                <button type="button" id="openCancellationButton"
+                                        onclick="openCancellationPanel()"
+                                        class="hidden items-center justify-center rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-bold text-rose-700 transition hover:bg-rose-100 sm:col-span-2">
+                                    Cancel Booking
+                                </button>
+                                <a href="/contact/" class="inline-flex items-center justify-center rounded-xl border border-[#dce4d7] px-4 py-3 text-sm font-bold text-[#245b43] hover:bg-[#f0f5ed]">
+                                    Contact Support
+                                </a>
+                                <a href="/" class="inline-flex items-center justify-center rounded-xl bg-[#245b43] px-4 py-3 text-sm font-bold text-white hover:bg-[#173f32]">
+                                    Explore More Stays →
+                                </a>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- LEFT BOOKING LIST: below details on mobile, left on desktop -->
+            <section class="order-2 min-w-0 overflow-hidden rounded-2xl border border-[#e5e8de] bg-white shadow-sm lg:order-1 lg:col-span-5">
+                <div class="border-b border-[#e9ebe4] p-4 sm:p-5">
+                    <div class="flex items-start justify-between gap-3">
+                        <div>
+                            <h2 class="text-lg font-extrabold text-[#173f32]">Your Reservations</h2>
+                            <p class="mt-1 text-sm text-slate-500">Select a booking to view details.</p>
+                        </div>
+                        <span class="rounded-full bg-[#edf3e9] px-3 py-1 text-xs font-bold text-[#245b43]">
+                            {{ bookings|length }} shown
+                        </span>
+                    </div>
+
+                    <form method="get" action="{% url 'user-booking-list' %}" class="mt-4 space-y-3">
+                        <input type="search" name="search" value="{{ request.GET.search|default:'' }}"
+                               placeholder="Search booking ID or farmhouse..."
+                               class="w-full rounded-xl border border-slate-200 bg-[#fafbf8] px-4 py-3 text-sm outline-none focus:border-emerald-600 focus:ring-4 focus:ring-emerald-50">
+
+                        <div class="grid grid-cols-1 gap-2 sm:grid-cols-[1fr_auto_auto]">
+                            <select name="status" class="w-full rounded-xl border border-slate-200 bg-white px-3 py-3 text-sm text-slate-700 outline-none focus:border-emerald-600">
+                                <option value="">All Statuses</option>
+                                <option value="pending" {% if request.GET.status == "pending" %}selected{% endif %}>Pending</option>
+                                <option value="confirmed" {% if request.GET.status == "confirmed" %}selected{% endif %}>Confirmed</option>
+                                <option value="completed" {% if request.GET.status == "completed" %}selected{% endif %}>Completed</option>
+                                <option value="cancelled" {% if request.GET.status == "cancelled" %}selected{% endif %}>Cancelled</option>
+                            </select>
+                            <button type="submit" class="rounded-xl bg-[#245b43] px-5 py-3 text-sm font-bold text-white hover:bg-[#173f32]">Search</button>
+                            <a href="{% url 'user-booking-list' %}" class="inline-flex items-center justify-center rounded-xl border border-slate-200 px-4 py-3 text-sm font-semibold text-slate-600 hover:bg-slate-50">Reset</a>
+                        </div>
+                    </form>
+                </div>
+
+                <div id="bookingList" class="max-h-[720px] overflow-y-auto p-3">
+                    {% for booking in bookings %}
+                    <button type="button"
+                            data-booking-id="{{ booking.pk }}"
+                            aria-pressed="false"
+                            onclick="showBooking('{{ booking.pk }}', this)"
+                            class="booking-item mb-2 block w-full rounded-xl border border-transparent p-4 text-left transition hover:border-emerald-200 hover:bg-emerald-50/60 focus:outline-none focus:ring-2 focus:ring-emerald-300">
+
+                        <div class="flex items-start justify-between gap-3">
+                            <div class="min-w-0">
+                                <p class="break-all text-xs font-bold tracking-wide text-slate-400">{{ booking.booking_id }}</p>
+                                <h3 class="mt-1 truncate font-extrabold text-[#173f32]">{{ booking.farmhouse.name|default:"Farmhouse reservation" }}</h3>
+                            </div>
+                            {% if booking.status == "confirmed" %}
+                                <span class="shrink-0 rounded-full bg-emerald-100 px-2.5 py-1 text-[11px] font-bold text-emerald-800">Confirmed</span>
+                            {% elif booking.status == "pending" %}
+                                <span class="shrink-0 rounded-full bg-amber-100 px-2.5 py-1 text-[11px] font-bold text-amber-800">Pending</span>
+                            {% elif booking.status == "completed" %}
+                                <span class="shrink-0 rounded-full bg-sky-100 px-2.5 py-1 text-[11px] font-bold text-sky-800">Completed</span>
+                            {% elif booking.status == "cancelled" %}
+                                <span class="shrink-0 rounded-full bg-rose-100 px-2.5 py-1 text-[11px] font-bold text-rose-800">Cancelled</span>
+                            {% else %}
+                                <span class="shrink-0 rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-bold text-slate-600">{{ booking.get_status_display|default:booking.status|title }}</span>
+                            {% endif %}
+                        </div>
+
+                        <div class="mt-4 flex items-end justify-between gap-3">
+                            <div>
+                                <p class="text-xs text-slate-500">
+                                    {{ booking.check_in|date:"d M Y" }} → {{ booking.check_out|date:"d M Y" }}
+                                </p>
+                                <p class="mt-1 text-xs text-slate-400">{{ booking.nights|default:"—" }} night(s)</p>
+                            </div>
+                            <p class="shrink-0 text-base font-extrabold text-[#245b43]">₹{{ booking.total_amount|default:0|floatformat:2 }}</p>
+                        </div>
+
+
+
+                        
+
+
+                        <div class="mt-3 flex items-center justify-between gap-2 border-t border-slate-100 pt-3">
+                            <span class="text-xs text-slate-500">
+                                Payment: {{ booking.get_payment_status_display|default:booking.payment_status|default:"Pending" }}
+                            </span>
+                            <span class="text-xs font-bold text-[#245b43]">View details →</span>
+                        </div>
+                    </button>
+
+                    <!-- Data for selected booking -->
+                    <div id="booking-data-{{ booking.pk }}" class="hidden"
+                         data-status-code="{{ booking.status|default:''|lower }}"
+                         data-reference="{{ booking.booking_id|default:'' }}"
+                         data-farmhouse="{{ booking.farmhouse.name|default:'Farmhouse reservation' }}"
+                         data-status="{{ booking.get_status_display|default:booking.status|default:'Pending' }}"
+                         data-checkin="{{ booking.check_in|date:'l, d M Y' }}"
+                         data-checkout="{{ booking.check_out|date:'l, d M Y' }}"
+                         data-checkin-time="{{ booking.check_in_time|default:'' }}"
+                         data-nights="{{ booking.nights|default:'0' }}"
+                         data-created="{{ booking.created_at|date:'d M Y, h:i A' }}"
+                         data-subtotal="{{ booking.sub_total|default:0|floatformat:2 }}"
+                         data-discount="{{ booking.disc_price|default:0|floatformat:2 }}"
+                         data-tax="{{ booking.tax_price|default:0|floatformat:2 }}"
+                         data-total="{{ booking.total_amount|default:0|floatformat:2 }}"
+                         data-advance="{{ booking.advance_amount|default:0|floatformat:2 }}"
+                         data-remaining="{{ booking.remaining_amount|default:0|floatformat:2 }}"
+                         data-payment-method="{{ booking.get_payment_method_display|default:booking.payment_method|default:'Not specified' }}"
+                         data-payment-status="{{ booking.get_payment_status_display|default:booking.payment_status|default:'Pending' }}"
+                         data-actual-method="{{ booking.get_actual_payment_method_display|default:booking.actual_payment_method|default:'Not recorded' }}"
+                         data-coupon="{% if booking.coupon_applied %}{{ booking.coupon_applied.code }}{% endif %}"
+                         data-address="{{ booking.address|default:'' }}"
+                         data-refund-amount="{{ booking.refund_amount|default:0|floatformat:2 }}"
+data-refund-percent="{{ booking.refund_percent|default:0|floatformat:2 }}"
+                         data-special="{{ booking.special_requests|default:'' }}">
+                    </div>
+
+                    {% empty %}
+                    <div class="px-4 py-12 text-center">
+                        <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[#edf3e9] text-3xl">🏡</div>
+                        <h3 class="mt-4 font-extrabold text-[#173f32]">
+                            {% if request.GET.search or request.GET.status %}No matching bookings{% else %}No bookings yet{% endif %}
+                        </h3>
+                        <p class="mt-2 text-sm leading-6 text-slate-500">
+                            {% if request.GET.search or request.GET.status %}
+                                Try changing your search or status filter.
+                            {% else %}
+                                Your farmhouse reservations will appear here after you book.
+                            {% endif %}
+                        </p>
+                        <a href="/" class="mt-4 inline-flex rounded-xl bg-[#245b43] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#173f32]">Explore Farmhouses</a>
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <!-- Pagination -->
+                {% if page_obj and page_obj.has_other_pages %}
+                <nav aria-label="Booking pages" class="flex items-center justify-between gap-3 border-t border-slate-100 p-4">
+                    {% if page_obj.has_previous %}
+                    <a href="?page={{ page_obj.previous_page_number }}&search={{ request.GET.search|urlencode }}&status={{ request.GET.status|urlencode }}"
+                       class="rounded-lg border border-slate-200 px-3 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-50">← Previous</a>
+                    {% else %}<span></span>{% endif %}
+                    <span class="text-xs text-slate-500">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+                    {% if page_obj.has_next %}
+                    <a href="?page={{ page_obj.next_page_number }}&search={{ request.GET.search|urlencode }}&status={{ request.GET.status|urlencode }}"
+                       class="rounded-lg border border-slate-200 px-3 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-50">Next →</a>
+                    {% endif %}
+                </nav>
+                {% endif %}
+            </section>
+
+        </div>
+    </main>
+</div>
+
+
+
+{% comment %} 
+<!-- Cancellation Modal -->
+<div id="cancelBookingModal"
+     class="fixed inset-0 z-[99999] hidden items-center justify-center overflow-y-auto bg-slate-950/60 p-3 backdrop-blur-sm sm:p-6"
+     role="dialog" aria-modal="true" aria-labelledby="cancelModalTitle">
+
+    <div class="relative my-auto max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-2xl bg-white shadow-2xl">
+
+        <div class="flex items-start justify-between gap-4 border-b border-slate-100 bg-rose-50 p-5 sm:p-6">
+            <div>
+                <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-rose-100 text-xl text-rose-700">!</div>
+                <h2 id="cancelModalTitle" class="mt-3 text-xl font-extrabold text-slate-900">Cancel Booking</h2>
+                <p class="mt-1 text-sm leading-5 text-slate-600">Please confirm your cancellation details.</p>
+            </div>
+            <button type="button" onclick="hideCancellationPanel()" aria-label="Close cancellation modal"
+                    class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-xl text-slate-500 hover:bg-rose-100 hover:text-rose-700">×</button>
+        </div>
+
+        <div class="p-5 sm:p-6">
+            <div class="mb-5 rounded-xl border border-slate-200 bg-slate-50 p-4">
+                <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Booking reference</p>
+                <p id="cancelModalBookingReference" class="mt-1 break-all font-extrabold text-[#173f32]">—</p>
+                <p id="cancelModalFarmhouse" class="mt-1 text-sm text-slate-600"></p>
+            </div>
+
+            <form method="post" action="{% url 'user-booking-list' %}" class="space-y-4">
+                {% csrf_token %}
+                <input type="hidden" name="booking_id" id="cancelBookingId">
+
+                <div>
+                    <label for="cancelReason" class="mb-2 block text-sm font-bold text-slate-700">
+                        Cancellation reason <span class="font-normal text-slate-400">(optional)</span>
+                    </label>
+                    <select name="reason" id="cancelReason"
+                            class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none focus:border-rose-400 focus:ring-4 focus:ring-rose-100">
+                        <option value="">Select a reason</option>
+                        {% for reason in reasons %}
+                        <option value="{{ reason.pk }}">{{ reason.reason }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div>
+                    <label for="cancelComment" class="mb-2 block text-sm font-bold text-slate-700">
+                        Additional comments <span class="font-normal text-slate-400">(optional)</span>
+                    </label>
+                    <textarea name="comment" id="cancelComment" rows="3" maxlength="2000"
+                              placeholder="Tell us why you need to cancel..."
+                              class="w-full resize-y rounded-xl border border-slate-200 px-4 py-3 text-sm outline-none focus:border-rose-400 focus:ring-4 focus:ring-rose-100"></textarea>
+                    <p class="mt-1 text-xs text-slate-400">Maximum 2,000 characters.</p>
+                </div>
+
+                <label class="flex items-start gap-3 rounded-xl border border-rose-100 bg-rose-50/60 p-3">
+                    <input type="checkbox" name="confirm_cancellation" value="yes" required
+                           class="mt-1 h-4 w-4 rounded border-slate-300 text-rose-600 focus:ring-rose-500">
+                    <span class="text-sm leading-5 text-slate-700">I confirm that I want to cancel this booking.</span>
+                </label>
+
+                <div class="grid grid-cols-1 gap-3 pt-1 sm:grid-cols-2">
+                    <button type="submit" class="rounded-xl bg-rose-600 px-4 py-3 text-sm font-bold text-white transition hover:bg-rose-700">
+                        Confirm Cancellation
+                    </button>
+                    <button type="button" onclick="hideCancellationPanel()"
+                            class="rounded-xl border border-slate-200 px-4 py-3 text-sm font-bold text-slate-600 hover:bg-slate-50">
+                        Keep Booking
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div> {% endcomment %}
+
+
+
+
+<!-- Cancellation Modal -->
+<div id="cancelBookingModal"
+     class="fixed inset-0 z-[99999] hidden items-center justify-center overflow-y-auto bg-slate-950/60 p-3 backdrop-blur-sm sm:p-6"
+     role="dialog" aria-modal="true" aria-labelledby="cancelModalTitle">
+
+    <div class="relative my-auto max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-2xl bg-white shadow-2xl">
+
+        <!-- Header -->
+        <div class="flex items-start justify-between gap-4 border-b border-slate-100 bg-rose-50 p-5 sm:p-6">
+            <div>
+                <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-rose-100 text-xl text-rose-700">!</div>
+                <h2 id="cancelModalTitle" class="mt-3 text-xl font-extrabold text-slate-900">Cancel Booking</h2>
+                <p class="mt-1 text-sm leading-5 text-slate-600">Please review the refund details before confirming.</p>
+            </div>
+            <button type="button" onclick="hideCancellationPanel()" aria-label="Close cancellation modal"
+                    class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-xl text-slate-500 hover:bg-rose-100 hover:text-rose-700">×</button>
+        </div>
+
+        <div class="p-5 sm:p-6">
+
+            <!-- Booking Info -->
+            <div class="mb-5 rounded-xl border border-slate-200 bg-slate-50 p-4">
+                <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Booking reference</p>
+                <p id="cancelModalBookingReference" class="mt-1 break-all font-extrabold text-[#173f32]">—</p>
+                <p id="cancelModalFarmhouse" class="mt-1 text-sm text-slate-600"></p>
+            </div>
+
+            <!-- ===================== REFUND PREVIEW ===================== -->
+            <div id="refundPreviewBox" class="mb-5 hidden rounded-xl border p-4">
+                <!-- Loading state -->
+                <div id="refundLoading" class="hidden text-sm text-slate-500">
+                    Calculating refund...
+                </div>
+
+                <!-- Success state -->
+                <div id="refundSuccess" class="hidden space-y-2">
+                    <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Refund Details</p>
+                    
+                    <div class="flex justify-between text-sm">
+                        <span class="text-slate-600">Days before check-in</span>
+                        <span id="refundDays" class="font-semibold text-slate-800">—</span>
+                    </div>
+                    
+                    <div class="flex justify-between text-sm">
+                        <span class="text-slate-600">Advance paid</span>
+                        <span id="refundAdvance" class="font-semibold text-slate-800">—</span>
+                    </div>
+                    
+                    <div class="flex justify-between text-sm border-t border-slate-200 pt-2 mt-2">
+                        <span class="font-bold text-slate-800">Refund you will receive</span>
+                        <span id="refundAmount" class="font-extrabold text-emerald-700">—</span>
+                    </div>
+                    
+                    <p id="refundMessage" class="text-xs text-slate-500 mt-1"></p>
+                </div>
+
+                <!-- Not allowed state -->
+                <div id="refundNotAllowed" class="hidden">
+                    <p id="refundErrorMessage" class="text-sm font-medium text-rose-700"></p>
+                </div>
+            </div>
+            <!-- ===================== END REFUND PREVIEW ===================== -->
+
+            <form method="post" action="{% url 'user-booking-list' %}" class="space-y-4">
+                {% csrf_token %}
+                <input type="hidden" name="booking_id" id="cancelBookingId">
+
+                <div>
+                    <label for="cancelReason" class="mb-2 block text-sm font-bold text-slate-700">
+                        Cancellation reason <span class="font-normal text-slate-400">(optional)</span>
+                    </label>
+                    <select name="reason" id="cancelReason"
+                            class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none focus:border-rose-400 focus:ring-4 focus:ring-rose-100">
+                        <option value="">Select a reason</option>
+                        {% for reason in reasons %}
+                        <option value="{{ reason.pk }}">{{ reason.reason }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div>
+                    <label for="cancelComment" class="mb-2 block text-sm font-bold text-slate-700">
+                        Additional comments <span class="font-normal text-slate-400">(optional)</span>
+                    </label>
+                    <textarea name="comment" id="cancelComment" rows="3" maxlength="2000"
+                              placeholder="Tell us why you need to cancel..."
+                              class="w-full resize-y rounded-xl border border-slate-200 px-4 py-3 text-sm outline-none focus:border-rose-400 focus:ring-4 focus:ring-rose-100"></textarea>
+                    <p class="mt-1 text-xs text-slate-400">Maximum 2,000 characters.</p>
+                </div>
+
+                <label class="flex items-start gap-3 rounded-xl border border-rose-100 bg-rose-50/60 p-3">
+                    <input type="checkbox" name="confirm_cancellation" value="yes" required
+                           class="mt-1 h-4 w-4 rounded border-slate-300 text-rose-600 focus:ring-rose-500">
+                    <span class="text-sm leading-5 text-slate-700">I confirm that I want to cancel this booking.</span>
+                </label>
+
+                <div class="grid grid-cols-1 gap-3 pt-1 sm:grid-cols-2">
+                    <button type="submit" id="confirmCancelBtn"
+                            class="rounded-xl bg-rose-600 px-4 py-3 text-sm font-bold text-white transition hover:bg-rose-700">
+                        Confirm Cancellation
+                    </button>
+                    <button type="button" onclick="hideCancellationPanel()"
+                            class="rounded-xl border border-slate-200 px-4 py-3 text-sm font-bold text-slate-600 hover:bg-slate-50">
+                        Keep Booking
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+(function () {
+    "use strict";
+
+    const placeholder = document.getElementById("detailPlaceholder");
+    const detailsPanel = document.getElementById("selectedBookingDetails");
+    const bookingButtons = Array.from(document.querySelectorAll(".booking-item"));
+
+    function setText(id, value, fallback) {
+        const element = document.getElementById(id);
+        if (!element) return;
+
+        const text = value === undefined || value === null ? "" : String(value).trim();
+        element.textContent = text || fallback || "—";
+    }
+
+    function money(value) {
+        const amount = Number.parseFloat(value);
+        return "₹" + (Number.isFinite(amount) ? amount : 0).toLocaleString("en-IN", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        });
+    }
+
+    function showBooking(id, button) {
+        const data = document.getElementById("booking-data-" + id);
+        if (!data || !placeholder || !detailsPanel) return;
+
+        const cancelButton = document.getElementById("openCancellationButton");
+        const modal = document.getElementById("cancelBookingModal");
+        const cancelBookingId = document.getElementById("cancelBookingId");
+        const status = (data.dataset.statusCode || "").toLowerCase();
+        const canCancel = ["pending", "confirmed"].includes(status);
+
+        if (modal) {
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+            document.body.classList.remove("overflow-hidden");
+        }
+
+        if (cancelBookingId) cancelBookingId.value = data.dataset.reference || "";
+        setText("cancelModalBookingReference", data.dataset.reference);
+        setText("cancelModalFarmhouse", data.dataset.farmhouse);
+
+        if (cancelButton) {
+            cancelButton.classList.toggle("hidden", !canCancel);
+            cancelButton.classList.toggle("inline-flex", canCancel);
+        }
+
+        placeholder.classList.add("hidden");
+        detailsPanel.classList.remove("hidden");
+
+        setText("detailFarmhouse", data.dataset.farmhouse);
+        setText("detailReference", data.dataset.reference);
+        setText("detailStatus", data.dataset.status);
+        setText("detailCreated", data.dataset.created);
+        setText("detailCheckin", data.dataset.checkin);
+        setText("detailCheckout", data.dataset.checkout);
+        setText("detailCheckinTime",
+            data.dataset.checkinTime ? "Arrival time: " + data.dataset.checkinTime : "",
+            "Arrival date");
+        setText("detailNights", data.dataset.nights, "0");
+
+        setText("detailSubtotal", money(data.dataset.subtotal));
+        setText("detailDiscount", "− " + money(data.dataset.discount));
+        setText("detailTax", money(data.dataset.tax));
+        setText("detailTotal", money(data.dataset.total));
+
+        setText("detailPaymentMethod", data.dataset.paymentMethod);
+        setText("detailPaymentStatus", data.dataset.paymentStatus);
+        setText("detailAdvance", money(data.dataset.advance));
+        setText("detailActualMethod", data.dataset.actualMethod);
+        setText("detailRemaining", money(data.dataset.remaining));
+
+        // Show refund details only for cancelled bookings
+        const refundSection = document.getElementById("detailRefundSection");
+
+        if (refundSection) {
+            const isCancelled = status === "cancelled";
+
+            refundSection.classList.toggle("hidden", !isCancelled);
+
+            if (isCancelled) {
+                setText(
+                    "detailRefundPercent",
+                    Number.parseFloat(data.dataset.refundPercent || 0) + "%"
+                );
+
+                setText(
+                    "detailRefundAmount",
+                    money(data.dataset.refundAmount)
+                );
+            }
+        }
+
+        const paymentStatus = document.getElementById("detailPaymentStatus");
+        if (paymentStatus) {
+            paymentStatus.className = "mt-1 text-sm font-extrabold";
+            const payment = (data.dataset.paymentStatus || "").toLowerCase();
+
+            if (payment.includes("failed")) {
+                paymentStatus.classList.add("text-rose-700");
+            } else if (payment.includes("paid")) {
+                paymentStatus.classList.add("text-emerald-700");
+            } else {
+                paymentStatus.classList.add("text-amber-700");
+            }
+        }
+
+        const coupon = (data.dataset.coupon || "").trim();
+        const couponRow = document.getElementById("couponRow");
+        const couponText = document.getElementById("detailCoupon");
+
+        if (couponRow && couponText) {
+            couponText.textContent = coupon;
+            couponRow.classList.toggle("hidden", !coupon);
+            couponRow.classList.toggle("flex", Boolean(coupon));
+        }
+
+        const address = (data.dataset.address || "").trim();
+        const addressSection = document.getElementById("addressSection");
+        const addressText = document.getElementById("detailAddress");
+
+        if (addressSection && addressText) {
+            addressText.textContent = address;
+            addressSection.classList.toggle("hidden", !address);
+        }
+
+        const special = (data.dataset.special || "").trim();
+        const specialSection = document.getElementById("specialRequestSection");
+        const specialText = document.getElementById("detailSpecial");
+
+        if (specialSection && specialText) {
+            specialText.textContent = special;
+            specialSection.classList.toggle("hidden", !special);
+        }
+
+        bookingButtons.forEach(function (item) {
+            item.classList.remove("border-emerald-300", "bg-emerald-50", "ring-1", "ring-emerald-100");
+            item.classList.add("border-transparent");
+            item.setAttribute("aria-pressed", "false");
+        });
+
+        if (button) {
+            button.classList.remove("border-transparent");
+            button.classList.add("border-emerald-300", "bg-emerald-50", "ring-1", "ring-emerald-100");
+            button.setAttribute("aria-pressed", "true");
+        }
+    }
+
+    window.showBooking = showBooking;
+
+        window.openCancellationPanel = async function () {
+        const modal = document.getElementById("cancelBookingModal");
+        const selectedButton = document.querySelector('.booking-item[aria-pressed="true"]');
+
+        if (!modal || !selectedButton) return;
+
+        const data = document.getElementById("booking-data-" + selectedButton.dataset.bookingId);
+        if (!data) return;
+
+        const bookingId = data.dataset.reference;          // e.g. HRF123456
+        const hiddenId = document.getElementById("cancelBookingId");
+        if (hiddenId) hiddenId.value = bookingId || "";
+
+        setText("cancelModalBookingReference", data.dataset.reference);
+        setText("cancelModalFarmhouse", data.dataset.farmhouse);
+
+        // Show modal
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+        document.body.classList.add("overflow-hidden");
+
+        // ========== LOAD REFUND PREVIEW ==========
+        const previewBox   = document.getElementById("refundPreviewBox");
+        const loadingEl    = document.getElementById("refundLoading");
+        const successEl    = document.getElementById("refundSuccess");
+        const notAllowedEl = document.getElementById("refundNotAllowed");
+        const confirmBtn   = document.getElementById("confirmCancelBtn");
+
+        // Reset UI
+        previewBox.classList.remove("hidden");
+        loadingEl.classList.remove("hidden");
+        successEl.classList.add("hidden");
+        notAllowedEl.classList.add("hidden");
+        if (confirmBtn) confirmBtn.disabled = true;
+
+        try {
+            const response = await fetch(`/booking/${bookingId}/refund-preview/`);
+            const preview = await response.json();
+
+            loadingEl.classList.add("hidden");
+
+            if (preview.allowed) {
+                successEl.classList.remove("hidden");
+
+                document.getElementById("refundDays").textContent =
+                    preview.days_before_checkin + " day(s)";
+
+                document.getElementById("refundAdvance").textContent =
+                    "₹" + Number(preview.advance_paid).toLocaleString("en-IN", {
+                        minimumFractionDigits: 2,
+                        maximumFractionDigits: 2
+                    });
+
+                document.getElementById("refundAmount").textContent =
+                    "₹" + Number(preview.refund_amount).toLocaleString("en-IN", {
+                        minimumFractionDigits: 2,
+                        maximumFractionDigits: 2
+                    }) + " (" + preview.refund_label + ")";
+
+                document.getElementById("refundMessage").textContent =
+                    preview.message || "";
+
+                if (confirmBtn) confirmBtn.disabled = false;
+            } else {
+                notAllowedEl.classList.remove("hidden");
+                document.getElementById("refundErrorMessage").textContent =
+                    preview.message || "This booking cannot be cancelled.";
+                if (confirmBtn) confirmBtn.disabled = true;
+            }
+
+        } catch (error) {
+            console.error("Refund preview error:", error);
+            loadingEl.classList.add("hidden");
+            notAllowedEl.classList.remove("hidden");
+            document.getElementById("refundErrorMessage").textContent =
+                "Unable to calculate refund. Please try again.";
+            if (confirmBtn) confirmBtn.disabled = true;
+        }
+
+        const reason = document.getElementById("cancelReason");
+        if (reason) reason.focus();
+    };
+
+    window.hideCancellationPanel = function () {
+        const modal = document.getElementById("cancelBookingModal");
+        if (!modal) return;
+
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+        document.body.classList.remove("overflow-hidden");
+
+        const form = modal.querySelector("form");
+        if (form) form.reset();
+
+        const selectedButton = document.querySelector('.booking-item[aria-pressed="true"]');
+        if (selectedButton) {
+            const data = document.getElementById("booking-data-" + selectedButton.dataset.bookingId);
+            const hiddenId = document.getElementById("cancelBookingId");
+            if (data && hiddenId) hiddenId.value = data.dataset.reference || "";
+        }
+    };
+
+    const modal = document.getElementById("cancelBookingModal");
+
+    if (modal) {
+        modal.addEventListener("click", function (event) {
+            if (event.target === modal) window.hideCancellationPanel();
+        });
+    }
+
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") window.hideCancellationPanel();
+    });
+
+    // Restore selected booking after redirect; otherwise select the first booking.
+    if (bookingButtons.length) {
+        const requestedReference = new URLSearchParams(window.location.search).get("booking");
+
+        let selectedButton = requestedReference
+            ? bookingButtons.find(function (item) {
+                const data = document.getElementById("booking-data-" + item.dataset.bookingId);
+                return data && data.dataset.reference === requestedReference;
+            })
+            : null;
+
+        selectedButton = selectedButton || bookingButtons[0];
+        showBooking(selectedButton.dataset.bookingId, selectedButton);
+    }
+})();
+</script>
+{% endblock %}
+
+
+

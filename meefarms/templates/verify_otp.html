@@ -1,0 +1,638 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="min-h-screen bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-[#fbfbfa] via-[#f3f2eb] to-[#e8e6dc] flex items-center justify-center px-4 py-12 relative overflow-hidden">
+
+    <!-- Decorative Organic Ambient Background Glows -->
+    <div class="absolute -top-40 -left-40 w-96 h-96 bg-[#2d4a36]/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-40 -right-40 w-96 h-96 bg-[#f58c22]/10 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="w-full max-w-md relative z-10">
+
+        <div class="bg-white/90 backdrop-blur-xl rounded-[35px] p-8 sm:p-10 shadow-[0_30px_90px_rgba(45,74,54,0.12)] border border-white/80">
+
+            <!-- ICON -->
+            {% comment %} <div class="flex justify-center mb-6">
+                <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#2d4a36] to-[#1c3022] flex items-center justify-center text-white shadow-lg shadow-[#2d4a36]/20">
+                    <i class="fa-solid fa-shield-halved text-2xl"></i>
+                </div>
+            </div> {% endcomment %}
+
+
+            <!-- HEADING -->
+            <div class="text-center mb-8">
+                <span class="inline-block px-3.5 py-1.5 rounded-full bg-[#f58c22]/10 text-[#f58c22] text-[11px] font-bold uppercase tracking-[0.2em] mb-3">
+                    Security Verification
+                </span>
+                <h1 class="font-serif text-3xl sm:text-4xl text-[#1e3324] tracking-tight">
+                    Verify OTP
+                </h1>
+                <p
+                    id="otpDescription"
+                    class="text-gray-500 text-sm mt-2 leading-relaxed"
+                >
+                    Enter the OTP sent to your email.
+                </p>
+            </div>
+
+
+            <!-- MESSAGE -->
+            <div
+                id="otpMessage"
+                class="hidden mb-6 rounded-2xl px-4 py-3.5 text-sm transition-all duration-300"
+            ></div>
+
+
+            <!-- FORM -->
+            <form id="otpForm" class="space-y-5">
+
+                {% csrf_token %}
+
+
+                <!-- Email -->
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-[#334438] mb-2">
+                        Email Address
+                    </label>
+                    <div class="relative group">
+                        <span class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-gray-400 group-focus-within:text-[#2d4a36] transition-colors">
+                            <i class="fa-solid fa-envelope"></i>
+                        </span>
+                        <input
+                            type="email"
+                            id="email"
+                            class="glass-input w-full h-14 rounded-2xl border border-gray-200 bg-[#f8f8f5] pl-11 pr-5 text-gray-800 text-sm outline-none focus:bg-white focus:border-[#2d4a36] focus:ring-4 focus:ring-[#2d4a36]/10 transition-all duration-200"
+                            placeholder="Enter your email"
+                            required
+                        >
+                    </div>
+                </div>
+
+
+                <!-- OTP -->
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-[#334438] mb-2 text-left">
+                        Enter 6-Digit OTP
+                    </label>
+                    <input
+                        type="text"
+                        id="otp"
+                        maxlength="6"
+                        minlength="6"
+                        inputmode="numeric"
+                        autocomplete="one-time-code"
+                        class="glass-input w-full h-16 rounded-2xl border border-gray-200 bg-[#f8f8f5] text-center text-3xl tracking-[0.5em] font-bold text-[#1e3324] outline-none focus:bg-white focus:border-[#2d4a36] focus:ring-4 focus:ring-[#2d4a36]/10 transition-all duration-200 placeholder:tracking-normal placeholder:text-gray-300 placeholder:text-base placeholder:font-normal"
+                        placeholder="000000"
+                        required
+                    >
+                </div>
+
+
+                <!-- Verify Button -->
+                <button
+                    type="submit"
+                    id="verifyBtn"
+                    class="w-full h-14 rounded-2xl bg-[#2d4a36] hover:bg-[#223a2a] active:scale-[0.99] text-white font-semibold text-sm shadow-xl shadow-[#2d4a36]/20 transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer mt-2"
+                >
+                    <i class="fa-solid fa-check"></i>
+                    Verify OTP
+                </button>
+
+            </form>
+
+
+            <!-- Resend Section -->
+            <div class="text-center mt-6 text-sm text-gray-500">
+                Didn't receive OTP?
+                <button
+                    type="button"
+                    id="resendBtn"
+                    class="text-[#f58c22] font-semibold hover:underline ml-1 cursor-pointer"
+                >
+                    Resend OTP
+                </button>
+            </div>
+
+
+            <!-- Back Link -->
+            <div class="text-center mt-6 pt-6 border-t border-gray-100">
+                <a
+                    id="backLink"
+                    href="{% url 'login' %}"
+                    class="inline-flex items-center text-xs font-semibold text-gray-400 hover:text-[#2d4a36] transition-colors"
+                >
+                    <i class="fa-solid fa-arrow-left mr-1.5"></i>
+                    Back
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+document.addEventListener(
+    "DOMContentLoaded",
+    function () {
+
+        const params =
+            new URLSearchParams(
+                window.location.search
+            );
+
+        const type =
+            params.get("type");
+
+
+        const emailInput =
+            document.getElementById(
+                "email"
+            );
+
+        const otpInput =
+            document.getElementById(
+                "otp"
+            );
+
+        const form =
+            document.getElementById(
+                "otpForm"
+            );
+
+        const verifyBtn =
+            document.getElementById(
+                "verifyBtn"
+            );
+
+        const resendBtn =
+            document.getElementById(
+                "resendBtn"
+            );
+
+        const message =
+            document.getElementById(
+                "otpMessage"
+            );
+
+        const description =
+            document.getElementById(
+                "otpDescription"
+            );
+
+        const backLink =
+            document.getElementById(
+                "backLink"
+            );
+
+
+        /*
+        ======================================
+        DETERMINE FLOW
+        ======================================
+        */
+
+        const isRegistration =
+            type === "registration";
+
+
+        /*
+        ======================================
+        LOAD EMAIL
+        ======================================
+        */
+
+        if (isRegistration) {
+
+            const savedEmail =
+                sessionStorage.getItem(
+                    "registration_email"
+                );
+
+            if (savedEmail) {
+
+                emailInput.value =
+                    savedEmail;
+
+            }
+
+            description.innerText =
+                "Enter the registration OTP sent to your email.";
+
+            backLink.href =
+                "{% url 'register' %}";
+
+        }
+        else {
+
+            const savedEmail =
+                sessionStorage.getItem(
+                    "reset_email"
+                );
+
+            if (savedEmail) {
+
+                emailInput.value =
+                    savedEmail;
+
+            }
+
+            description.innerText =
+                "Enter the password reset OTP sent to your email.";
+
+            backLink.href =
+                "{% url 'forgot-password' %}";
+
+        }
+
+
+        /*
+        ======================================
+        MESSAGE
+        ======================================
+        */
+
+        function showMessage(
+            text,
+            success = false
+        ) {
+
+            message.classList.remove(
+                "hidden"
+            );
+
+            message.innerText = text;
+
+
+            if (success) {
+
+                message.className =
+                    "mb-6 rounded-2xl px-4 py-3.5 text-sm bg-emerald-50 border border-emerald-200 text-emerald-800 shadow-sm flex items-center gap-2.5";
+
+            }
+            else {
+
+                message.className =
+                    "mb-6 rounded-2xl px-4 py-3.5 text-sm bg-rose-50 border border-rose-200 text-rose-800 shadow-sm flex items-center gap-2.5";
+
+            }
+
+        }
+
+
+        /*
+        ======================================
+        CSRF
+        ======================================
+        */
+
+        function getCSRFToken() {
+
+            const csrf =
+                document.querySelector(
+                    "[name=csrfmiddlewaretoken]"
+                );
+
+            return csrf
+                ? csrf.value
+                : "";
+
+        }
+
+
+        /*
+        ======================================
+        VERIFY OTP
+        ======================================
+        */
+
+        form.addEventListener(
+            "submit",
+            async function (event) {
+
+                event.preventDefault();
+
+
+                const email =
+                    emailInput.value.trim();
+
+                const otp =
+                    otpInput.value.trim();
+
+
+                if (!email) {
+
+                    showMessage(
+                        "Please enter your email."
+                    );
+
+                    return;
+
+                }
+
+
+                if (
+                    !/^\d{6}$/.test(otp)
+                ) {
+
+                    showMessage(
+                        "Please enter a valid 6-digit OTP."
+                    );
+
+                    return;
+
+                }
+
+
+                let apiUrl;
+
+
+                if (isRegistration) {
+
+                    apiUrl =
+                        "{% url 'verify-registration-otp' %}";
+
+                }
+                else {
+
+                    apiUrl =
+                        "{% url 'verify-forgot-password-otp' %}";
+
+                }
+
+
+                verifyBtn.disabled = true;
+
+                verifyBtn.innerHTML =
+                    '<i class="fa-solid fa-spinner fa-spin mr-2"></i> Verifying...';
+
+
+                try {
+
+                    const response =
+                        await fetch(
+                            apiUrl,
+                            {
+                                method: "POST",
+
+                                headers: {
+                                    "Content-Type":
+                                        "application/json",
+
+                                    "X-CSRFToken":
+                                        getCSRFToken()
+                                },
+
+                                body: JSON.stringify({
+                                    email: email,
+                                    otp: otp
+                                })
+                            }
+                        );
+
+
+                    const data =
+                        await response.json();
+
+
+                    if (!response.ok) {
+
+                        showMessage(
+                            data.error ||
+                            "Invalid OTP."
+                        );
+
+                        return;
+
+                    }
+
+
+                    showMessage(
+                        data.message ||
+                        "OTP verified successfully. Redirecting...",
+                        true
+                    );
+
+
+                    /*
+                    ==================================
+                    REGISTRATION
+                    ==================================
+                    */
+
+                    if (isRegistration) {
+
+                        sessionStorage.removeItem(
+                            "registration_email"
+                        );
+
+
+                        setTimeout(
+                            function () {
+
+                                window.location.href =
+                                    data.redirect_url ||
+                                    "/";
+
+                            },
+                            700
+                        );
+
+                    }
+
+
+                    /*
+                    ==================================
+                    FORGOT PASSWORD
+                    ==================================
+                    */
+
+                    else {
+
+                        sessionStorage.setItem(
+                            "reset_email",
+                            email
+                        );
+
+
+                        setTimeout(
+                            function () {
+
+                                window.location.href =
+                                    data.redirect_url ||
+                                    "{% url 'reset-password' %}";
+
+                            },
+                            700
+                        );
+
+                    }
+
+                }
+                catch (error) {
+
+                    console.error(error);
+
+                    showMessage(
+                        "Something went wrong. Please try again."
+                    );
+
+                }
+                finally {
+
+                    verifyBtn.disabled = false;
+
+                    verifyBtn.innerHTML =
+                        '<i class="fa-solid fa-check mr-2"></i> Verify OTP';
+
+                }
+
+            }
+        );
+
+
+        /*
+        ======================================
+        RESEND OTP
+        ======================================
+        */
+
+        resendBtn.addEventListener(
+            "click",
+            async function () {
+
+                const email =
+                    emailInput.value.trim();
+
+
+                if (!email) {
+
+                    showMessage(
+                        "Please enter your email."
+                    );
+
+                    return;
+
+                }
+
+
+                let apiUrl;
+
+
+                if (isRegistration) {
+
+                    apiUrl =
+                        "{% url 'resend-registration-otp' %}";
+
+                }
+                else {
+
+                    apiUrl =
+                        "{% url 'resend-forgot-password-otp' %}";
+
+                }
+
+
+                resendBtn.disabled = true;
+
+                resendBtn.innerText =
+                    "Sending...";
+
+
+                try {
+
+                    const response =
+                        await fetch(
+                            apiUrl,
+                            {
+                                method: "POST",
+
+                                headers: {
+                                    "Content-Type":
+                                        "application/json",
+
+                                    "X-CSRFToken":
+                                        getCSRFToken()
+                                },
+
+                                body: JSON.stringify({
+                                    email: email
+                                })
+                            }
+                        );
+
+
+                    const data =
+                        await response.json();
+
+
+                    if (!response.ok) {
+
+                        showMessage(
+                            data.error ||
+                            "Unable to resend OTP."
+                        );
+
+                        return;
+
+                    }
+
+
+                    showMessage(
+                        data.message ||
+                        "New OTP sent successfully.",
+                        true
+                    );
+
+                }
+                catch (error) {
+
+                    console.error(error);
+
+                    showMessage(
+                        "Something went wrong."
+                    );
+
+                }
+                finally {
+
+                    resendBtn.disabled = false;
+
+                    resendBtn.innerText =
+                        "Resend OTP";
+
+                }
+
+            }
+        );
+
+
+        /*
+        ======================================
+        ONLY NUMBERS
+        ======================================
+        */
+
+        otpInput.addEventListener(
+            "input",
+            function () {
+
+                this.value =
+                    this.value.replace(
+                        /\D/g,
+                        ""
+                    );
+
+            }
+        );
+
+    }
+);
+
+</script>
+
+{% endblock %}

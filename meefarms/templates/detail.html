@@ -1,0 +1,3220 @@
+{% extends "base.html" %}
+
+{% comment %} {% block title %}
+    {{ farm.name|default:"Luxury Villa & Farm Experience" }} - HR Farm Stays
+{% endblock %} {% endcomment %}
+{% block seo %}
+    <title>{{ meta_title }}</title>
+
+    <meta
+        name="description"
+        content="{{ meta_description|striptags|truncatechars:160 }}"
+    >
+
+    {% if meta_keywords %}
+        <meta
+            name="keywords"
+            content="{{ meta_keywords }}"
+        >
+    {% endif %}
+
+    <link
+        rel="canonical"
+        href="https://hrfarmstays.com/farmhouse/{{ farmhouse.slug }}/"
+    >
+{% endblock %}
+
+
+{% block content %}
+<!-- ================================================= -->
+<!-- HERO / BREADCRUMB SECTION -->
+<!-- ================================================= -->
+ 
+<section class="relative md:pt-32 py-24 md:pb-16 pb-3 bg-stone-950 text-white overflow-hidden">
+    <div class="absolute inset-0 bg-cover bg-center opacity-50 scale-105 transform transition-transform duration-1000"
+         style="background-image: url('{% if main_image %}{{ main_image.url }}{% elif farm.image %}{{ farm.image.url }}{% else %}https://images.unsplash.com/photo-1587061949409-02df41d5e562?auto=format&fit=crop&w=1920&q=80{% endif %}');">
+    </div>
+    <div class="absolute inset-0 bg-gradient-to-t from-stone-950 via-stone-950/60 to-stone-950/20"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <nav class="flex items-center gap-2 text-stone-300 mb-2 md:mb-8 font-medium">
+            <a href="{% url 'home' %}" class="hover:text-amber-500 transition-colors duration-300">Home</a>
+            <i class="fas fa-chevron-right text-[10px] opacity-60"></i>
+            <a href="#experiences" class="text-sm hover:text-amber-500 transition-colors duration-300">Farmstay</a>
+            <i class="fas fa-chevron-right text-[10px] opacity-60"></i>
+            <span class="text-white">{{ farm.name|default:"Farm Villa" }}</span>
+        </nav>
+
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-3 md:gap-8">
+            <div class="max-w-2xl">
+                <h1 class="text-xl md:text-4xl font-bold font-serif text-white tracking-tight leading-tight">
+                    {{ farm.name|default:"Emerald Serenity Farm Villa" }}
+                </h1>
+                <p class="text-stone-300 mt-4 md:text-base text-sm flex items-center gap-3">
+                    <i class="fas fa-map-marker-alt text-amber-500 text-xl"></i>
+                    {{ farm.location|default:"Kompally-Medchal Highway" }}
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- =========================================================
+     PREMIUM FARMHOUSE GALLERY
+========================================================= -->
+<section class="w-full bg-white">
+    {% with images=gallery %}
+    {% if images %}
+        <!-- DESKTOP GALLERY (EXACTLY 3 IMAGES: 1 LARGE LEFT + 2 RIGHT) -->
+        <div class="hidden md:block max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="relative">
+                <div class="grid grid-cols-12 gap-3 h-[560px]">
+                    <!-- IMAGE 1 - LARGE -->
+                    <div class="col-span-8 relative overflow-hidden rounded-[28px] bg-stone-100 cursor-pointer group"
+                         onclick="openGalleryModal(0)">
+                        <img src="{{ images.0.image.url }}"
+                             alt="{{ images.0.caption|default:farm.name }}"
+                             class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent pointer-events-none"></div>
+                        <div class="absolute top-5 left-5 z-10">
+                            <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-black/35 backdrop-blur-md border border-white/20 text-white text-[10px] font-bold uppercase tracking-wider">
+                                <i class="fas fa-camera"></i> Farmhouse Gallery
+                            </span>
+                        </div>
+                        <div class="absolute top-5 right-5 z-10 w-10 h-10 rounded-full bg-black/35 backdrop-blur-md border border-white/20 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300">
+                            <i class="fas fa-expand text-xs"></i>
+                        </div>
+                        <div class="absolute left-6 right-6 bottom-6 z-10">
+                            <h3 class="text-white text-xl lg:text-2xl font-bold drop-shadow-lg">
+                                {{ images.0.caption|default:"Beautiful Farmhouse View" }}
+                            </h3>
+                        </div>
+                    </div>
+
+                    <!-- RIGHT SIDE (IMAGE 2 + IMAGE 3) -->
+                    <div class="col-span-4 grid grid-rows-2 gap-3">
+                        <!-- IMAGE 2 -->
+
+                        {% if images|length > 1 %}
+                            <div class="relative overflow-hidden rounded-[24px] bg-stone-100 cursor-pointer group"
+                                 onclick="openGalleryModal(1)">
+                                <img src="{{ images.1.image.url }}"
+                                     alt="{{ images.1.caption|default:farm.name }}"
+                                     class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105">
+                                <div class="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-all duration-300"></div>
+                                <div class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-black/35 backdrop-blur-md border border-white/20 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300">
+                                    <i class="fas fa-expand text-[10px]"></i>
+                                </div>
+                                {% if images.1.caption %}
+                                    <div class="absolute left-4 right-4 bottom-4 z-10">
+                                        <div class="inline-block max-w-full px-3 py-1.5 rounded-lg bg-black/50 backdrop-blur-md text-white text-xs font-medium truncate">
+                                            {{ images.1.caption }}
+                                        </div>
+                                    </div>
+                                {% endif %}
+                            </div>
+                        {% else %}
+                            <div class="rounded-[24px] bg-stone-100 border border-stone-200 flex items-center justify-center">
+                                <div class="text-center text-stone-300">
+                                    <i class="fas fa-image text-2xl mb-2"></i>
+                                    <p class="text-xs">No image</p>
+                                </div>
+                            </div>
+                        {% endif %}
+
+                        <!-- IMAGE 3 -->
+                        {% if images|length > 2 %}
+                            <div class="relative overflow-hidden rounded-[24px] bg-stone-100 cursor-pointer group"
+                                 onclick="openGalleryModal(2)">
+                                <img src="{{ images.2.image.url }}"
+                                     alt="{{ images.2.caption|default:farm.name }}"
+                                     class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105">
+                                <div class="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-all duration-300"></div>
+                                <div class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-black/35 backdrop-blur-md border border-white/20 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300">
+                                    <i class="fas fa-expand text-[10px]"></i>
+                                </div>
+                                {% if images.2.caption %}
+                                    <div class="absolute left-4 right-4 bottom-4 z-10">
+                                        <div class="inline-block max-w-[70%] px-3 py-1.5 rounded-lg bg-black/50 backdrop-blur-md text-white text-xs font-medium truncate">
+                                            {{ images.2.caption }}
+                                        </div>
+                                    </div>
+                                {% endif %}
+                                {% if images|length > 3 %}
+                                    <div class="absolute bottom-4 right-4 z-20">
+                                        <button type="button"
+                                                onclick="event.stopPropagation(); openGalleryModal(2)"
+                                                class="px-3.5 py-2 rounded-lg bg-white/95 hover:bg-white text-stone-900 text-xs font-bold shadow-lg transition-all">
+                                            <i class="fas fa-images mr-1.5"></i>+{{ images|length|add:"-3" }}
+                                        </button>
+                                    </div>
+                                {% endif %}
+                            </div>
+                        {% else %}
+                            <div class="rounded-[24px] bg-stone-100 border border-stone-200 flex items-center justify-center">
+                                <div class="text-center text-stone-300">
+                                    <i class="fas fa-image text-2xl mb-2"></i>
+                                    <p class="text-xs">No image</p>
+                                </div>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- PHOTO COUNT TOP RIGHT -->
+                <div class="absolute top-5 right-5 z-30">
+                    <div class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-black/55 backdrop-blur-md border border-white/20 text-white text-xs font-bold shadow-xl">
+                        <i class="fas fa-images"></i>
+                        <span>{{ images|length }} Photos</span>
+                    </div>
+                </div>
+
+                <!-- VIEW ALL PHOTOS BUTTON -->
+                {% if images|length > 3 %}
+                    <button type="button"
+                            onclick="openGalleryModal(0)"
+                            class="absolute bottom-5 right-5 z-30 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/95 hover:bg-white text-stone-900 shadow-xl border border-stone-200 text-xs font-bold transition-all duration-300 hover:-translate-y-0.5">
+                        <i class="fas fa-images text-stone-600"></i>
+                        View all {{ images|length }} photos
+                    </button>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- MOBILE GALLERY -->
+        <div class="md:hidden px-4 pt-5 pb-6">
+            <div class="relative">
+                <div id="mobileGalleryContainer"
+                     class="flex gap-3 overflow-x-auto snap-x snap-mandatory scroll-smooth scrollbar-hide">
+                    {% for img in images %}
+                        <div class="relative min-w-full h-[310px] snap-center overflow-hidden rounded-[24px] bg-stone-100 cursor-pointer"
+                             onclick="openGalleryModal({{ forloop.counter0 }})">
+                            <img src="{{ img.image.url }}"
+                                 alt="{{ img.caption|default:farm.name }}"
+                                 class="absolute inset-0 w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/10 pointer-events-none"></div>
+                            
+                            <div class="absolute top-4 right-4 z-20 px-3.5 py-2 rounded-full bg-black/50 backdrop-blur-md border border-white/20 text-white text-xs font-bold shadow-lg">
+                                <i class="fas fa-images mr-1.5"></i> {{ forloop.counter }} / {{ images|length }}
+                            </div>
+
+                            <div class="absolute left-5 bottom-5 right-28 z-10">
+                                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/40 backdrop-blur-md text-white text-[9px] font-bold uppercase tracking-wider mb-2">
+                                    <i class="fas fa-camera"></i> Gallery
+                                </span>
+                                <p class="text-white font-bold text-base truncate drop-shadow-lg">
+                                    {{ img.caption|default:"Farmhouse View" }}
+                                </p>
+                            </div>
+
+                            <div class="absolute bottom-4 right-4 z-20 flex items-center gap-2"
+                                 onclick="event.stopPropagation()">
+                                <button type="button"
+                                        onclick="scrollMobileGallery(-1)"
+                                        class="w-10 h-10 rounded-full bg-white/95 hover:bg-white shadow-xl flex items-center justify-center text-stone-800 active:scale-90 transition-all"
+                                        aria-label="Previous image">
+                                    <i class="fas fa-chevron-left text-xs"></i>
+                                </button>
+                                <button type="button"
+                                        onclick="scrollMobileGallery(1)"
+                                        class="w-10 h-10 rounded-full bg-white/95 hover:bg-white shadow-xl flex items-center justify-center text-stone-800 active:scale-90 transition-all"
+                                        aria-label="Next image">
+                                    <i class="fas fa-chevron-right text-xs"></i>
+                                </button>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    {% else %}
+        <!-- NO GALLERY STATE -->
+        <div class="max-w-7xl mx-auto px-4 py-10">
+            <div class="h-[350px] rounded-[28px] bg-stone-100 border border-stone-200 flex flex-col items-center justify-center text-stone-400">
+                <div class="w-16 h-16 rounded-2xl bg-white shadow-sm flex items-center justify-center mb-4">
+                    <i class="fas fa-images text-2xl"></i>
+                </div>
+                <p class="font-semibold text-stone-600">No gallery images available</p>
+                <p class="text-sm mt-1">Images will appear here once uploaded.</p>
+            </div>
+        </div>
+    {% endif %}
+    {% endwith %}
+</section>
+
+<!-- =========================================================
+     FULL SCREEN GALLERY MODAL
+========================================================= -->
+<div id="galleryModal"
+     class="fixed inset-0 z-[99999] hidden items-center justify-center bg-black/95 backdrop-blur-xl">
+    <button type="button"
+            onclick="closeGalleryModal()"
+            class="absolute top-5 right-5 z-50 w-12 h-12 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white flex items-center justify-center transition-all active:scale-90"
+            aria-label="Close gallery">
+        <i class="fas fa-times"></i>
+    </button>
+
+    <div id="galleryCounter"
+         class="absolute top-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white text-sm font-semibold">
+        1 / 1
+    </div>
+
+    <button type="button"
+            onclick="changeGalleryImage(-1)"
+            class="absolute left-3 md:left-8 top-1/2 -translate-y-1/2 z-50 w-12 h-12 md:w-14 md:h-14 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/20 text-white flex items-center justify-center transition-all active:scale-90"
+            aria-label="Previous image">
+        <i class="fas fa-chevron-left"></i>
+    </button>
+
+    <div class="w-full h-full flex items-center justify-center px-16 md:px-28 py-20">
+        <img id="modalImage"
+             src=""
+             alt="Farmhouse Gallery"
+             class="max-w-full max-h-full object-contain rounded-xl shadow-2xl transition-opacity duration-200 select-none">
+    </div>
+
+    <button type="button"
+            onclick="changeGalleryImage(1)"
+            class="absolute right-3 md:right-8 top-1/2 -translate-y-1/2 z-50 w-12 h-12 md:w-14 md:h-14 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/20 text-white flex items-center justify-center transition-all active:scale-90"
+            aria-label="Next image">
+        <i class="fas fa-chevron-right"></i>
+    </button>
+
+    <div class="absolute bottom-5 left-1/2 -translate-x-1/2 hidden md:block text-white/60 text-xs">
+        <i class="fas fa-arrows-alt-h mr-1"></i> Use ← → to browse <span class="mx-2">•</span> ESC to close
+    </div>
+</div>
+
+<!-- ================================================= -->
+<!-- MAIN CONTENT & BOOKING WIDGET -->
+<!-- ================================================= -->
+<section class="md:pb-8 pb-2 pt-2 md:pt-4 bg-stone-50">
+    <div class="max-w-7xl mx-auto px-2 md:px-4">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-2 lg:gap-6">
+
+            <!-- BOOKING CARD -->
+            <div class="relative">
+                <div id="booking-form"
+                     class="sticky top-24 bg-white rounded-[2rem] p-4 sm:p-5 md:p-6 shadow-[0_15px_50px_rgba(0,0,0,0.08)] border border-stone-200">
+                    
+                    <!-- HEADER -->
+                    <div class="flex items-start justify-between gap-4 mb-5">
+                        <div>
+                            <span class="text-[9px] sm:text-[10px] uppercase tracking-[0.18em] font-bold text-amber-600">
+                                Reserve your stay
+                            </span>
+                            <h2 class="mt-1 text-sm md:text-2xl font-serif font-bold text-emerald-900">
+                                Book Your Farmhouse
+                            </h2>
+                        </div>
+                        <div class="text-right flex-shrink-0">
+                            <div class="flex items-baseline justify-end gap-1">
+                                <span class="text-xl md:text-2xl font-serif font-bold text-emerald-900">
+                                    ₹{% if pricing %}{{ pricing.weekday_price|floatformat:0 }}{% else %}12,000{% endif %}
+                                </span>
+                                <span class="text-[10px] text-stone-400">/ night</span>
+                            </div>
+                            <span class="inline-flex mt-1 px-2 py-1 rounded-full bg-emerald-50 text-emerald-700 text-[8px] uppercase tracking-wider font-bold">
+                                Dynamic Pricing
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- PRICE CARDS -->
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-2 mb-5">
+                        <div class="flex flex-col items-center p-2 md:p-4 rounded-2xl bg-stone-50">
+                            <i class="fas fa-calendar-week text-amber-600 text-xl mb-2"></i>
+                            <p class="text-[10px] text-stone-500 uppercase tracking-wide font-semibold">Weekdays</p>
+                            <p class="font-bold text-stone-900 text-xs">
+                                ₹{% if pricing %}{{ pricing.weekday_price|floatformat:0 }}{% else %}12,000{% endif %}/night
+                            </p>
+                        </div>
+                        <div class="flex flex-col items-center p-2 md:p-4 rounded-2xl bg-stone-50">
+                            <i class="fas fa-calendar-days text-amber-600 text-xl mb-2"></i>
+                            <p class="text-[10px] text-stone-500 uppercase tracking-wide font-semibold">Weekends</p>
+                            <p class="font-bold text-stone-900 text-xs">
+                                ₹{% if pricing %}{{ pricing.weekend_price|floatformat:0 }}{% else %}18,000{% endif %}/night
+                            </p>
+                        </div>
+                        <div class="flex flex-col items-center p-2 md:p-4 rounded-2xl bg-stone-50">
+                            <i class="fas fa-users text-amber-600 text-xl mb-2"></i>
+                            <p class="text-[10px] text-stone-500 uppercase tracking-wide font-semibold">Capacity</p>
+                            <p class="font-bold text-stone-900 text-xs text-center">
+                                Up to {{ farm.max_guests|default:15 }} Guests
+                            </p>
+                        </div>
+                        <div class="flex flex-col items-center p-2 md:p-4 rounded-2xl bg-stone-50">
+                            <i class="fas fa-bed text-amber-600 text-xl mb-2"></i>
+                            <p class="text-[10px] text-stone-500 uppercase tracking-wide font-semibold">Bedrooms</p>
+                            <p class="font-bold text-stone-900 text-xs text-center">
+                                {{ farm.bedrooms|default:4 }} Luxury Rooms
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- PROGRESS BAR -->
+                    <div class="mb-6">
+                        <div class="flex items-center gap-1.5 h-1.5">
+                            <span id="progressBar1" class="h-full flex-1 rounded-full bg-emerald-900 transition-all duration-500"></span>
+                            <span id="progressBar2" class="h-full flex-1 rounded-full bg-stone-200 transition-all duration-500"></span>
+                            <span id="progressBar3" class="h-full flex-1 rounded-full bg-stone-200 transition-all duration-500"></span>
+                        </div>
+                        <div class="flex items-center justify-between mt-2">
+                            <span id="currentStepLabel" class="text-[10px] font-bold text-stone-800">Select Your Stay</span>
+                            <span id="nextStepLabel" class="text-[10px] text-stone-400">Next: Guest Details</span>
+                        </div>
+                    </div>
+
+                    <!-- FORM -->
+                    <form method="POST" id="multiStepBookingForm">
+                        {% csrf_token %}
+
+                        <!-- STEP 1 - STAY -->
+                        <div id="bookingStep1" class="booking-step space-y-4">
+                            <div>
+                                <h3 class="text-base md:text-lg font-serif font-bold text-stone-900">Select your stay</h3>
+                                <p class="text-[11px] text-stone-400 mt-1">Choose your check-in, check-out and guests.</p>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-2 relative">
+                                <!-- CHECK-IN -->
+                                <div>
+                                    <label class="block text-[9px] uppercase tracking-wider text-stone-500 font-bold mb-1.5">Check-in</label>
+                                    <div onclick="openCalendarPopup('checkin')"
+                                         class="flex items-center w-full px-3 py-3 bg-stone-50 border border-stone-200 rounded-xl cursor-pointer hover:border-emerald-300 hover:bg-white transition-all">
+                                        <i class="far fa-calendar text-stone-400 text-sm mr-2"></i>
+                                        <input type="text" id="checkInDisplay" placeholder="Select date" readonly
+                                               class="w-full bg-transparent outline-none text-xs text-stone-700 cursor-pointer font-semibold">
+                                    </div>
+                                    <input type="hidden" name="check_in" id="checkInDate" required>
+                                </div>
+
+                                <!-- CHECK-OUT -->
+                                <div>
+                                    <label class="block text-[9px] uppercase tracking-wider text-stone-500 font-bold mb-1.5">Check-out</label>
+                                    <div onclick="openCalendarPopup('checkout')"
+                                         class="flex items-center w-full px-3 py-3 bg-stone-50 border border-stone-200 rounded-xl cursor-pointer hover:border-emerald-300 hover:bg-white transition-all">
+                                        <i class="far fa-calendar text-stone-400 text-sm mr-2"></i>
+                                        <input type="text" id="checkOutDisplay" placeholder="Select date" readonly
+                                               class="w-full bg-transparent outline-none text-xs text-stone-700 cursor-pointer font-semibold">
+                                    </div>
+                                    <input type="hidden" name="check_out" id="checkOutDate" required>
+                                </div>
+
+                                <!-- CALENDAR POPUP -->
+                                <div id="priceCalendarPopup"
+                                     class="absolute top-[calc(100%+8px)] left-0 w-full z-50 bg-white border border-stone-200 rounded-2xl p-4 shadow-[0_20px_60px_rgba(0,0,0,0.15)] hidden text-stone-800">
+                                    <div class="flex items-center justify-between mb-4">
+                                        <span id="popupMonthYear" class="text-sm font-bold font-serif text-emerald-900"></span>
+                                        <div class="flex items-center gap-1.5">
+                                            <button type="button" onclick="changePopupMonth(-1)"
+                                                    class="w-7 h-7 rounded-full border border-stone-200 flex items-center justify-center hover:bg-stone-50 text-stone-500">
+                                                <i class="fas fa-chevron-left text-[9px]"></i>
+                                            </button>
+                                            <button type="button" onclick="changePopupMonth(1)"
+                                                    class="w-7 h-7 rounded-full border border-stone-200 flex items-center justify-center hover:bg-stone-50 text-stone-500">
+                                                <i class="fas fa-chevron-right text-[9px]"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="grid grid-cols-7 gap-1 text-center text-[9px] uppercase tracking-widest font-bold text-stone-400 mb-2">
+                                        <div>Su</div><div>Mo</div><div>Tu</div><div>We</div><div>Th</div><div>Fr</div><div>Sa</div>
+                                    </div>
+                                    <div id="popupCalendarGrid" class="grid grid-cols-7 gap-1"></div>
+                                    <div class="flex items-center justify-center gap-4 mt-3 text-[9px] text-stone-500">
+                                        <div class="flex items-center gap-1.5">
+                                            <span class="w-3 h-3 rounded-md bg-emerald-900"></span>
+                                            <span>Selected</span>
+                                        </div>
+                                        <div class="flex items-center gap-1.5">
+                                            <span class="w-3 h-3 rounded-md bg-stone-100 border border-stone-200"></span>
+                                            <span>Available</span>
+                                        </div>
+                                        <div class="flex items-center gap-1.5">
+                                            <span class="w-3 h-3 rounded-md bg-red-50 border border-red-200"></span>
+                                            <span>Booked</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- GUESTS -->
+                            <div>
+                                <label class="block text-[9px] uppercase tracking-wider text-stone-500 font-bold mb-1.5">Guest Count</label>
+                                <div class="relative">
+                                    <i class="fas fa-users absolute left-3 top-1/2 -translate-y-1/2 text-stone-400 text-xs"></i>
+                                    <input type="text" id="guestCount" value="{{ farm.max_guests|default:15 }}" readonly tabindex="-1"
+                                           class="w-full pl-9 pr-10 py-3 bg-stone-50 border border-stone-200 rounded-xl text-xs font-semibold text-stone-700 outline-none cursor-default select-none">
+                                    <i class="fas fa-lock absolute right-3 top-1/2 -translate-y-1/2 text-stone-300 text-[10px]"></i>
+                                </div>
+                                <p class="text-[9px] text-stone-400 mt-1">Maximum {{ farm.max_guests|default:15 }} guests included</p>
+                            </div>
+
+                            <!-- EXTRA GUESTS -->
+                            <div>
+                                <label for="extra_guest_count" class="block text-[9px] uppercase tracking-wider text-stone-500 font-bold mb-1.5">Extra Guests</label>
+                                <div class="relative">
+                                    <i class="fas fa-user-plus absolute left-3 top-1/2 -translate-y-1/2 text-stone-400 text-xs"></i>
+                                    <input type="number" name="extra_guest_count" id="extra_guest_count" value="0" min="0" max="5"
+                                           class="w-full pl-9 pr-4 py-3 bg-stone-50 border border-stone-200 rounded-xl text-xs font-semibold text-stone-700 outline-none focus:ring-2 focus:ring-emerald-900/10 focus:border-emerald-400 transition">
+                                </div>
+                                <p class="text-[9px] text-stone-400 mt-1">Maximum 5 extra guests</p>
+                            </div>
+
+                            <!-- AUTH / STEP 1 ACTION -->
+                            {% if user.is_authenticated %}
+                                <button type="button" onclick="continueToGuestDetails()"
+                                        class="w-full mt-2 py-3.5 rounded-xl bg-emerald-900 hover:bg-emerald-800 text-white font-bold text-xs flex items-center justify-center gap-2 transition-all shadow-lg shadow-emerald-900/10">
+                                    Continue to Guest Details <i class="fas fa-arrow-right text-[10px]"></i>
+                                </button>
+                            {% else %}
+                                <a href="{% url 'login' %}?next={{ request.path }}"
+                                   class="w-full mt-2 py-3.5 rounded-xl bg-emerald-900 hover:bg-emerald-800 text-white font-bold text-xs flex items-center justify-center gap-2 transition-all shadow-lg shadow-emerald-900/10">
+                                    Login to Continue <i class="fas fa-right-to-bracket text-[10px]"></i>
+                                </a>
+                            {% endif %}
+                        </div>
+
+                        <!-- STEP 2 - GUEST DETAILS -->
+                        <div id="bookingStep2" class="booking-step space-y-4 hidden">
+                            <div>
+                                <h3 class="text-base md:text-lg font-serif font-bold text-stone-900">Review & Payment</h3>
+                                <p class="text-[11px] text-stone-400 mt-1">Review your booking and choose your payment method.</p>
+                            </div>
+
+                            <div class="rounded-2xl bg-white border border-stone-200 p-4">
+                                <div class="flex items-center justify-between gap-3 mb-4">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center">
+                                            <i class="fas fa-user text-sm"></i>
+                                        </div>
+                                        <div>
+                                            <h4 class="text-sm font-bold text-stone-900">Guest Details</h4>
+                                            <p class="text-[9px] text-stone-400 mt-0.5">Your registered account details</p>
+                                        </div>
+                                    </div>
+                                    <span class="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-emerald-50 text-emerald-700 text-[8px] font-bold">
+                                        <i class="fas fa-circle-check"></i> Verified
+                                    </span>
+                                </div>
+
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                                    <div>
+                                        <label for="guestFullName" class="block text-[9px] uppercase tracking-wider text-stone-500 font-bold mb-1.5">Full Name</label>
+                                        <div class="relative">
+                                            <i class="fas fa-user absolute left-3 top-1/2 -translate-y-1/2 text-stone-400 text-xs"></i>
+                                            <input type="text" id="guestFullName" value="{{ user.get_full_name|default:user.username }}" readonly
+                                                   class="w-full pl-9 pr-10 py-3 bg-stone-50 border border-stone-200 rounded-xl text-xs font-semibold text-stone-700 outline-none cursor-not-allowed">
+                                            <i class="fas fa-lock absolute right-3 top-1/2 -translate-y-1/2 text-stone-300 text-[10px]"></i>
+                                        </div>
+                                    </div>
+
+                                    <div>
+                                        <label for="guestEmail" class="block text-[9px] uppercase tracking-wider text-stone-500 font-bold mb-1.5">Email Address</label>
+                                        <div class="relative">
+                                            <i class="fas fa-envelope absolute left-3 top-1/2 -translate-y-1/2 text-stone-400 text-xs"></i>
+                                            <input type="email" id="guestEmail" value="{{ user.email }}" readonly
+                                                   class="w-full pl-9 pr-10 py-3 bg-stone-50 border border-stone-200 rounded-xl text-xs font-semibold text-stone-700 outline-none cursor-not-allowed">
+                                            <i class="fas fa-lock absolute right-3 top-1/2 -translate-y-1/2 text-stone-300 text-[10px]"></i>
+                                        </div>
+                                    </div>
+
+                                    {% if user.phone_number %}
+                                    <div class="md:col-span-2">
+                                        <label for="guestPhone" class="block text-[9px] uppercase tracking-wider text-stone-500 font-bold mb-1.5">Phone Number</label>
+                                        <div class="relative">
+                                            <i class="fas fa-phone absolute left-3 top-1/2 -translate-y-1/2 text-stone-400 text-xs"></i>
+                                            <input type="text" id="guestPhone" value="{{ user.phone_number }}" readonly
+                                                   class="w-full pl-9 pr-10 py-3 bg-stone-50 border border-stone-200 rounded-xl text-xs font-semibold text-stone-700 outline-none cursor-not-allowed">
+                                            <i class="fas fa-lock absolute right-3 top-1/2 -translate-y-1/2 text-stone-300 text-[10px]"></i>
+                                        </div>
+                                    </div>
+                                    {% endif %}
+                                </div>
+
+                                <div class="flex items-start gap-2 mt-4 px-3 py-2.5 rounded-xl bg-stone-50 border border-stone-100">
+                                    <i class="fas fa-circle-info text-stone-400 text-[10px] mt-0.5"></i>
+                                    <p class="text-[9px] leading-relaxed text-stone-400">
+                                        These details are taken from your registered account and cannot be changed during booking.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- STAY SUMMARY -->
+                            <div class="rounded-2xl bg-stone-50 border border-stone-200 p-4">
+                                <div class="flex items-center justify-between mb-3">
+                                    <span class="text-[10px] uppercase tracking-wider font-bold text-stone-400">Your Stay</span>
+                                    <span class="text-[10px] font-bold text-emerald-700"><span id="summaryNights">0</span> night(s)</span>
+                                </div>
+                                <div class="grid grid-cols-2 gap-3">
+                                    <div>
+                                        <p class="text-[9px] text-stone-400 uppercase">Check-in</p>
+                                        <p id="summaryCheckIn" class="text-xs font-bold text-stone-800">—</p>
+                                    </div>
+                                    <div>
+                                        <p class="text-[9px] text-stone-400 uppercase">Check-out</p>
+                                        <p id="summaryCheckOut" class="text-xs font-bold text-stone-800">—</p>
+                                    </div>
+                                </div>
+                                <div class="border-t border-stone-200 mt-3 pt-3 flex justify-between">
+                                    <span class="text-[10px] text-stone-500">Extra Guests</span>
+                                    <span id="summaryExtraGuests" class="text-xs font-bold text-stone-800">0</span>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-3 pt-2">
+                                <button type="button" onclick="prevBookingStep(1)"
+                                        class="py-3.5 rounded-xl bg-stone-100 hover:bg-stone-200 border border-stone-200 text-stone-700 font-bold text-xs flex items-center justify-center gap-2 transition-all">
+                                    <i class="fas fa-arrow-left text-[9px]"></i> Back
+                                </button>
+                                <button type="button" onclick="nextBookingStep(3)"
+                                        class="w-full py-3.5 rounded-xl bg-emerald-900 hover:bg-emerald-800 text-white font-bold text-xs flex items-center justify-center gap-2 transition-all shadow-lg shadow-emerald-900/10">
+                                    Continue to Payment <i class="fas fa-arrow-right text-[10px]"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- STEP 3 - PAYMENT -->
+                        <div id="bookingStep3" class="booking-step space-y-4 hidden">
+                            <div>
+                                <h3 class="text-base md:text-lg font-serif font-bold text-stone-900">Payment</h3>
+                                <p class="text-[11px] text-stone-400 mt-1">Choose your payment method and review the final amount.</p>
+                            </div>
+
+                            <div>
+                                <label class="block text-[9px] uppercase tracking-wider text-stone-500 font-bold mb-2">Payment Option</label>
+                                <div class="space-y-2">
+                                    <!-- PAY AT FARMHOUSE -->
+                                    <label class="block cursor-pointer">
+                                        <input type="radio" name="payment_method" value="farmhouse" checked class="peer sr-only">
+                                        <div class="rounded-xl border border-stone-900 bg-white p-3 peer-checked:border-emerald-900 peer-checked:border-2 peer-checked:bg-emerald-50/60 transition-all">
+                                            <div class="flex items-center justify-between">
+                                                <div class="flex items-center gap-3">
+                                                    <div class="w-9 h-9 rounded-lg bg-stone-100 flex items-center justify-center">
+                                                        <i class="fas fa-house text-stone-600 text-sm"></i>
+                                                    </div>
+                                                    <div>
+                                                        <span class="text-xs font-bold text-stone-800">Pay at Farmhouse</span>
+                                                        <p class="text-[10px] text-stone-400">Pay at check-in</p>
+                                                    </div>
+                                                </div>
+                                                <i class="fas fa-circle-check text-emerald-900 text-sm opacity-0 peer-checked:opacity-100"></i>
+                                            </div>
+                                        </div>
+                                    </label>
+
+                                    <!-- 30% ADVANCE -->
+                                    <label class="block cursor-pointer">
+                                        <input type="radio" name="payment_method" value="partial_razorpay" class="peer sr-only">
+                                        <div class="rounded-xl border border-stone-200 bg-white p-3 peer-checked:border-emerald-900 peer-checked:border-2 peer-checked:bg-emerald-50/60 transition-all">
+                                            <div class="flex items-center justify-between">
+                                                <div class="flex items-center gap-3">
+                                                    <div class="w-9 h-9 rounded-lg bg-blue-50 flex items-center justify-center">
+                                                        <i class="fas fa-credit-card text-blue-600 text-sm"></i>
+                                                    </div>
+                                                    <div>
+                                                        <span class="text-xs font-bold text-stone-800">30% Advance</span>
+                                                        <p class="text-[10px] text-stone-400">Pay 30% online, balance at farmhouse</p>
+                                                    </div>
+                                                </div>
+                                                <i class="fas fa-circle-check text-emerald-900 text-sm opacity-0 peer-checked:opacity-100"></i>
+                                            </div>
+                                        </div>
+                                    </label>
+
+                                    <!-- FULL PAYMENT -->
+                                    <label class="block cursor-pointer">
+                                        <input type="radio" name="payment_method" value="full_razorpay" class="peer sr-only">
+                                        <div class="rounded-xl border border-stone-200 bg-white p-3 peer-checked:border-emerald-900 peer-checked:border-2 peer-checked:bg-emerald-50/60 transition-all">
+                                            <div class="flex items-center justify-between">
+                                                <div class="flex items-center gap-3">
+                                                    <div class="w-9 h-9 rounded-lg bg-emerald-50 flex items-center justify-center">
+                                                        <i class="fas fa-shield-halved text-emerald-700 text-sm"></i>
+                                                    </div>
+                                                    <div>
+                                                        <span class="text-xs font-bold text-stone-800">Full Payment</span>
+                                                        <p class="text-[10px] text-stone-400">Pay 100% securely online</p>
+                                                    </div>
+                                                </div>
+                                                <i class="fas fa-circle-check text-emerald-900 text-sm opacity-0 peer-checked:opacity-100"></i>
+                                            </div>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- COUPON -->
+                            {% comment %} <div class="border border-stone-200 rounded-xl overflow-hidden">
+                                <button type="button" onclick="toggleCoupon()"
+                                        class="w-full flex items-center justify-between px-4 py-3 bg-stone-50 hover:bg-stone-100 transition-colors">
+                                    <div class="flex items-center gap-2">
+                                        <span class="w-7 h-7 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center">
+                                            <i class="fas fa-tag text-[10px]"></i>
+                                        </span>
+                                        <div class="text-left">
+                                            <p class="text-xs font-bold text-stone-700">Have a promo code?</p>
+                                            <p class="text-[9px] text-stone-400">Apply your discount</p>
+                                        </div>
+                                    </div>
+                                    <span id="couponToggleIcon" class="w-6 h-6 rounded-full bg-white border border-stone-200 flex items-center justify-center text-stone-500 transition-transform">
+                                        <i class="fas fa-chevron-down text-[9px]"></i>
+                                    </span>
+                                </button>
+                                <div id="couponPanel" class="hidden p-3 bg-white border-t border-stone-200">
+                                    <div class="flex gap-2">
+                                        <input type="text" name="coupon_code" id="couponCode" maxlength="50" placeholder="Enter promo code"
+                                               class="flex-1 px-3 py-2.5 bg-stone-50 border border-stone-200 rounded-lg outline-none text-xs font-medium focus:bg-white focus:border-emerald-400">
+                                    </div>
+                                    <p class="text-[9px] text-stone-400 mt-2">The coupon will be validated securely when you confirm the booking.</p>
+                                </div>
+                            </div> {% endcomment %}
+
+
+
+                            <!-- COUPON -->
+<div class="border border-stone-200 rounded-xl overflow-hidden">
+
+    <button
+        type="button"
+        onclick="toggleCoupon()"
+        class="w-full flex items-center justify-between px-4 py-3 bg-stone-50 hover:bg-stone-100 transition-colors"
+    >
+        <div class="flex items-center gap-2">
+
+            <span class="w-7 h-7 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center">
+                <i class="fas fa-tag text-[10px]"></i>
+            </span>
+
+            <div class="text-left">
+                <p class="text-xs font-bold text-stone-700">
+                    Have a promo code?
+                </p>
+
+                <p class="text-[9px] text-stone-400">
+                    Apply your discount
+                </p>
+            </div>
+
+        </div>
+
+        <span
+            id="couponToggleIcon"
+            class="w-6 h-6 rounded-full bg-white border border-stone-200 flex items-center justify-center text-stone-500 transition-transform"
+        >
+            <i class="fas fa-chevron-down text-[9px]"></i>
+        </span>
+    </button>
+
+
+    <div
+        id="couponPanel"
+        class="hidden p-3 bg-white border-t border-stone-200"
+    >
+
+        <div class="flex gap-2">
+
+            <input
+                type="text"
+                name="coupon_code"
+                id="couponCode"
+                maxlength="20"
+                placeholder="Enter promo code"
+                autocomplete="off"
+                class="flex-1 px-3 py-2.5 bg-stone-50 border border-stone-200 rounded-lg outline-none text-xs font-medium uppercase focus:bg-white focus:border-emerald-400"
+            >
+
+            <button
+                type="button"
+                id="applyCouponButton"
+                onclick="applyCoupon()"
+                class="px-4 py-2.5 bg-stone-900 hover:bg-emerald-900 text-white rounded-lg text-xs font-bold transition-colors flex items-center justify-center gap-1.5"
+            >
+                <i class="fas fa-tag text-[9px]"></i>
+                Apply
+            </button>
+
+        </div>
+
+
+        <!-- COUPON MESSAGE -->
+
+        <p
+            id="couponMessage"
+            class="hidden text-[10px] mt-2 font-semibold"
+        ></p>
+
+
+        <!-- APPLIED COUPON -->
+
+        <div
+            id="appliedCouponBox"
+            class="hidden mt-2 flex items-center justify-between px-3 py-2 rounded-lg bg-emerald-50 border border-emerald-100"
+        >
+
+            <div class="flex items-center gap-2">
+
+                <i class="fas fa-circle-check text-emerald-600 text-xs"></i>
+
+                <div>
+                    <p
+                        id="appliedCouponTitle"
+                        class="text-[10px] font-bold text-emerald-800"
+                    >
+                        Coupon Applied
+                    </p>
+
+                    <p
+                        id="appliedCouponCode"
+                        class="text-[9px] text-emerald-600"
+                    ></p>
+                </div>
+
+            </div>
+
+            <button
+                type="button"
+                onclick="removeCoupon()"
+                class="text-[9px] font-bold text-red-500 hover:text-red-700"
+            >
+                Remove
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+                            <!-- PRICE SUMMARY -->
+                            <div id="priceCalculationBox" class="rounded-2xl bg-stone-50 border border-stone-200 p-4">
+                                <div class="flex justify-between text-xs text-stone-500">
+                                    <span id="nightCountLabel">0 nights</span>
+                                    <span id="calculatedBaseRate">₹0</span>
+                                </div>
+                                <div id="extraGuestPriceRow" class="flex justify-between text-xs text-stone-500 mt-2">
+                                    <span>Extra guest charges</span>
+                                    <span id="calculatedExtraGuestRate">₹0</span>
+                                </div>
+                                <div class="flex justify-between text-xs text-stone-500 mt-2">
+                                    <span>Tax</span>
+                                    <span id="calculatedTaxRate">₹0</span>
+                                </div>
+                                <div id="discountRow" class="hidden flex justify-between text-xs text-emerald-600 font-semibold mt-2">
+                                    <span>Discount</span>
+                                    <span id="calculatedDiscount">-₹0</span>
+                                </div>
+                                <div class="flex items-center justify-between border-t border-stone-200 mt-3 pt-3">
+                                    <span class="text-sm font-bold text-stone-900">Total Price</span>
+                                    <span id="calculatedTotalRate" class="text-lg font-bold font-serif text-emerald-900">₹0</span>
+                                </div>
+                                <div class="mt-3 rounded-xl bg-emerald-900 p-3">
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <p class="text-[9px] uppercase tracking-wider text-emerald-200 font-bold">Amount to Pay Now</p>
+                                            <p id="paymentDescription" class="text-[9px] text-emerald-100/70 mt-0.5">Pay at farmhouse</p>
+                                        </div>
+                                        <span id="calculatedPayNow" class="text-xl font-bold font-serif text-white">₹0</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- ERROR & SUCCESS MESSAGES -->
+                            <div id="bookingError" class="hidden rounded-xl bg-red-50 border border-red-200 text-red-600 px-4 py-3 text-xs font-medium whitespace-pre-line"></div>
+                            <div id="bookingSuccess" class="hidden rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 px-4 py-3 text-xs font-medium"></div>
+
+                            <!-- BUTTONS -->
+                            <div class="flex gap-2 pt-1">
+                                <button type="button" onclick="prevBookingStep(2)"
+                                        class="w-1/3 py-3.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold text-xs transition-all">
+                                    Back
+                                </button>
+                                <button type="submit" id="confirmBookingButton"
+                                        class="w-2/3 py-3.5 rounded-xl bg-emerald-900 hover:bg-emerald-800 text-white font-bold text-xs transition-all shadow-lg shadow-emerald-900/10 flex items-center justify-center gap-2">
+                                    <i class="fas fa-lock text-[10px]"></i> Confirm & Book
+                                </button>
+                            </div>
+                            <p class="text-center text-[9px] text-stone-400">
+                                <i class="fas fa-shield-halved mr-1"></i> Secure booking • Your account details are automatically used
+                            </p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- LEFT COLUMN: OVERVIEW & AMENITIES -->
+            <div class="space-y-8">
+                <div class="bg-white p-3 md:p-8 rounded-[2rem] shadow-sm border border-stone-200">
+                    <h2 class="text-xl md:text-2xl font-bold font-serif text-emerald-900 mb-3">About This Sanctuary</h2>
+                    <p class="text-stone-600 leading-relaxed text-sm md:text-md mb-6">
+                        {{ farm.description|default:"Step away from the city hustle into a serene haven crafted for ultimate relaxation and recreation. This property features sprawling green lawns, a sparkling private swimming pool, and upscale rustic-chic interiors."|linebreaksbr }}
+                    </p>
+                </div>
+
+                <div class="bg-white p-3 md:p-8 rounded-[2rem] shadow-sm border border-stone-200">
+                    <h3 class="text-xl font-bold font-serif text-emerald-900 mb-4">What This Place Offers</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        {% for amenity in amenities %}
+                            <div class="flex items-center gap-4 p-4 rounded-2xl bg-stone-50 border border-stone-100 hover:bg-emerald-50 hover:border-emerald-100 transition-all duration-300">
+                                <div class="w-11 h-11 shrink-0 rounded-xl bg-white shadow-sm flex items-center justify-center">
+                                    {% if amenity.icon %}
+                                        <i class="{{ amenity.icon }} text-emerald-700 text-lg"></i>
+                                    {% else %}
+                                        <i class="fas fa-check text-emerald-700 text-lg"></i>
+                                    {% endif %}
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-stone-900 text-sm">{{ amenity.name }}</h4>
+                                </div>
+                            </div>
+                        {% empty %}
+                            <div class="flex items-center gap-4 p-4 rounded-2xl bg-stone-50">
+                                <i class="fas fa-wifi text-emerald-700 text-lg"></i>
+                                <div><h4 class="font-semibold text-stone-900 text-sm">High-Speed Wi-Fi</h4></div>
+                            </div>
+                            <div class="flex items-center gap-4 p-4 rounded-2xl bg-stone-50">
+                                <i class="fas fa-swimming-pool text-emerald-700 text-lg"></i>
+                                <div><h4 class="font-semibold text-stone-900 text-sm">Private Pool</h4></div>
+                            </div>
+                            <div class="flex items-center gap-4 p-4 rounded-2xl bg-stone-50">
+                                <i class="fas fa-car text-emerald-700 text-lg"></i>
+                                <div><h4 class="font-semibold text-stone-900 text-sm">Free Parking</h4></div>
+                            </div>
+                            <div class="flex items-center gap-4 p-4 rounded-2xl bg-stone-50">
+                                <i class="fas fa-snowflake text-emerald-700 text-lg"></i>
+                                <div><h4 class="font-semibold text-stone-900 text-sm">Air Conditioning</h4></div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ================================================= -->
+<!-- PRICING & POLICIES -->
+<!-- ================================================= -->
+<section class="bg-[#181412] py-10 md:py-16 text-stone-100 font-sans">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-center gap-4 mb-10 text-center">
+            <div>
+                <span class="text-[11px] uppercase tracking-[0.25em] font-extrabold text-amber-500/90 bg-amber-500/10 px-3 py-1 rounded-full border border-amber-500/20">
+                    Stay Information
+                </span>
+                <h2 class="mt-3 text-3xl md:text-4xl font-bold font-serif text-stone-100 tracking-tight">
+                    Pricing & Policies
+                </h2>
+                <p class="text-stone-400 text-sm mt-2 max-w-md mx-auto">
+                    Review our guidelines, safety standards, cancellation terms, and pricing details for your upcoming stay.
+                </p>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- HOUSE RULES -->
+            <div class="p-6 md:p-8 rounded-2xl bg-[#211c18] border border-stone-800/80 shadow-xl flex flex-col justify-between hover:border-amber-500/30 transition-all duration-300">
+                <div>
+                    <div class="flex items-center gap-3.5 mb-6">
+                        <div class="w-10 h-10 rounded-xl bg-stone-800 text-amber-400 flex items-center justify-center flex-shrink-0 border border-stone-700/50">
+                            <i class="fas fa-house text-sm"></i>
+                        </div>
+                        <div>
+                            <span class="text-[10px] uppercase tracking-wider text-stone-400 font-bold">Guidelines</span>
+                            <h3 class="text-base font-bold text-stone-100">House Rules</h3>
+                        </div>
+                    </div>
+                    <ul class="space-y-3.5 text-sm text-stone-300">
+                        {% for rule in rules %}
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-amber-500 mt-0.5 flex-shrink-0">•</span>
+                                <div>
+                                    {% if rule.title %}
+                                        <p class="font-medium text-stone-200">{{ rule.title }}</p>
+                                    {% endif %}
+                                </div>
+                            </li>
+                        {% empty %}
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-amber-500 mt-0.5">•</span>
+                                <span>Check-in and check-out timings must be strictly followed.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-amber-500 mt-0.5">•</span>
+                                <span>Guests must carry valid government-issued ID proof.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-amber-500 mt-0.5">•</span>
+                                <span>No loud music during late-night hours.</span>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+
+            <!-- HEALTH & SAFETY -->
+            <div class="p-6 md:p-8 rounded-2xl bg-[#211c18] border border-stone-800/80 shadow-xl flex flex-col justify-between hover:border-amber-500/30 transition-all duration-300">
+                <div>
+                    <div class="flex items-center gap-3.5 mb-6">
+                        <div class="w-10 h-10 rounded-xl bg-stone-800 text-amber-400 flex items-center justify-center flex-shrink-0 border border-stone-700/50">
+                            <i class="fas fa-shield-halved text-sm"></i>
+                        </div>
+                        <div>
+                            <span class="text-[10px] uppercase tracking-wider text-stone-400 font-bold">Security</span>
+                            <h3 class="text-base font-bold text-stone-100">Health & Safety</h3>
+                        </div>
+                    </div>
+                    <ul class="space-y-3.5 text-sm text-stone-300">
+                        {% for item in healthysafety %}
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-amber-500 mt-0.5 flex-shrink-0">•</span>
+                                <div class="flex items-center gap-2">
+                                    {% if item.icon %}
+                                        <i class="{{ item.icon }} text-amber-400 text-xs"></i>
+                                    {% endif %}
+                                    <span>{{ item.name }}</span>
+                                </div>
+                            </li>
+                        {% empty %}
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-amber-500 mt-0.5">•</span>
+                                <span>Smoke alarm available at the property.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-amber-500 mt-0.5">•</span>
+                                <span>First aid kit is readily available for guests.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-amber-500 mt-0.5">•</span>
+                                <span>Pool usage is strictly at guests' own risk.</span>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                <div class="mt-8 text-xs text-stone-400 font-medium">
+                    <i class="fas fa-headset mr-1 text-amber-500"></i> 24/7 support assistance on-site
+                </div>
+            </div>
+
+            <!-- CANCELLATION POLICY -->
+            <div class="p-6 md:p-8 rounded-2xl bg-[#211c18] border border-stone-800/80 shadow-xl flex flex-col justify-between hover:border-amber-500/30 transition-all duration-300">
+                <div>
+                    <div class="flex items-center gap-3.5 mb-6">
+                        <div class="w-10 h-10 rounded-xl bg-stone-800 text-amber-400 flex items-center justify-center flex-shrink-0 border border-stone-700/50">
+                            <i class="far fa-clock text-sm"></i>
+                        </div>
+                        <div>
+                            <span class="text-[10px] uppercase tracking-wider text-stone-400 font-bold">Flexibility</span>
+                            <h3 class="text-base font-bold text-stone-100">Cancellation Policy</h3>
+                        </div>
+                    </div>
+                    <div class="space-y-3.5">
+                        {% for policy in cancellation_policies %}
+                            <div class="flex items-start gap-2.5">
+                                <span class="text-amber-500 mt-0.5 flex-shrink-0">•</span>
+                                <div class="flex-1">
+                                    <div class="flex items-start justify-between gap-3">
+                                        <h4 class="text-sm font-semibold text-stone-200">{{ policy.title }}</h4>
+                                        <span class="flex-shrink-0 px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-[10px] font-bold text-emerald-400">
+                                            {{ policy.refund_percentage|floatformat:0 }}%
+                                        </span>
+                                    </div>
+                                    {% if policy.description %}
+                                        <p class="text-xs text-stone-400 mt-1 leading-relaxed">{{ policy.description|linebreaksbr }}</p>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        {% empty %}
+                            <div class="flex items-start gap-2.5">
+                                <span class="text-amber-500 mt-0.5">•</span>
+                                <span>Cancellation policy information is currently unavailable.</span>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PRICING INFORMATION FOOTER -->
+        <div class="mt-6 md:mt-8">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="bg-[#211c18] rounded-2xl border border-stone-800/80 p-5 text-center hover:border-amber-500/30 transition-all duration-300">
+                    <div class="w-10 h-10 mx-auto rounded-xl bg-stone-800 text-amber-400 flex items-center justify-center mb-4">
+                        <i class="fas fa-users text-sm"></i>
+                    </div>
+                    <p class="text-[10px] uppercase tracking-widest text-stone-400 font-bold">Capacity</p>
+                    <p class="mt-1.5 text-lg font-bold text-stone-100">Up to {{ farm.max_guests|default:15 }} Guests</p>
+                </div>
+                <div class="bg-[#211c18] rounded-2xl border border-stone-800/80 p-5 text-center hover:border-amber-500/30 transition-all duration-300">
+                    <div class="w-10 h-10 mx-auto rounded-xl bg-stone-800 text-amber-400 flex items-center justify-center mb-4">
+                        <i class="fas fa-calendar-week text-sm"></i>
+                    </div>
+                    <p class="text-[10px] uppercase tracking-widest text-stone-400 font-bold">Weekday</p>
+                    <p class="mt-1.5 text-xl font-bold text-amber-400">₹{{ pricing.weekday_price|floatformat:0 }}</p>
+                    <p class="text-[11px] text-stone-400 mt-0.5">Per night</p>
+                </div>
+                <div class="bg-[#211c18] rounded-2xl border border-stone-800/80 p-5 text-center hover:border-amber-500/30 transition-all duration-300">
+                    <div class="w-10 h-10 mx-auto rounded-xl bg-stone-800 text-amber-400 flex items-center justify-center mb-4">
+                        <i class="fas fa-calendar-days text-sm"></i>
+                    </div>
+                    <p class="text-[10px] uppercase tracking-widest text-stone-400 font-bold">Weekend</p>
+                    <p class="mt-1.5 text-xl font-bold text-amber-400">₹{{ pricing.weekend_price|floatformat:0 }}</p>
+                    <p class="text-[11px] text-stone-400 mt-0.5">Per night</p>
+                </div>
+                <div class="bg-[#211c18] rounded-2xl border border-stone-800/80 p-5 text-center hover:border-amber-500/30 transition-all duration-300">
+                    <div class="w-10 h-10 mx-auto rounded-xl bg-stone-800 text-amber-400 flex items-center justify-center mb-4">
+                        <i class="fas fa-user-plus text-sm"></i>
+                    </div>
+                    <p class="text-[10px] uppercase tracking-widest text-stone-400 font-bold">Extra Guest</p>
+                    <p class="mt-1.5 text-xl font-bold text-amber-400">₹{{ pricing.extra_guest_price|floatformat:0 }}</p>
+                    <p class="text-[11px] text-stone-400 mt-0.5">Per guest / night</p>
+                </div>
+            </div>
+        </div>
+
+        {% if pricing.tax_rate and pricing.tax_rate > 0 %}
+        <div class="mt-5 p-4 rounded-xl bg-amber-500/5 border border-amber-500/10">
+            <div class="flex items-center justify-center gap-2 text-xs text-stone-400">
+                <i class="fas fa-receipt text-amber-500"></i>
+                <span>Applicable tax: <strong class="text-stone-200">{{ pricing.tax_rate|floatformat:2 }}%</strong></span>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<!-- ================================================= -->
+<!-- FAQS -->
+<!-- ================================================= -->
+<section id="good-to-know" class="bg-stone-50 py-2 md:py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-8 md:mb-12">
+            <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-amber-50 text-amber-700 border border-amber-100 text-[10px] sm:text-xs font-bold uppercase tracking-widest">
+                <i class="fas fa-circle-question"></i> Frequently Asked Questions
+            </span>
+            <h2 class="mt-4 text-2xl md:text-4xl font-bold font-serif text-emerald-900">
+                Everything You Need to Know
+            </h2>
+            <p class="mt-3 max-w-2xl mx-auto text-sm md:text-base text-stone-500 leading-relaxed">
+                Find answers to common questions about booking, check-in, facilities, payments and your stay.
+            </p>
+        </div>
+
+        <div class="max-w-3xl mx-auto space-y-3">
+            {% for faq in faqs %}
+                <div class="faq-item bg-white rounded-2xl border border-stone-200 shadow-sm overflow-hidden hover:border-emerald-200 hover:shadow-md transition-all duration-300">
+                    <button type="button" onclick="toggleFAQ(this)"
+                            class="w-full flex items-center justify-between gap-4 text-left p-5 md:p-6 hover:bg-stone-50">
+                        <div class="flex items-center gap-4 min-w-0">
+                            <div class="w-10 h-10 flex-shrink-0 rounded-2xl bg-emerald-50 text-emerald-900 flex items-center justify-center">
+                                <i class="fas fa-circle-question"></i>
+                            </div>
+                            <span class="text-sm md:text-base font-bold text-stone-900">{{ faq.question }}</span>
+                        </div>
+                        <span class="faq-icon flex-shrink-0 w-8 h-8 rounded-full bg-stone-100 flex items-center justify-center text-stone-600 transition-transform duration-300">
+                            <i class="fas fa-plus text-xs"></i>
+                        </span>
+                    </button>
+                    <div class="faq-answer hidden px-5 md:px-6 pb-6">
+                        <p class="md:ml-14 pt-4 border-t border-stone-100 text-sm text-stone-600 leading-relaxed">
+                            {{ faq.answer|linebreaksbr }}
+                        </p>
+                    </div>
+                </div>
+            {% empty %}
+                <div class="bg-white rounded-2xl border border-stone-200 p-8 text-center">
+                    <div class="w-12 h-12 mx-auto mb-4 rounded-full bg-emerald-50 text-emerald-900 flex items-center justify-center">
+                        <i class="fas fa-circle-question"></i>
+                    </div>
+                    <h3 class="text-base md:text-lg font-bold text-stone-900">No FAQs Available</h3>
+                    <p class="mt-2 text-sm text-stone-500">Frequently asked questions will be available soon.</p>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- ========================================================= -->
+<!-- DYNAMIC DATA SCRIPTS -->
+<!-- ========================================================= -->
+{% if pricing %}
+    {{ pricing.weekend_days|json_script:"weekendDaysData" }}
+{% else %}
+    <script id="weekendDaysData" type="application/json">[]</script>
+{% endif %}
+
+<!-- ========================================================= -->
+<!-- RAZORPAY & LOGIC SCRIPTS -->
+<!-- ========================================================= -->
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+<script>
+/* =====================================================
+   GALLERY JAVASCRIPT & MODAL LOGIC
+===================================================== */
+(function () {
+    "use strict";
+
+    const galleryImages = [
+        {% for img in gallery %}
+            "{{ img.image.url|escapejs }}"{% if not forloop.last %},{% endif %}
+        {% empty %}
+            "https://images.unsplash.com/photo-1587061949409-02df41d5e562?auto=format&fit=crop&w=1920&q=80",
+            "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=1200&q=80",
+            "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1200&q=80"
+        {% endfor %}
+    ];
+
+    let currentImageIndex = 0;
+
+    window.openGalleryModal = function (index) {
+        const modal = document.getElementById("galleryModal");
+        const image = document.getElementById("modalImage");
+        if (!modal || !image || galleryImages.length === 0) return;
+
+        currentImageIndex = Number(index) || 0;
+        if (currentImageIndex < 0) currentImageIndex = galleryImages.length - 1;
+        if (currentImageIndex >= galleryImages.length) currentImageIndex = 0;
+
+        image.style.opacity = "0";
+        image.src = galleryImages[currentImageIndex];
+        image.onload = function () {
+            image.style.opacity = "1";
+        };
+
+        updateGalleryCounter();
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+        document.body.style.overflow = "hidden";
+    };
+
+    window.closeGalleryModal = function () {
+        const modal = document.getElementById("galleryModal");
+        if (!modal) return;
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+        document.body.style.overflow = "";
+    };
+
+    window.changeGalleryImage = function (direction) {
+        if (!galleryImages.length) return;
+        currentImageIndex += Number(direction);
+        if (currentImageIndex < 0) currentImageIndex = galleryImages.length - 1;
+        if (currentImageIndex >= galleryImages.length) currentImageIndex = 0;
+        updateGalleryImage();
+    };
+
+    function updateGalleryImage() {
+        const image = document.getElementById("modalImage");
+        if (!image || !galleryImages.length) return;
+        image.style.opacity = "0";
+        setTimeout(function () {
+            image.src = galleryImages[currentImageIndex];
+            image.onload = function () {
+                image.style.opacity = "1";
+            };
+        }, 100);
+        updateGalleryCounter();
+    }
+
+    function updateGalleryCounter() {
+        const counter = document.getElementById("galleryCounter");
+        if (!counter || !galleryImages.length) return;
+        counter.textContent = (currentImageIndex + 1) + " / " + galleryImages.length;
+    }
+
+    window.scrollMobileGallery = function (direction) {
+        const container = document.getElementById("mobileGalleryContainer");
+        if (!container) return;
+        container.scrollBy({
+            left: Number(direction) * container.clientWidth,
+            behavior: "smooth"
+        });
+    };
+
+    document.addEventListener("keydown", function (event) {
+        const modal = document.getElementById("galleryModal");
+        if (!modal || modal.classList.contains("hidden")) return;
+        if (event.key === "Escape") window.closeGalleryModal();
+        if (event.key === "ArrowLeft") window.changeGalleryImage(-1);
+        if (event.key === "ArrowRight") window.changeGalleryImage(1);
+    });
+
+    document.addEventListener("DOMContentLoaded", function () {
+        const modal = document.getElementById("galleryModal");
+        if (modal) {
+            modal.addEventListener("click", function (event) {
+                if (event.target === modal) window.closeGalleryModal();
+            });
+        }
+    });
+})();
+
+/* =====================================================
+   FAQ TOGGLE ACCORDION
+===================================================== */
+function toggleFAQ(button) {
+    const faqItem = button.closest('.faq-item');
+    if (!faqItem) return;
+
+    const answer = faqItem.querySelector('.faq-answer');
+    const icon = faqItem.querySelector('.faq-icon i');
+    if (!answer) return;
+
+    const isOpen = !answer.classList.contains('hidden');
+
+    document.querySelectorAll('.faq-item').forEach(function(item) {
+        const itemAnswer = item.querySelector('.faq-answer');
+        const itemIcon = item.querySelector('.faq-icon i');
+        const itemIconWrapper = item.querySelector('.faq-icon');
+
+        if (itemAnswer) itemAnswer.classList.add('hidden');
+        if (itemIcon) {
+            itemIcon.classList.remove('fa-minus');
+            itemIcon.classList.add('fa-plus');
+        }
+        if (itemIconWrapper) {
+            itemIconWrapper.classList.remove('bg-emerald-900', 'text-white', 'rotate-180');
+            itemIconWrapper.classList.add('bg-stone-100', 'text-stone-600');
+        }
+        item.classList.remove('border-emerald-200', 'shadow-md');
+    });
+
+    if (!isOpen) {
+        answer.classList.remove('hidden');
+        if (icon) {
+            icon.classList.remove('fa-plus');
+            icon.classList.add('fa-minus');
+        }
+        const iconWrapper = faqItem.querySelector('.faq-icon');
+        if (iconWrapper) {
+            iconWrapper.classList.remove('bg-stone-100', 'text-stone-600');
+            iconWrapper.classList.add('bg-emerald-900', 'text-white');
+        }
+        faqItem.classList.add('border-emerald-200', 'shadow-md');
+    }
+}
+
+/* =====================================================
+   AUTH & BOOKING LOGIC
+===================================================== */
+window.continueToGuestDetails = function () {
+    const isAuthenticated = {{ user.is_authenticated|yesno:"true,false" }};
+    if (isAuthenticated) {
+        if (typeof window.nextBookingStep === "function") {
+            window.nextBookingStep(2);
+        }
+        return;
+    }
+    const loginUrl = "{% url 'login' %}?next={{ request.get_full_path|urlencode }}";
+    window.location.href = loginUrl;
+};
+
+document.addEventListener("DOMContentLoaded", function () {
+    const FARMHOUSE_ID = "{{ farm.id }}";
+    let BOOKED_DATES = [];
+    let ADMIN_BLOCKED_DATES = [];
+    let BOOKING_RANGES = [];
+    let bookedDatesLoaded = false;
+
+    window.loadBookedDates = async function () {
+    try {
+        const apiUrl = `/booking/api/farmhouse/${FARMHOUSE_ID}/blocked-dates/`;
+        const response = await fetch(apiUrl, {
+            method: "GET",
+            headers: { "Accept": "application/json" },
+            cache: "no-store"
+        });
+
+        if (!response.ok) throw new Error(`Blocked dates API failed: ${response.status}`);
+        const data = await response.json();
+
+        if (!data || data.success !== true) {
+            BOOKED_DATES = [];
+            BOOKING_RANGES = [];
+            ADMIN_BLOCKED_DATES = [];
+        } else {
+            // Confirmed bookings
+            BOOKED_DATES = (data.blocked_dates || [])
+                .map(date => String(date).trim().substring(0, 10))
+                .filter(date => /^\d{4}-\d{2}-\d{2}$/.test(date));
+
+            BOOKING_RANGES = Array.isArray(data.booking_ranges)
+                ? data.booking_ranges
+                    .map(b => ({
+                        check_in: String(b.check_in).trim().substring(0, 10),
+                        check_out: String(b.check_out).trim().substring(0, 10)
+                    }))
+                    .filter(b => /^\d{4}-\d{2}-\d{2}$/.test(b.check_in) && /^\d{4}-\d{2}-\d{2}$/.test(b.check_out))
+                : [];
+
+            // Admin blocked dates (NEW)
+            ADMIN_BLOCKED_DATES = (data.admin_blocked_dates || [])
+                .map(date => String(date).trim().substring(0, 10))
+                .filter(date => /^\d{4}-\d{2}-\d{2}$/.test(date));
+
+
+            // Fallback: derive admin blocks from blocked_ranges if admin_blocked_dates is missing
+            if (ADMIN_BLOCKED_DATES.length === 0 && Array.isArray(data.blocked_ranges)) {
+                const adminSet = new Set();
+                data.blocked_ranges.forEach(range => {
+                    const start = String(range.start_date).trim().substring(0, 10);
+                    const end = String(range.end_date).trim().substring(0, 10);
+                    if (!/^\d{4}-\d{2}-\d{2}$/.test(start) || !/^\d{4}-\d{2}-\d{2}$/.test(end)) return;
+                    let d = new Date(start + "T00:00:00");
+                    const endDate = new Date(end + "T00:00:00");
+                    while (d < endDate) {
+                        adminSet.add(d.toISOString().slice(0, 10));
+                        d.setDate(d.getDate() + 1);
+                    }
+                });
+                ADMIN_BLOCKED_DATES = [...adminSet].sort();
+            }
+
+            BOOKED_DATES = [...new Set(BOOKED_DATES)].sort();
+            ADMIN_BLOCKED_DATES = [...new Set(ADMIN_BLOCKED_DATES)].sort();
+        }
+
+        bookedDatesLoaded = true;
+        renderPopupCalendar(popupMonth, popupYear);
+    } catch (error) {
+        console.error("BLOCKED DATE API ERROR:", error);
+        BOOKED_DATES = [];
+        BOOKING_RANGES = [];
+        ADMIN_BLOCKED_DATES = [];
+        bookedDatesLoaded = false;
+        renderPopupCalendar(popupMonth, popupYear);
+    }
+};
+
+    const WEEKDAY_PRICE = Number("{% if pricing %}{{ pricing.weekday_price }}{% else %}12000{% endif %}");
+    const WEEKEND_PRICE = Number("{% if pricing %}{{ pricing.weekend_price }}{% else %}18000{% endif %}");
+    const EXTRA_GUEST_PRICE = Number("{% if pricing %}{{ pricing.extra_guest_price }}{% else %}500{% endif %}");
+    const TAX_RATE = Number("{% if pricing %}{{ pricing.tax_rate }}{% else %}0{% endif %}");
+
+
+    // ============================================================
+    // COUPON STATE
+    // ============================================================
+
+
+    // ============================================================
+    // COUPON STATE
+    // ============================================================
+
+    let appliedCoupon = null;
+    let appliedCouponDiscount = 0;
+    let appliedCouponSubtotal = 0;
+    let appliedCouponFinalAmount = 0;
+
+    // IMPORTANT:
+    // Change this URL only if your coupon urls.py uses another path.
+    const APPLY_COUPON_URL = "/coupon/api/apply/";
+
+
+    let WEEKEND_DAYS = [];
+    const weekendElement = document.getElementById("weekendDaysData");
+    if (weekendElement) {
+        try {
+            const pythonWeekendDays = JSON.parse(weekendElement.textContent);
+            if (Array.isArray(pythonWeekendDays)) {
+                WEEKEND_DAYS = pythonWeekendDays.map(day => (Number(day) + 1) % 7);
+            }
+            WEEKEND_DAYS = [...new Set(WEEKEND_DAYS)];
+        } catch (error) {
+            WEEKEND_DAYS = [];
+        }
+    }
+
+    let activeTargetField = "checkin";
+    let popupToday = new Date();
+    let popupMonth = popupToday.getMonth();
+    let popupYear = popupToday.getFullYear();
+    let rawCheckInDate = null;
+    let rawCheckOutDate = null;
+    let isSubmittingBooking = false;
+
+    const monthsNames = [
+        "January", "February", "March", "April", "May", "June",
+        "July", "August", "September", "October", "November", "December"
+    ];
+
+    const form = document.getElementById("multiStepBookingForm");
+    if (!form) return;
+
+    function getCSRFToken() {
+        const input = document.querySelector("[name=csrfmiddlewaretoken]");
+        if (input) return input.value;
+        const cookie = document.cookie.split("; ").find(row => row.startsWith("csrftoken="));
+        return cookie ? decodeURIComponent(cookie.split("=")[1]) : "";
+    }
+
+    function formatMoney(value) {
+        return "₹" + Number(value || 0).toLocaleString("en-IN", { maximumFractionDigits: 0 });
+    }
+
+    function formatDisplayDate(dateString) {
+        if (!dateString) return "—";
+        const date = new Date(dateString + "T00:00:00");
+        return date.toLocaleDateString("en-IN", {
+            day: "2-digit",
+            month: "short",
+            year: "numeric"
+        });
+    }
+
+    function calculateNights(checkIn, checkOut) {
+        if (!checkIn || !checkOut) return 0;
+        const start = new Date(checkIn + "T00:00:00");
+        const end = new Date(checkOut + "T00:00:00");
+        return Math.ceil((end.getTime() - start.getTime()) / (1000 * 60 * 60 * 24));
+    }
+
+    function isWeekendDate(date) {
+        return WEEKEND_DAYS.includes(date.getDay());
+    }
+
+
+
+/* =========================================
+   OPEN CALENDAR
+========================================= */
+
+window.openCalendarPopup = function (target) {
+    const popup = document.getElementById("priceCalendarPopup");
+    if (!popup) return;
+
+    const checkInInput = document.getElementById("checkInDate");
+    const checkOutInput = document.getElementById("checkOutDate");
+
+    rawCheckInDate = checkInInput?.value || null;
+    rawCheckOutDate = checkOutInput?.value || null;
+
+    // If check-in has not been selected, always start with check-in.
+    activeTargetField =
+        target === "checkout" && rawCheckInDate
+            ? "checkout"
+            : "checkin";
+
+    const referenceDate = rawCheckInDate
+        ? new Date(rawCheckInDate + "T12:00:00")
+        : new Date();
+
+    popupMonth = referenceDate.getMonth();
+    popupYear = referenceDate.getFullYear();
+
+    popup.classList.remove("hidden");
+    renderPopupCalendar(popupMonth, popupYear);
+
+    if (typeof window.loadBookedDates === "function") {
+        window.loadBookedDates();
+    }
+};
+
+
+/* =========================================
+   RENDER CALENDAR
+========================================= */
+
+function renderPopupCalendar(month, year) {
+    const grid = document.getElementById("popupCalendarGrid");
+    const monthYearLabel = document.getElementById("popupMonthYear");
+
+    if (!grid || !monthYearLabel) return;
+
+    grid.innerHTML = "";
+    monthYearLabel.textContent = `${monthsNames[month]} ${year}`;
+
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    const firstDay = new Date(year, month, 1).getDay();
+    const totalDays = new Date(year, month + 1, 0).getDate();
+
+    const bookedSet = new Set(
+        (typeof BOOKED_DATES !== "undefined" ? BOOKED_DATES : [])
+            .map(d => String(d).trim().slice(0, 10))
+    );
+
+    const adminBlockedSet = new Set(
+        (typeof ADMIN_BLOCKED_DATES !== "undefined" ? ADMIN_BLOCKED_DATES : [])
+            .map(d => String(d).trim().slice(0, 10))
+    );
+
+    const ranges =
+        typeof BOOKING_RANGES !== "undefined" &&
+        Array.isArray(BOOKING_RANGES)
+            ? BOOKING_RANGES
+            : [];
+
+    function toDateString(date) {
+        return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+    }
+
+    function isBookedNight(key) {
+        if (bookedSet.has(key)) return true;
+
+        return ranges.some(range =>
+            key >= range.check_in && key < range.check_out
+        );
+    }
+
+    function hasOverlap(start, end) {
+        // Occupied nights overlap when their date ranges intersect.
+        return ranges.some(range =>
+            start < range.check_out && end > range.check_in
+        );
+    }
+
+    function startsAnotherBooking(key) {
+        return ranges.some(range => range.check_in === key);
+    }
+
+    for (let i = 0; i < firstDay; i++) {
+        grid.appendChild(document.createElement("div"));
+    }
+
+    for (let day = 1; day <= totalDays; day++) {
+        const dateObj = new Date(year, month, day);
+        dateObj.setHours(0, 0, 0, 0);
+
+        const key = toDateString(dateObj);
+        const displayDate =
+            `${day} ${monthsNames[month].slice(0, 3)} ${year}`;
+
+        {% comment %} const isPast = dateObj < today;
+        const isBooked = isBookedNight(key);
+        const weekend = isWeekendDate(dateObj); {% endcomment %}
+
+        const isPast = dateObj < today;
+        const isBooked = bookedSet.has(key) || isBookedNight(key);   // confirmed booking
+        const isAdminBlocked = adminBlockedSet.has(key);             // admin block
+        const weekend = isWeekendDate(dateObj);
+
+
+        const isCheckIn = rawCheckInDate === key;
+        const isCheckOut = rawCheckOutDate === key;
+
+        let unavailable = isPast;
+
+        if (activeTargetField === "checkin") {
+            // Check-in must be an unoccupied night.
+            unavailable = unavailable || isBooked;
+
+            if (rawCheckOutDate && key >= rawCheckOutDate) {
+                unavailable = true;
+            }
+        } else {
+            // Checkout must be later than check-in.
+            if (!rawCheckInDate || key <= rawCheckInDate) {
+                unavailable = true;
+            } else if (hasOverlap(rawCheckInDate, key)) {
+                unavailable = true;
+            } else if (isBooked && !startsAnotherBooking(key)) {
+                // Do not allow checkout on an occupied night unless
+                // this is the next booking's check-in boundary.
+                unavailable = true;
+            }
+        }
+
+        const button = document.createElement("button");
+        button.type = "button";
+        button.disabled = unavailable;
+
+        /*
+         * COLOR ORDER:
+         * Past dates = gray
+         * Selected checkout = white
+         * Other booked dates = red
+         * Selected check-in = green
+         */
+        if (isPast) {
+            button.className =
+                "flex flex-col items-center justify-center p-2 rounded-xl border " +
+                "bg-gray-100 text-gray-400 border-gray-200 cursor-not-allowed";
+        } else if (isCheckOut) {
+            button.className =
+                "flex flex-col items-center justify-center p-2 rounded-xl border " +
+                "bg-white text-emerald-900 border-emerald-900";
+        }else if (isAdminBlocked) {
+            // ★ ADMIN BLOCKED COLOR
+            button.className =
+                "flex flex-col items-center justify-center p-2 rounded-xl border " +
+                "bg-orange-50 text-orange-300 border-orange-300 cursor-not-allowed";
+        } else if (isBooked) {
+            button.className =
+                "flex flex-col items-center justify-center p-2 rounded-xl border " +
+                "bg-red-50 text-red-500 border-red-200 cursor-not-allowed";
+        } else if (isCheckIn) {
+            button.className =
+                "flex flex-col items-center justify-center p-2 rounded-xl border " +
+                "bg-emerald-900 text-white border-emerald-900";
+        } else if (unavailable) {
+            button.className =
+                "flex flex-col items-center justify-center p-2 rounded-xl border " +
+                "bg-gray-100 text-gray-400 border-gray-200 cursor-not-allowed";
+        } else if (weekend) {
+            button.className =
+                "flex flex-col items-center justify-center p-2 rounded-xl border " +
+                "bg-amber-50 hover:bg-amber-100 text-amber-800 border-amber-200";
+        } else {
+            button.className =
+                "flex flex-col items-center justify-center p-2 rounded-xl border " +
+                "bg-white hover:bg-stone-50 text-stone-700 border-stone-200";
+        }
+
+        const price = weekend ? WEEKEND_PRICE : WEEKDAY_PRICE;
+
+        let label;
+        if (isPast) {
+            label = "Past";
+        } else if (isCheckOut) {
+            label = "Check-out";
+        }else if (isAdminBlocked) {
+            label = "Booked";          // or "Admin"
+        } else if (isBooked) {
+            label = "Booked";
+        } else {
+            label = `₹${Math.round(price / 1000)}k`;
+        }
+
+        button.innerHTML = `
+            <span class="text-xs font-bold">${day}</span>
+            <span class="text-[7px] mt-0.5 font-bold uppercase tracking-wide">
+                ${label}
+            </span>
+        `;
+
+        button.addEventListener("click", function () {
+            if (unavailable) return;
+
+            if (activeTargetField === "checkin") {
+                // Set check-in only after the user clicks a valid date.
+                rawCheckInDate = key;
+                rawCheckOutDate = null;
+
+                document.getElementById("checkInDisplay").value = displayDate;
+                document.getElementById("checkInDate").value = key;
+
+                document.getElementById("checkOutDisplay").value = "";
+                document.getElementById("checkOutDate").value = "";
+
+                // Switch to checkout mode after check-in is selected.
+                activeTargetField = "checkout";
+                renderPopupCalendar(month, year);
+                return;
+            }
+
+            if (activeTargetField === "checkout") {
+                if (!rawCheckInDate || key <= rawCheckInDate) {
+                    showError("Check-out must be after check-in.");
+                    return;
+                }
+
+                if (hasOverlap(rawCheckInDate, key)) {
+                    showError("These dates overlap an existing booking.");
+                    return;
+                }
+
+                rawCheckOutDate = key;
+
+                document.getElementById("checkOutDisplay").value = displayDate;
+                document.getElementById("checkOutDate").value = key;
+
+                calculateBookingTotal();
+
+                document.getElementById("priceCalendarPopup")
+                    .classList.add("hidden");
+
+                renderPopupCalendar(month, year);
+            }
+        });
+
+        grid.appendChild(button);
+    }
+}
+
+
+
+    window.changePopupMonth = function (direction) {
+        popupMonth += direction;
+        if (popupMonth > 11) {
+            popupMonth = 0;
+            popupYear++;
+        }
+        if (popupMonth < 0) {
+            popupMonth = 11;
+            popupYear--;
+        }
+        renderPopupCalendar(popupMonth, popupYear);
+    };
+
+    function calculateBookingTotal() {
+
+    const checkIn =
+        document.getElementById(
+            "checkInDate"
+        ).value;
+
+    const checkOut =
+        document.getElementById(
+            "checkOutDate"
+        ).value;
+
+    if (!checkIn || !checkOut) {
+        return;
+    }
+
+    const nights =
+        calculateNights(
+            checkIn,
+            checkOut
+        );
+
+    if (nights <= 0) {
+        return;
+    }
+
+    // ========================================================
+    // BASE PRICE
+    // ========================================================
+
+    let basePrice = 0;
+
+    let currentDate =
+        new Date(
+            checkIn + "T00:00:00"
+        );
+
+    const endDate =
+        new Date(
+            checkOut + "T00:00:00"
+        );
+
+    while (
+        currentDate < endDate
+    ) {
+
+        if (
+            isWeekendDate(currentDate)
+        ) {
+
+            basePrice +=
+                WEEKEND_PRICE;
+
+        } else {
+
+            basePrice +=
+                WEEKDAY_PRICE;
+        }
+
+        currentDate.setDate(
+            currentDate.getDate() + 1
+        );
+    }
+
+    // ========================================================
+    // EXTRA GUESTS
+    // ========================================================
+
+    const extraGuestInput =
+        document.getElementById(
+            "extra_guest_count"
+        );
+
+    let extraGuests =
+        parseInt(
+            extraGuestInput?.value || 0
+        );
+
+    extraGuests =
+        Math.min(
+            Math.max(extraGuests, 0),
+            5
+        );
+
+    if (extraGuestInput) {
+
+        extraGuestInput.value =
+            extraGuests;
+    }
+
+    const extraGuestPrice =
+        nights *
+        extraGuests *
+        EXTRA_GUEST_PRICE;
+
+    // ========================================================
+    // SUBTOTAL
+    // ========================================================
+
+    const subtotal =
+        basePrice +
+        extraGuestPrice;
+
+    // ========================================================
+    // COUPON DISCOUNT
+    // ========================================================
+
+    let discount = 0;
+
+    if (appliedCoupon) {
+
+        discount =
+            Number(
+                appliedCouponDiscount || 0
+            );
+
+        // Safety
+        discount =
+            Math.min(
+                Math.max(discount, 0),
+                subtotal
+            );
+    }
+
+    // ========================================================
+    // PRICE AFTER DISCOUNT
+    // ========================================================
+
+    const discountedSubtotal =
+        Math.max(
+            subtotal - discount,
+            0
+        );
+
+    // ========================================================
+    // TAX
+    // ========================================================
+
+    const tax =
+        discountedSubtotal *
+        (TAX_RATE / 100);
+
+    // ========================================================
+    // FINAL TOTAL
+    // ========================================================
+
+    const total =
+        discountedSubtotal +
+        tax;
+
+    // ========================================================
+    // UPDATE PRICE UI
+    // ========================================================
+
+    document.getElementById(
+        "nightCountLabel"
+    ).innerText =
+        `${nights} night(s)`;
+
+    document.getElementById(
+        "calculatedBaseRate"
+    ).innerText =
+        formatMoney(basePrice);
+
+    document.getElementById(
+        "calculatedExtraGuestRate"
+    ).innerText =
+        formatMoney(extraGuestPrice);
+
+    document.getElementById(
+        "calculatedTaxRate"
+    ).innerText =
+        formatMoney(tax);
+
+    // ========================================================
+    // DISCOUNT UI
+    // ========================================================
+
+    const discountRow =
+        document.getElementById(
+            "discountRow"
+        );
+
+    const discountElement =
+        document.getElementById(
+            "calculatedDiscount"
+        );
+
+    if (discount > 0) {
+
+        discountRow?.classList.remove(
+            "hidden"
+        );
+
+        if (discountElement) {
+
+            discountElement.innerText =
+                "-" +
+                formatMoney(discount);
+        }
+
+    } else {
+
+        discountRow?.classList.add(
+            "hidden"
+        );
+
+        if (discountElement) {
+
+            discountElement.innerText =
+                "-₹0";
+        }
+    }
+
+    // ========================================================
+    // TOTAL
+    // ========================================================
+
+    document.getElementById(
+        "calculatedTotalRate"
+    ).innerText =
+        formatMoney(total);
+
+    // ========================================================
+    // SUMMARY
+    // ========================================================
+
+    document.getElementById(
+        "summaryNights"
+    ).innerText =
+        nights;
+
+    document.getElementById(
+        "summaryCheckIn"
+    ).innerText =
+        formatDisplayDate(checkIn);
+
+    document.getElementById(
+        "summaryCheckOut"
+    ).innerText =
+        formatDisplayDate(checkOut);
+
+    document.getElementById(
+        "summaryExtraGuests"
+    ).innerText =
+        extraGuests;
+
+    // ========================================================
+    // PAYMENT
+    // ========================================================
+
+    updatePayNow(total);
+
+    return {
+        nights,
+        basePrice,
+        extraGuestPrice,
+        subtotal,
+        discount,
+        discountedSubtotal,
+        tax,
+        total
+    };
+}
+
+    {% comment %} function calculateBookingTotal() {
+        const checkIn = document.getElementById("checkInDate").value;
+        const checkOut = document.getElementById("checkOutDate").value;
+        if (!checkIn || !checkOut) return;
+
+        const nights = calculateNights(checkIn, checkOut);
+        if (nights <= 0) return;
+
+        let basePrice = 0;
+        let currentDate = new Date(checkIn + "T00:00:00");
+        const endDate = new Date(checkOut + "T00:00:00");
+
+        while (currentDate < endDate) {
+            if (isWeekendDate(currentDate)) {
+                basePrice += WEEKEND_PRICE;
+            } else {
+                basePrice += WEEKDAY_PRICE;
+            }
+            currentDate.setDate(currentDate.getDate() + 1);
+        }
+
+        const extraGuestInput = document.getElementById("extra_guest_count");
+        let extraGuests = parseInt(extraGuestInput?.value || 0);
+        extraGuests = Math.min(Math.max(extraGuests, 0), 5);
+        if (extraGuestInput) extraGuestInput.value = extraGuests;
+
+        const extraGuestPrice = nights * extraGuests * EXTRA_GUEST_PRICE;
+        const subtotal = basePrice + extraGuestPrice;
+        const tax = subtotal * (TAX_RATE / 100);
+        const total = subtotal + tax;
+
+        document.getElementById("nightCountLabel").innerText = `${nights} night(s)`;
+        document.getElementById("calculatedBaseRate").innerText = formatMoney(basePrice);
+        document.getElementById("calculatedExtraGuestRate").innerText = formatMoney(extraGuestPrice);
+        document.getElementById("calculatedTaxRate").innerText = formatMoney(tax);
+        document.getElementById("calculatedTotalRate").innerText = formatMoney(total);
+
+        document.getElementById("summaryNights").innerText = nights;
+        document.getElementById("summaryCheckIn").innerText = formatDisplayDate(checkIn);
+        document.getElementById("summaryCheckOut").innerText = formatDisplayDate(checkOut);
+        document.getElementById("summaryExtraGuests").innerText = extraGuests;
+
+        updatePayNow(total);
+    } {% endcomment %}
+function updatePayNow(total) {
+
+    const selected =
+        document.querySelector(
+            'input[name="payment_method"]:checked'
+        );
+
+    if (!selected) {
+        return;
+    }
+
+    const method =
+        selected.value;
+
+    let payNow = 0;
+
+    let description =
+        "Pay at farmhouse";
+
+    // ========================================================
+    // 30% PAYMENT
+    // ========================================================
+
+    if (
+        method === "partial_razorpay"
+    ) {
+
+        payNow =
+            total * 0.30;
+
+        description =
+            "30% advance via Razorpay";
+    }
+
+    // ========================================================
+    // FULL PAYMENT
+    // ========================================================
+
+    else if (
+        method === "full_razorpay"
+    ) {
+
+        payNow =
+            total;
+
+        description =
+            "100% payment via Razorpay";
+    }
+
+    // ========================================================
+    // UPDATE UI
+    // ========================================================
+
+    document.getElementById(
+        "calculatedPayNow"
+    ).innerText =
+        formatMoney(payNow);
+
+    document.getElementById(
+        "paymentDescription"
+    ).innerText =
+        description;
+}
+
+
+    function showError(message) {
+        const box = document.getElementById("bookingError");
+        if (!box) return;
+        box.innerText = message;
+        box.classList.remove("hidden");
+        box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function showSuccess(message) {
+        const box = document.getElementById("bookingSuccess");
+        if (!box) return;
+        box.innerText = message;
+        box.classList.remove("hidden");
+    }
+
+    function clearMessages() {
+        const error = document.getElementById("bookingError");
+        const success = document.getElementById("bookingSuccess");
+        if (error) {
+            error.classList.add("hidden");
+            error.innerText = "";
+        }
+        if (success) {
+            success.classList.add("hidden");
+            success.innerText = "";
+        }
+    }
+
+    window.nextBookingStep = function (step) {
+        clearMessages();
+
+        if (step === 2) {
+            const checkIn = document.getElementById("checkInDate").value;
+            const checkOut = document.getElementById("checkOutDate").value;
+
+            if (!checkIn || !checkOut) {
+                showError("Please select both check-in and check-out dates.");
+                return;
+            }
+            if (new Date(checkOut) <= new Date(checkIn)) {
+                showError("Check-out date must be after check-in date.");
+                return;
+            }
+
+            const extraGuests = parseInt(document.getElementById("extra_guest_count").value || 0);
+            if (extraGuests < 0 || extraGuests > 5) {
+                showError("Extra guests must be between 0 and 5.");
+                return;
+            }
+            calculateBookingTotal();
+        }
+
+        if (step === 3) {
+            calculateBookingTotal();
+        }
+
+        showBookingStep(step);
+    };
+
+    window.prevBookingStep = function (step) {
+        clearMessages();
+        showBookingStep(step);
+    };
+
+    function showBookingStep(step) {
+        document.getElementById("bookingStep1")?.classList.add("hidden");
+        document.getElementById("bookingStep2")?.classList.add("hidden");
+        document.getElementById("bookingStep3")?.classList.add("hidden");
+
+        const selected = document.getElementById(`bookingStep${step}`);
+        if (selected) selected.classList.remove("hidden");
+
+        updateProgress(step);
+        if (step === 3) calculateBookingTotal();
+    }
+
+    function updateProgress(step) {
+        const label = document.getElementById("currentStepLabel");
+        const nextLabel = document.getElementById("nextStepLabel");
+        const progress1 = document.getElementById("progressBar1");
+        const progress2 = document.getElementById("progressBar2");
+        const progress3 = document.getElementById("progressBar3");
+
+        const bars = [progress1, progress2, progress3];
+        bars.forEach((bar, index) => {
+            if (!bar) return;
+            if (index < step) {
+                bar.classList.add("bg-emerald-900");
+                bar.classList.remove("bg-stone-200");
+            } else {
+                bar.classList.remove("bg-emerald-900");
+                bar.classList.add("bg-stone-200");
+            }
+        });
+
+        if (step === 1) {
+            label.innerText = "Select Your Stay";
+            nextLabel.innerText = "Next: Guest Details";
+        } else if (step === 2) {
+            label.innerText = "Guest Details";
+            nextLabel.innerText = "Next: Payment";
+        } else {
+            label.innerText = "Payment";
+            nextLabel.innerText = "Review & Confirm";
+        }
+    }
+
+    window.toggleCoupon = function () {
+        const panel = document.getElementById("couponPanel");
+        const icon = document.getElementById("couponToggleIcon");
+        if (!panel || !icon) return;
+
+        if (panel.classList.contains("hidden")) {
+            panel.classList.remove("hidden");
+            icon.classList.add("rotate-180");
+        } else {
+            panel.classList.add("hidden");
+            icon.classList.remove("rotate-180");
+        }
+    };
+
+
+    // ============================================================
+// APPLY COUPON
+// ============================================================
+
+window.applyCoupon = async function () {
+
+    const couponInput =
+        document.getElementById(
+            "couponCode"
+        );
+
+    const button =
+        document.getElementById(
+            "applyCouponButton"
+        );
+
+    const appliedBox =
+        document.getElementById(
+            "appliedCouponBox"
+        );
+
+    const appliedCode =
+        document.getElementById(
+            "appliedCouponCode"
+        );
+
+    if (!couponInput) {
+        return;
+    }
+
+    const couponCode =
+        couponInput.value
+            .trim()
+            .toUpperCase();
+
+    // ========================================================
+    // VALIDATE CODE
+    // ========================================================
+
+    if (!couponCode) {
+
+        showCouponMessage(
+            "Please enter a coupon code.",
+            false
+        );
+
+        couponInput.focus();
+
+        return;
+    }
+
+    // ========================================================
+    // GET DATES
+    // ========================================================
+
+    const checkIn =
+        document.getElementById(
+            "checkInDate"
+        )?.value;
+
+    const checkOut =
+        document.getElementById(
+            "checkOutDate"
+        )?.value;
+
+    if (!checkIn || !checkOut) {
+
+        showCouponMessage(
+            "Please select check-in and check-out dates first.",
+            false
+        );
+
+        return;
+    }
+
+    // ========================================================
+    // CALCULATE NIGHTS
+    // ========================================================
+
+    const nights =
+        calculateNights(
+            checkIn,
+            checkOut
+        );
+
+    if (nights <= 0) {
+
+        showCouponMessage(
+            "Please select valid booking dates.",
+            false
+        );
+
+        return;
+    }
+
+    // ========================================================
+    // CALCULATE BASE PRICE
+    // ========================================================
+
+    let basePrice = 0;
+
+    let currentDate =
+        new Date(
+            checkIn + "T00:00:00"
+        );
+
+    const endDate =
+        new Date(
+            checkOut + "T00:00:00"
+        );
+
+    while (
+        currentDate < endDate
+    ) {
+
+        if (
+            isWeekendDate(currentDate)
+        ) {
+
+            basePrice +=
+                WEEKEND_PRICE;
+
+        } else {
+
+            basePrice +=
+                WEEKDAY_PRICE;
+        }
+
+        currentDate.setDate(
+            currentDate.getDate() + 1
+        );
+    }
+
+    // ========================================================
+    // EXTRA GUEST PRICE
+    // ========================================================
+
+    const extraGuestInput =
+        document.getElementById(
+            "extra_guest_count"
+        );
+
+    let extraGuests =
+        parseInt(
+            extraGuestInput?.value || 0
+        );
+
+    extraGuests =
+        Math.min(
+            Math.max(extraGuests, 0),
+            5
+        );
+
+    const extraGuestPrice =
+        nights *
+        extraGuests *
+        EXTRA_GUEST_PRICE;
+
+    // ========================================================
+    // SUBTOTAL
+    // ========================================================
+
+    const subtotal =
+        basePrice +
+        extraGuestPrice;
+
+    if (subtotal <= 0) {
+
+        showCouponMessage(
+            "Booking amount must be greater than zero.",
+            false
+        );
+
+        return;
+    }
+
+    // ========================================================
+    // BUTTON LOADING
+    // ========================================================
+
+    const originalHTML =
+        button?.innerHTML;
+
+    if (button) {
+
+        button.disabled = true;
+
+        button.innerHTML =
+            `<i class="fas fa-spinner fa-spin text-[9px]"></i> Checking...`;
+    }
+
+    try {
+
+        // ====================================================
+        // CALL COUPON API
+        // ====================================================
+
+        const response =
+            await fetch(
+                APPLY_COUPON_URL,
+                {
+                    method: "POST",
+
+                    credentials:
+                        "same-origin",
+
+                    headers: {
+
+                        "Content-Type":
+                            "application/json",
+
+                        "X-CSRFToken":
+                            getCSRFToken(),
+
+                        "X-Requested-With":
+                            "XMLHttpRequest",
+
+                        "Accept":
+                            "application/json"
+                    },
+
+                    body:
+                        JSON.stringify({
+
+                            coupon_code:
+                                couponCode,
+
+                            farmhouse_id:
+                                FARMHOUSE_ID,
+
+                            subtotal:
+                                subtotal.toFixed(2),
+
+                                // Send selected booking dates
+                            check_in: checkIn,
+                            check_out: checkOut
+                        })
+                }
+            );
+
+        // ====================================================
+        // JSON RESPONSE
+        // ====================================================
+
+        let data;
+
+        try {
+
+            data =
+                await response.json();
+
+        } catch (error) {
+
+            throw new Error(
+                "Invalid response from coupon server."
+            );
+        }
+
+        // ====================================================
+        // API ERROR
+        // ====================================================
+
+        if (
+            !response.ok ||
+            !data.success
+        ) {
+
+            throw new Error(
+                data.message ||
+                "Unable to apply coupon."
+            );
+        }
+
+        // ====================================================
+        // SAVE COUPON
+        // ====================================================
+
+        appliedCoupon =
+            data.coupon;
+
+        appliedCouponDiscount =
+            Number(
+                data.discount || 0
+            );
+
+        appliedCouponSubtotal =
+            Number(
+                data.subtotal || subtotal
+            );
+
+        appliedCouponFinalAmount =
+            Number(
+                data.final_amount || 0
+            );
+
+        // ====================================================
+        // SUCCESS MESSAGE
+        // ====================================================
+
+        showCouponMessage(
+            data.message ||
+            "Coupon applied successfully.",
+            true
+        );
+
+        // ====================================================
+        // SHOW APPLIED BOX
+        // ====================================================
+
+        if (appliedBox) {
+
+            appliedBox.classList.remove(
+                "hidden"
+            );
+        }
+
+        if (appliedCode) {
+
+            appliedCode.innerText =
+                `${couponCode} • Save ${formatMoney(appliedCouponDiscount)}`;
+        }
+
+        // ====================================================
+        // LOCK INPUT
+        // ====================================================
+
+        couponInput.readOnly = true;
+
+        // ====================================================
+        // RECALCULATE TOTAL
+        // ====================================================
+
+        calculateBookingTotal();
+
+    } catch (error) {
+
+        console.error(
+            "Coupon error:",
+            error
+        );
+
+        appliedCoupon = null;
+
+        appliedCouponDiscount = 0;
+
+        appliedCouponSubtotal = 0;
+
+        appliedCouponFinalAmount = 0;
+
+        if (appliedBox) {
+
+            appliedBox.classList.add(
+                "hidden"
+            );
+        }
+
+        showCouponMessage(
+            error.message ||
+            "Unable to apply coupon.",
+            false
+        );
+
+    } finally {
+
+        if (button) {
+
+            button.disabled = false;
+
+            button.innerHTML =
+                originalHTML ||
+                `<i class="fas fa-tag text-[9px]"></i> Apply`;
+        }
+    }
+};
+
+
+window.removeCoupon = function () {
+
+    const couponInput =
+        document.getElementById(
+            "couponCode"
+        );
+
+    const appliedBox =
+        document.getElementById(
+            "appliedCouponBox"
+        );
+
+    const message =
+        document.getElementById(
+            "couponMessage"
+        );
+
+    // ========================================================
+    // RESET STATE
+    // ========================================================
+
+    appliedCoupon = null;
+
+    appliedCouponDiscount = 0;
+
+    appliedCouponSubtotal = 0;
+
+    appliedCouponFinalAmount = 0;
+
+    // ========================================================
+    // CLEAR INPUT
+    // ========================================================
+
+    if (couponInput) {
+
+        couponInput.value = "";
+
+        couponInput.readOnly = false;
+    }
+
+    // ========================================================
+    // HIDE APPLIED COUPON
+    // ========================================================
+
+    if (appliedBox) {
+
+        appliedBox.classList.add(
+            "hidden"
+        );
+    }
+
+    // ========================================================
+    // CLEAR MESSAGE
+    // ========================================================
+
+    if (message) {
+
+        message.classList.add(
+            "hidden"
+        );
+
+        message.innerText = "";
+
+        message.classList.remove(
+            "text-red-600",
+            "text-emerald-600"
+        );
+    }
+
+    // ========================================================
+    // RESTORE ORIGINAL TOTAL
+    // ========================================================
+
+    calculateBookingTotal();
+};
+// ============================================================
+// COUPON MESSAGE
+// ============================================================
+function showCouponMessage(
+    text,
+    success = false
+) {
+
+    const message =
+        document.getElementById(
+            "couponMessage"
+        );
+
+    if (!message) {
+        return;
+    }
+
+    message.innerText = text;
+
+    message.classList.remove(
+        "hidden",
+        "text-red-600",
+        "text-emerald-600"
+    );
+
+    if (success) {
+
+        message.classList.add(
+            "text-emerald-600"
+        );
+
+    } else {
+
+        message.classList.add(
+            "text-red-600"
+        );
+    }
+}
+
+async function createBooking() {
+    if (isSubmittingBooking) return;
+
+    clearMessages();
+
+    const checkIn = document.getElementById("checkInDate").value;
+    const checkOut = document.getElementById("checkOutDate").value;
+    const extraGuests = parseInt(
+        document.getElementById("extra_guest_count").value || 0,
+        10
+    );
+
+    const paymentMethod = document.querySelector(
+        'input[name="payment_method"]:checked'
+    )?.value;
+
+    const couponInput = document.getElementById("couponCode");
+    const couponCode = couponInput?.value.trim().toUpperCase() || "";
+
+    /*
+     * IMPORTANT:
+     * appliedCoupon should be set inside applyCoupon()
+     *
+     * Example:
+     * appliedCoupon = data.coupon;
+     * appliedCouponDiscount = Number(data.discount || 0);
+     */
+    if (couponCode && !appliedCoupon) {
+        showError("Please apply the coupon before confirming the booking.");
+        showBookingStep(2);
+        return;
+    }
+
+    if (!checkIn || !checkOut) {
+        showError("Please select your check-in and check-out dates.");
+        showBookingStep(1);
+        return;
+    }
+
+    if (new Date(checkOut) <= new Date(checkIn)) {
+        showError("Check-out date must be after check-in date.");
+        showBookingStep(1);
+        return;
+    }
+
+    if (extraGuests < 0 || extraGuests > 5) {
+        showError("Extra guests must be between 0 and 5.");
+        return;
+    }
+
+    if (!paymentMethod) {
+        showError("Please select a payment method.");
+        return;
+    }
+
+    /*
+     * If coupon is applied, always use the actual applied coupon code.
+     * This prevents a user from changing the input after applying.
+     */
+    const finalCouponCode = appliedCoupon
+        ? String(appliedCoupon.code || "").trim().toUpperCase()
+        : "";
+
+    isSubmittingBooking = true;
+
+    const button = document.getElementById("confirmBookingButton");
+
+    if (!button) {
+        isSubmittingBooking = false;
+        showError("Booking button was not found.");
+        return;
+    }
+
+    const originalHTML = button.innerHTML;
+
+    button.disabled = true;
+    button.innerHTML = `
+        <i class="fas fa-spinner fa-spin"></i>
+        Creating Booking...
+    `;
+
+    try {
+        const response = await fetch("/booking/api/booking/create/", {
+            method: "POST",
+            credentials: "same-origin",
+            headers: {
+                "Content-Type": "application/json",
+                "X-CSRFToken": getCSRFToken(),
+                "X-Requested-With": "XMLHttpRequest"
+            },
+            body: JSON.stringify({
+                farmhouse: FARMHOUSE_ID,
+                check_in: checkIn,
+                check_out: checkOut,
+                extra_guest_count: extraGuests,
+                payment_method: paymentMethod,
+
+                // Send ONLY the successfully applied coupon
+                coupon_code: finalCouponCode,
+
+                special_requests: ""
+            })
+        });
+
+        /*
+         * Sometimes Django returns HTML instead of JSON
+         * when there is a server-side error.
+         */
+        const contentType = response.headers.get("content-type") || "";
+
+        let data;
+
+        if (contentType.includes("application/json")) {
+            data = await response.json();
+        } else {
+            const text = await response.text();
+
+            console.error("Non-JSON booking response:", text);
+
+            throw new Error(
+                `Server returned an unexpected response (${response.status}).`
+            );
+        }
+
+        /*
+         * Handle backend errors
+         */
+        if (!response.ok) {
+            let message = "Unable to create booking.";
+
+            if (data.detail) {
+                message = data.detail;
+            } else if (data.error) {
+                message = data.error;
+            } else if (data.message) {
+                message = data.message;
+            } else if (typeof data === "object" && data !== null) {
+                const errors = [];
+
+                Object.entries(data).forEach(([field, value]) => {
+                    let errorValue;
+
+                    if (Array.isArray(value)) {
+                        errorValue = value.join(", ");
+                    } else if (typeof value === "object" && value !== null) {
+                        errorValue = JSON.stringify(value);
+                    } else {
+                        errorValue = String(value);
+                    }
+
+                    errors.push(`${field}: ${errorValue}`);
+                });
+
+                if (errors.length) {
+                    message = errors.join("\n");
+                }
+            }
+
+            throw new Error(message);
+        }
+
+        /*
+         * Get booking ID
+         */
+        const bookingId =
+            data.booking_id ||
+            data.data?.booking_id ||
+            data.booking?.booking_id ||
+            data.id;
+
+        if (!bookingId) {
+            console.error("Booking response:", data);
+
+            throw new Error(
+                "Booking was created, but booking ID was not returned."
+            );
+        }
+
+        /*
+         * Optional:
+         * If backend returns final pricing, log it for debugging.
+         */
+        console.log("Booking created successfully:", data);
+
+        /*
+         * PAY AT FARMHOUSE
+         */
+        if (paymentMethod === "farmhouse") {
+            showSuccess(
+                `Booking ${bookingId} created successfully.`
+            );
+
+            button.innerHTML = `
+                <i class="fas fa-check"></i>
+                Booking Created
+            `;
+
+            setTimeout(() => {
+                window.location.href =
+                    `/booking/success/${encodeURIComponent(bookingId)}/`;
+            }, 1200);
+
+            return;
+        }
+
+        /*
+         * RAZORPAY PAYMENT
+         *
+         * The backend should already have calculated the final
+         * amount using the coupon. Razorpay order creation should
+         * therefore use the booking's server-side amount.
+         */
+        await createRazorpayOrder(bookingId);
+
+    } catch (error) {
+        console.error("Booking error:", error);
+
+        showError(
+            error.message ||
+            "Something went wrong while creating your booking."
+        );
+
+        button.disabled = false;
+        button.innerHTML = originalHTML;
+
+        isSubmittingBooking = false;
+    }
+}
+
+    async function createRazorpayOrder(bookingId) {
+        if (!bookingId) throw new Error("Booking ID is missing.");
+        const response = await fetch("/booking/create-razorpay-order/", {
+            method: "POST",
+            credentials: "same-origin",
+            headers: {
+                "Content-Type": "application/json",
+                "X-CSRFToken": getCSRFToken()
+            },
+            body: JSON.stringify({ booking_id: bookingId })
+        });
+
+        const data = await response.json();
+        if (!response.ok || !data.success) {
+            throw new Error(data.message || data.error || "Unable to create Razorpay order.");
+        }
+
+        const order = data.data;
+        if (!order || !order.razorpay_order_id) {
+            throw new Error("Razorpay order ID was not returned.");
+        }
+
+        openRazorpay({
+            booking_id: order.booking_id,
+            order_id: order.razorpay_order_id,
+            key_id: order.razorpay_key,
+            amount: order.amount,
+            currency: order.currency,
+            name: order.name,
+            email: order.email,
+            description: order.description
+        });
+    }
+
+    function openRazorpay(data) {
+        if (typeof Razorpay === "undefined") {
+            throw new Error("Razorpay Checkout could not be loaded.");
+        }
+
+        const options = {
+            key: data.key_id || data.public_key,
+            amount: data.amount,
+            currency: data.currency || "INR",
+            name: data.name || "Farmhouse Booking",
+            description: data.description || "Farmhouse booking payment",
+            order_id: data.order_id,
+            prefill: {
+                name: "{{ user.get_full_name|escapejs }}",
+                email: "{{ user.email|default:''|escapejs }}"
+            },
+            theme: { color: "#064e3b" },
+            modal: {
+                ondismiss: function () {
+                    isSubmittingBooking = false;
+                    const button = document.getElementById("confirmBookingButton");
+                    if (button) {
+                        button.disabled = false;
+                        button.innerHTML = `<i class="fas fa-lock text-[10px]"></i> Confirm & Book`;
+                    }
+                    showError("Payment window was closed. Your booking is still pending.");
+                }
+            },
+            handler: async function (paymentResponse) {
+                try {
+                    await verifyRazorpayPayment(data.booking_id, paymentResponse);
+                } catch (error) {
+                    console.error("Payment verification error:", error);
+                    isSubmittingBooking = false;
+                    const button = document.getElementById("confirmBookingButton");
+                    if (button) {
+                        button.disabled = false;
+                        button.innerHTML = `<i class="fas fa-lock text-[10px]"></i> Confirm & Book`;
+                    }
+                    showError(error.message || "Payment verification failed.");
+                }
+            }
+        };
+
+        const razorpay = new Razorpay(options);
+        razorpay.on("payment.failed", function (response) {
+            isSubmittingBooking = false;
+            const button = document.getElementById("confirmBookingButton");
+            if (button) {
+                button.disabled = false;
+                button.innerHTML = `<i class="fas fa-lock text-[10px]"></i> Confirm & Book`;
+            }
+            showError(response.error?.description || "Payment failed. Please try again.");
+        });
+
+        razorpay.open();
+    }
+
+    async function verifyRazorpayPayment(bookingId, paymentResponse) {
+        const button = document.getElementById("confirmBookingButton");
+        if (button) {
+            button.disabled = true;
+            button.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Verifying Payment...`;
+        }
+
+        const response = await fetch("/booking/verify-razorpay-payment/", {
+            method: "POST",
+            credentials: "same-origin",
+            headers: {
+                "Content-Type": "application/json",
+                "X-CSRFToken": getCSRFToken()
+            },
+            body: JSON.stringify({
+                booking_id: bookingId,
+                razorpay_payment_id: paymentResponse.razorpay_payment_id,
+                razorpay_order_id: paymentResponse.razorpay_order_id,
+                razorpay_signature: paymentResponse.razorpay_signature
+            })
+        });
+
+        const data = await response.json();
+        if (!response.ok) {
+            throw new Error(data.detail || data.error || "Payment verification failed.");
+        }
+
+        showSuccess(`Payment successful. Booking ${bookingId} is confirmed.`);
+        if (button) button.innerHTML = `<i class="fas fa-check"></i> Payment Successful`;
+
+        setTimeout(() => {
+            window.location.href = `/booking/success/${encodeURIComponent(bookingId)}/`;
+        }, 1200);
+    }
+
+    form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        createBooking();
+    });
+
+    const extraGuestInput = document.getElementById("extra_guest_count");
+    if (extraGuestInput) {
+        extraGuestInput.addEventListener("input", calculateBookingTotal);
+    }
+
+    document.querySelectorAll('input[name="payment_method"]').forEach(radio => {
+        radio.addEventListener("change", calculateBookingTotal);
+    });
+
+    // Initial setup
+    updateProgress(1);
+    renderPopupCalendar(popupMonth, popupYear);
+    if (typeof window.loadBookedDates === "function") {
+        window.loadBookedDates();
+    }
+});
+</script>
+
+<style>
+    .scrollbar-hide::-webkit-scrollbar {
+        display: none;
+    }
+    .scrollbar-hide {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+    #galleryModal img {
+        user-select: none;
+        -webkit-user-drag: none;
+    }
+    #mobileGalleryContainer {
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+    }
+    #modalImage {
+        transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+</style>
+{% endblock %}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

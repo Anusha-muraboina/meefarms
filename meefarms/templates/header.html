@@ -1,0 +1,392 @@
+{% load static %}
+
+<!-- ================================================= -->
+<!-- HR FARM STAYS — REDESIGNED NAVIGATION BAR         -->
+<!-- Save as: templates/includes/navbar.html           -->
+<!-- ================================================= -->
+
+<style>
+  #mainNavbar {
+    z-index: 9999;
+    transition: background-color 280ms cubic-bezier(0.16, 1, 0.3, 1),
+                border-color 280ms cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 280ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  #mainNavbar.navbar-scrolled {
+    background-color: rgba(250, 250, 249, 0.96);
+    border-bottom-color: rgba(231, 229, 228, 0.95);
+    box-shadow: 0 8px 30px -18px rgba(20, 54, 43, 0.22);
+  }
+
+  /* Subtle underline hover transition for nav links */
+  .hr-nav-link {
+    position: relative;
+    padding-bottom: 2px;
+  }
+  .hr-nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -2px;
+    height: 1px;
+    background-color: #C86D2D;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .hr-nav-link:hover::after,
+  .hr-nav-link:focus-visible::after {
+    transform: scaleX(1);
+  }
+
+  /* Mobile Drawer */
+  #mobileMenu {
+    display: none;
+    width: 100%;
+    position: relative;
+    z-index: 10000;
+  }
+  #mobileMenu.mobile-menu-open {
+    display: block;
+    animation: mobileDrawerIn 240ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  @keyframes mobileDrawerIn {
+    from {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  #userDropdown {
+    transition: opacity 180ms ease, transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  #menuButton {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  @media (min-width: 768px) {
+    #mobileMenu {
+      display: none !important;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #mainNavbar,
+    .hr-nav-link::after,
+    #mobileMenu.mobile-menu-open,
+    #userDropdown {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+</style>
+
+<nav
+  id="mainNavbar"
+  class="fixed top-0 left-0 w-full bg-[#FAFAF9]/92 backdrop-blur-md border-b border-stone-200/70"
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <!-- Three-Zone Single-Row Header -->
+    <div class="h-20 flex items-center justify-between gap-8">
+
+      <!-- ZONE 1: Brand Wordmark / Logo -->
+      <a
+        href="{% url 'home' %}"
+        class="flex items-center gap-3 shrink-0 whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-[#14362B] rounded-sm"
+      >
+        <img
+          src="{% static 'images/HR_Farm_Stays_PNG.png' %}"
+          alt="HR Farm Stays"
+          class="h-12 w-auto object-contain"
+          onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+        >
+        <span class="hidden font-serif text-2xl font-semibold tracking-tight text-[#14362B] whitespace-nowrap">
+          MeeFarm
+        </span>
+      </a>
+
+      <!-- ZONE 2: Clean Single-Line Navigation Links -->
+      <div class="hidden md:flex items-center gap-7 lg:gap-8">
+        <a href="{% url 'home' %}"
+           class="hr-nav-link text-[13px] font-medium tracking-wide text-stone-700 hover:text-[#14362B] transition-colors whitespace-nowrap shrink-0">
+          Home
+        </a>
+        <a href="{% url 'home' %}#experiences"
+           class="hr-nav-link text-[13px] font-medium tracking-wide text-stone-700 hover:text-[#14362B] transition-colors whitespace-nowrap shrink-0">
+          Experiences
+        </a>
+        <a href="{% url 'home' %}#about"
+           class="hr-nav-link text-[13px] font-medium tracking-wide text-stone-700 hover:text-[#14362B] transition-colors whitespace-nowrap shrink-0">
+          About
+        </a>
+        <a href="{% url 'home' %}#reviews"
+           class="hr-nav-link text-[13px] font-medium tracking-wide text-stone-700 hover:text-[#14362B] transition-colors whitespace-nowrap shrink-0">
+          Reviews
+        </a>
+        <a href="{% url 'home' %}#contact"
+           class="hr-nav-link text-[13px] font-medium tracking-wide text-stone-700 hover:text-[#14362B] transition-colors whitespace-nowrap shrink-0">
+          Contact
+        </a>
+        <a href="{% url 'blog:blog_list' %}"
+           class="hr-nav-link text-[13px] font-medium tracking-wide text-stone-700 hover:text-[#14362B] transition-colors whitespace-nowrap shrink-0">
+          Blog
+        </a>
+      </div>
+
+      <!-- ZONE 3: Single Primary Action / Authenticated Account -->
+      <div class="hidden md:flex items-center shrink-0">
+        {% if user.is_authenticated %}
+          <div class="relative">
+            <button
+              id="userDropdownButton"
+              type="button"
+              aria-haspopup="true"
+              aria-expanded="false"
+              class="flex items-center gap-2.5 pl-1.5 pr-3.5 py-1.5 rounded-full border border-stone-200 bg-white hover:border-[#14362B]/40 text-sm font-medium text-stone-800 transition-colors whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#14362B]"
+            >
+              <span class="w-8 h-8 rounded-full bg-[#14362B] text-white flex items-center justify-center text-xs font-semibold uppercase">
+                {{ user.username|first }}
+              </span>
+              <span class="max-w-[120px] truncate">{{ user.username }}</span>
+              <i id="userDropdownIcon" class="fas fa-chevron-down text-[10px] text-stone-500 transition-transform duration-200"></i>
+            </button>
+
+            <!-- Dropdown Menu -->
+            <div
+              id="userDropdown"
+              class="hidden absolute right-0 mt-3 w-56 bg-white rounded-xl border border-stone-200/90 shadow-xl overflow-hidden z-50"
+            >
+              <div class="px-4 py-3 border-b border-stone-100 bg-stone-50/70">
+                <p class="text-[11px] text-stone-500">Signed in as</p>
+                <p class="text-sm font-semibold text-[#14362B] truncate">{{ user.username }}</p>
+              </div>
+
+              <div class="py-1.5">
+                <a href="{% url 'profile' %}"
+                   class="flex items-center gap-3 px-4 py-2.5 text-sm text-stone-700 hover:bg-stone-50 hover:text-[#14362B] transition-colors">
+                  <i class="fas fa-user w-4 text-stone-400"></i>
+                  My Profile
+                </a>
+                <a href="{% url 'user-booking-list' %}"
+                   class="flex items-center gap-3 px-4 py-2.5 text-sm text-stone-700 hover:bg-stone-50 hover:text-[#14362B] transition-colors">
+                  <i class="fas fa-calendar-check w-4 text-stone-400"></i>
+                  My Bookings
+                </a>
+              </div>
+
+              <div class="border-t border-stone-100 py-1.5">
+                <form method="POST" action="{% url 'logout-api' %}">
+                  {% csrf_token %}
+                  <button
+                    type="submit"
+                    class="w-full flex items-center gap-3 px-4 py-2.5 text-sm text-red-600 hover:bg-red-50 transition-colors text-left"
+                  >
+                    <i class="fas fa-sign-out-alt w-4"></i>
+                    Logout
+                  </button>
+                </form>
+              </div>
+            </div>
+          </div>
+        {% else %}
+          <a
+            href="{% url 'login' %}"
+            class="inline-flex items-center justify-center px-5 py-2.5 rounded-sm bg-[#14362B] hover:bg-[#C86D2D] text-white text-[13px] font-medium tracking-wide transition-colors whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#14362B] focus-visible:ring-offset-2"
+          >
+            Login
+          </a>
+        {% endif %}
+      </div>
+
+      <!-- Mobile Menu Toggle -->
+      <button
+        type="button"
+        id="menuButton"
+        class="md:hidden flex items-center justify-center w-11 h-11 rounded-sm border border-stone-200 bg-white text-[#14362B] hover:bg-stone-100 transition-colors"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="mobileMenu"
+      >
+        <i id="menuIcon" class="fas fa-bars text-base"></i>
+      </button>
+
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileMenu" class="pb-5">
+      <div class="bg-white border border-stone-200 rounded-xl p-5 shadow-lg">
+        <div class="flex flex-col divide-y divide-stone-100">
+          <a href="{% url 'home' %}" class="py-3 text-sm font-medium text-stone-800 hover:text-[#14362B] transition-colors">
+            Home
+          </a>
+          <a href="{% url 'home' %}#experiences" class="py-3 text-sm font-medium text-stone-800 hover:text-[#14362B] transition-colors">
+            Experiences
+          </a>
+          <a href="{% url 'home' %}#about" class="py-3 text-sm font-medium text-stone-800 hover:text-[#14362B] transition-colors">
+            About
+          </a>
+          <a href="{% url 'home' %}#reviews" class="py-3 text-sm font-medium text-stone-800 hover:text-[#14362B] transition-colors">
+            Reviews
+          </a>
+          <a href="{% url 'home' %}#contact" class="py-3 text-sm font-medium text-stone-800 hover:text-[#14362B] transition-colors">
+            Contact
+          </a>
+          <a href="{% url 'blog:blog_list' %}" class="py-3 text-sm font-medium text-stone-800 hover:text-[#14362B] transition-colors">
+            Blog
+          </a>
+        </div>
+
+        {% if user.is_authenticated %}
+          <div class="mt-4 pt-4 border-t border-stone-200">
+            <div class="flex items-center gap-3 mb-3">
+              <span class="w-10 h-10 rounded-full bg-[#14362B] text-white flex items-center justify-center text-sm font-semibold uppercase shrink-0">
+                {{ user.username|first }}
+              </span>
+              <div class="min-w-0">
+                <p class="text-[11px] text-stone-500">Welcome back</p>
+                <p class="text-sm font-semibold text-stone-900 truncate">{{ user.username }}</p>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-1">
+              <a href="{% url 'profile' %}" class="flex items-center gap-3 py-2.5 text-sm text-stone-700 hover:text-[#14362B]">
+                <i class="fas fa-user w-4 text-stone-400"></i>
+                My Profile
+              </a>
+              <a href="{% url 'user-booking-list' %}" class="flex items-center gap-3 py-2.5 text-sm text-stone-700 hover:text-[#14362B]">
+                <i class="fas fa-calendar-check w-4 text-stone-400"></i>
+                My Bookings
+              </a>
+              <form method="POST" action="{% url 'logout-api' %}">
+                {% csrf_token %}
+                <button type="submit" class="w-full flex items-center gap-3 py-2.5 text-sm text-red-600 hover:text-red-700 text-left">
+                  <i class="fas fa-sign-out-alt w-4"></i>
+                  Logout
+                </button>
+              </form>
+            </div>
+          </div>
+        {% else %}
+          <div class="mt-5 pt-4 border-t border-stone-200 grid grid-cols-2 gap-3">
+            <a href="{% url 'login' %}"
+               class="text-center py-2.5 px-4 rounded-sm border border-stone-300 text-sm font-medium text-stone-800 hover:border-[#14362B] transition-colors">
+              Login
+            </a>
+            <a href="{% url 'register' %}"
+               class="text-center py-2.5 px-4 rounded-sm bg-[#14362B] hover:bg-[#C86D2D] text-white text-sm font-medium transition-colors">
+              Book Your Stay
+            </a>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+
+  </div>
+</nav>
+
+<script>
+(function () {
+  function initNavbar() {
+    const navbar = document.getElementById("mainNavbar");
+    const menuButton = document.getElementById("menuButton");
+    const mobileMenu = document.getElementById("mobileMenu");
+    const menuIcon = document.getElementById("menuIcon");
+    const userDropdownButton = document.getElementById("userDropdownButton");
+    const userDropdown = document.getElementById("userDropdown");
+    const userDropdownIcon = document.getElementById("userDropdownIcon");
+
+    function closeMobileMenu() {
+      if (!mobileMenu || !menuIcon || !menuButton) return;
+      mobileMenu.classList.remove("mobile-menu-open");
+      menuIcon.classList.remove("fa-times");
+      menuIcon.classList.add("fa-bars");
+      menuButton.setAttribute("aria-expanded", "false");
+    }
+
+    function openMobileMenu() {
+      if (!mobileMenu || !menuIcon || !menuButton) return;
+      mobileMenu.classList.add("mobile-menu-open");
+      menuIcon.classList.remove("fa-bars");
+      menuIcon.classList.add("fa-times");
+      menuButton.setAttribute("aria-expanded", "true");
+    }
+
+    function closeUserDropdown() {
+      if (!userDropdown || !userDropdownButton) return;
+      userDropdown.classList.add("hidden");
+      userDropdownButton.setAttribute("aria-expanded", "false");
+      if (userDropdownIcon) userDropdownIcon.classList.remove("rotate-180");
+    }
+
+    if (menuButton && mobileMenu) {
+      menuButton.addEventListener("click", function (event) {
+        event.preventDefault();
+        event.stopPropagation();
+        if (mobileMenu.classList.contains("mobile-menu-open")) {
+          closeMobileMenu();
+        } else {
+          openMobileMenu();
+        }
+      });
+
+      mobileMenu.querySelectorAll("a").forEach(function (link) {
+        link.addEventListener("click", closeMobileMenu);
+      });
+
+      window.addEventListener("resize", function () {
+        if (window.innerWidth >= 768) closeMobileMenu();
+      });
+    }
+
+    if (userDropdownButton && userDropdown) {
+      userDropdownButton.addEventListener("click", function (event) {
+        event.preventDefault();
+        event.stopPropagation();
+        const isClosed = userDropdown.classList.contains("hidden");
+        userDropdown.classList.toggle("hidden", !isClosed);
+        userDropdownButton.setAttribute("aria-expanded", isClosed ? "true" : "false");
+        if (userDropdownIcon) userDropdownIcon.classList.toggle("rotate-180", isClosed);
+      });
+    }
+
+    document.addEventListener("click", function (event) {
+      if (mobileMenu && menuButton && !mobileMenu.contains(event.target) && !menuButton.contains(event.target)) {
+        closeMobileMenu();
+      }
+      if (userDropdown && userDropdownButton && !userDropdown.contains(event.target) && !userDropdownButton.contains(event.target)) {
+        closeUserDropdown();
+      }
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") {
+        closeMobileMenu();
+        closeUserDropdown();
+      }
+    });
+
+    function updateNavbarScroll() {
+      if (!navbar) return;
+      navbar.classList.toggle("navbar-scrolled", window.scrollY > 24);
+    }
+
+    window.addEventListener("scroll", updateNavbarScroll, { passive: true });
+    updateNavbarScroll();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initNavbar);
+  } else {
+    initNavbar();
+  }
+})();
+</script>

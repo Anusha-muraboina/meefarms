@@ -1,0 +1,815 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+
+<!-- ================================================= -->
+<!-- MAIN -->
+<!-- ================================================= -->
+
+<div
+    class="max-w-5xl
+           mx-auto
+           px-4
+           sm:px-6
+           lg:px-8
+           py-10
+           sm:py-14"
+>
+
+
+    <!-- PAGE HEADER -->
+
+    {% comment %} <div class="mb-8">
+
+        <p
+            class="text-sm
+                   font-semibold
+                   text-brand-orange
+                   uppercase
+                   tracking-wider"
+        >
+            Account
+        </p>
+
+
+        <h1
+            class="text-3xl
+                   sm:text-4xl
+                   font-bold
+                   text-stone-900
+                   mt-1"
+        >
+            My Profile
+        </h1>
+
+
+        <p
+            class="text-stone-500
+                   mt-2"
+        >
+            Manage your personal information and profile.
+        </p>
+
+    </div> {% endcomment %}
+
+
+
+    <!-- ================================================= -->
+    <!-- MESSAGES -->
+    <!-- ================================================= -->
+
+    {% if messages %}
+
+        <div class="space-y-3 mb-6">
+
+            {% for message in messages %}
+
+                <div
+                    class="
+                        flex
+                        items-center
+                        gap-3
+                        px-4
+                        py-3
+                        rounded-xl
+
+                        {% if message.tags == 'success' %}
+                            bg-green-50
+                            text-green-700
+                            border
+                            border-green-200
+                        {% else %}
+                            bg-red-50
+                            text-red-700
+                            border
+                            border-red-200
+                        {% endif %}
+                    "
+                >
+
+                    {% if message.tags == "success" %}
+
+                        <i class="fas fa-circle-check"></i>
+
+                    {% else %}
+
+                        <i class="fas fa-circle-exclamation"></i>
+
+                    {% endif %}
+
+
+                    <span class="text-sm font-medium">
+
+                        {{ message }}
+
+                    </span>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% endif %}
+
+
+
+    <!-- ================================================= -->
+    <!-- PROFILE CARD -->
+    <!-- ================================================= -->
+
+    <div
+        class="bg-white
+               rounded-3xl
+               shadow-sm
+               border
+               border-stone-200
+               overflow-hidden"
+    >
+
+
+        <!-- TOP PROFILE -->
+
+        <div
+            class="bg-gradient-to-r
+                   from-brand-green
+                   to-green-800
+                   px-6
+                   sm:px-10
+                   py-8"
+        >
+
+            <div
+                class="flex
+                       flex-col
+                       sm:flex-row
+                       sm:items-center
+                       gap-5"
+            >
+
+
+                <!-- PROFILE IMAGE -->
+
+                <div
+                    class="relative
+                           w-24
+                           h-24
+                           flex-shrink-0"
+                >
+
+                    {% if profile_user.profile_image %}
+
+                        <img
+                            id="profilePreview"
+                            src="{{ profile_user.profile_image.url }}"
+                            alt="{{ profile_user.username }}"
+                            class="w-24
+                                   h-24
+                                   rounded-full
+                                   object-cover
+                                   border-4
+                                   border-white
+                                   shadow-lg"
+                        >
+
+                    {% else %}
+
+                        <div
+                            id="profilePlaceholder"
+                            class="w-24
+                                   h-24
+                                   rounded-full
+                                   bg-white
+                                   text-brand-green
+                                   flex
+                                   items-center
+                                   justify-center
+                                   text-3xl
+                                   font-bold
+                                   border-4
+                                   border-white
+                                   shadow-lg
+                                   uppercase"
+                        >
+
+                            {{ profile_user.username|first }}
+
+                        </div>
+
+                    {% endif %}
+
+
+                    <!-- Camera -->
+
+                    <label
+                        for="profile_image"
+                        class="absolute
+                               bottom-0
+                               right-0
+                               w-9
+                               h-9
+                               rounded-full
+                               bg-brand-orange
+                               text-white
+                               flex
+                               items-center
+                               justify-center
+                               cursor-pointer
+                               border-2
+                               border-white
+                               hover:bg-orange-700
+                               transition
+                               shadow-md"
+                    >
+
+                        <i class="fas fa-camera text-sm"></i>
+
+                    </label>
+
+                </div>
+
+
+
+                <!-- USER INFO -->
+
+                <div>
+
+                    <h2
+                        class="text-2xl
+                               font-bold
+                               text-white"
+                    >
+
+                        {{ profile_user.username }}
+
+                    </h2>
+
+
+                    <p
+                        class="text-green-100
+                               mt-1"
+                    >
+
+                        {{ profile_user.email }}
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ================================================= -->
+        <!-- FORM -->
+        <!-- ================================================= -->
+
+        <form
+            method="POST"
+            enctype="multipart/form-data"
+            class="p-6 sm:p-10"
+        >
+
+            {% csrf_token %}
+
+
+            <!-- IMAGE INPUT -->
+
+            <input
+                type="file"
+                id="profile_image"
+                name="profile_image"
+                accept="image/*"
+                class="hidden"
+            >
+
+            <!-- SECTION TITLE -->
+
+            <div class="mb-6">
+
+                <h3
+                    class="text-xl
+                           font-bold
+                           text-stone-900"
+                >
+
+                    Personal Information
+
+                </h3>
+
+
+                <p
+                    class="text-sm
+                           text-stone-500
+                           mt-1"
+                >
+
+                    Update your account information below.
+
+                </p>
+
+            </div>
+
+
+
+            <!-- FIELDS -->
+
+            <div
+                class="grid
+                       grid-cols-1
+                       md:grid-cols-2
+                       gap-6"
+            >
+
+
+                <!-- USERNAME -->
+
+                <div>
+
+                    <label
+                        for="username"
+                        class="block
+                               text-sm
+                               font-semibold
+                               text-stone-700
+                               mb-2"
+                    >
+
+                        Username
+
+                    </label>
+
+
+                    <div class="relative">
+
+                        <span
+                            class="absolute
+                                   left-4
+                                   top-1/2
+                                   -translate-y-1/2
+                                   text-stone-400"
+                        >
+
+                            <i class="fas fa-user"></i>
+
+                        </span>
+
+
+                        <input
+                            type="text"
+                            id="username"
+                            name="username"
+                            value="{{ profile_user.username }}"
+                            required
+                            class="w-full
+                                   pl-11
+                                   pr-4
+                                   py-3.5
+                                   rounded-xl
+                                   border
+                                   border-stone-200
+                                   bg-stone-50
+                                   focus:bg-white
+                                   focus:border-brand-green
+                                   focus:ring-2
+                                   focus:ring-brand-green/20
+                                   outline-none
+                                   transition"
+                        >
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- EMAIL -->
+
+                <div>
+
+                    <label
+                        for="email"
+                        class="block
+                               text-sm
+                               font-semibold
+                               text-stone-700
+                               mb-2"
+                    >
+
+                        Email Address
+
+                    </label>
+
+
+                    <div class="relative">
+                        <span
+                            class="absolute
+                                   left-4
+                                   top-1/2
+                                   -translate-y-1/2
+                                   text-stone-400"
+                        >
+                            <i class="fas fa-envelope"></i>
+
+                        </span>
+
+
+                        <input
+                            type="email"
+                            id="email"
+                            value="{{ profile_user.email }}"
+                            disabled
+                            class="w-full
+                                   pl-11
+                                   pr-4
+                                   py-3.5
+                                   rounded-xl
+                                   border
+                                   border-stone-200
+                                   bg-stone-100
+                                   text-stone-500
+                                   cursor-not-allowed"
+                        >
+
+                    </div>
+
+
+                    <p
+                        class="text-xs
+                               text-stone-400
+                               mt-2"
+                    >
+
+                        Email address cannot be changed here.
+
+                    </p>
+
+                </div>
+
+
+
+                <!-- PHONE -->
+
+                <div>
+
+                    <label
+                        for="phone_number"
+                        class="block
+                               text-sm
+                               font-semibold
+                               text-stone-700
+                               mb-2"
+                    >
+
+                        Phone Number
+
+                    </label>
+
+
+                    <div class="relative">
+
+                        <span
+                            class="absolute
+                                   left-4
+                                   top-1/2
+                                   -translate-y-1/2
+                                   text-stone-400"
+                        >
+
+                            <i class="fas fa-phone"></i>
+
+                        </span>
+
+
+                        <input
+                            type="tel"
+                            id="phone_number"
+                            name="phone_number"
+                            value="{{ profile_user.phone_number|default:'' }}"
+                            maxlength="15"
+                            placeholder="Enter phone number"
+                            class="w-full
+                                   pl-11
+                                   pr-4
+                                   py-3.5
+                                   rounded-xl
+                                   border
+                                   border-stone-200
+                                   bg-stone-50
+                                   focus:bg-white
+                                   focus:border-brand-green
+                                   focus:ring-2
+                                   focus:ring-brand-green/20
+                                   outline-none
+                                   transition"
+                        >
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- MEMBER SINCE -->
+
+                <div>
+
+                    <label
+                        class="block
+                               text-sm
+                               font-semibold
+                               text-stone-700
+                               mb-2"
+                    >
+
+                        Member Since
+
+                    </label>
+
+
+                    <div
+                        class="flex
+                               items-center
+                               gap-3
+                               px-4
+                               py-3.5
+                               rounded-xl
+                               border
+                               border-stone-200
+                               bg-stone-100
+                               text-stone-600"
+                    >
+
+                        <i
+                            class="fas fa-calendar
+                                   text-brand-green"
+                        ></i>
+
+
+                        <span>
+
+                            {{ profile_user.date_joined|date:"d M Y" }}
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- ================================================= -->
+            <!-- IMAGE INFORMATION -->
+            <!-- ================================================= -->
+
+            <div
+                id="imageName"
+                class="hidden
+                       mt-6
+                       bg-green-50
+                       border
+                       border-green-200
+                       rounded-xl
+                       px-4
+                       py-3
+                       text-sm
+                       text-green-700"
+            >
+
+                <i class="fas fa-image mr-2"></i>
+
+                <span id="selectedImageName"></span>
+
+            </div>
+
+
+
+            <!-- ================================================= -->
+            <!-- ACTIONS -->
+            <!-- ================================================= -->
+
+            <div
+                class="mt-8
+                       pt-6
+                       border-t
+                       border-stone-100
+                       flex
+                       flex-col
+                       sm:flex-row
+                       gap-3
+                       sm:justify-end"
+            >
+
+                <a
+                    href="{% url 'home' %}"
+                    class="px-6
+                           py-3.5
+                           rounded-xl
+                           border
+                           border-stone-200
+                           text-stone-600
+                           font-semibold
+                           text-center
+                           hover:bg-stone-50
+                           transition"
+                >
+
+                    Cancel
+
+                </a>
+
+
+                <button
+                    type="submit"
+                    class="px-7
+                           py-3.5
+                           rounded-xl
+                           bg-brand-green
+                           text-white
+                           font-semibold
+                           hover:bg-green-800
+                           transition
+                           shadow-lg
+                           shadow-green-900/20"
+                >
+
+                    <i class="fas fa-save mr-2"></i>
+
+                    Save Changes
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+
+
+    <!-- ================================================= -->
+    <!-- ACCOUNT INFORMATION -->
+    <!-- ================================================= -->
+
+    <div
+        class="mt-6
+               bg-white
+               rounded-2xl
+               border
+               border-stone-200
+               p-6"
+    >
+
+        <div
+            class="flex
+                   items-start
+                   gap-4"
+        >
+
+            <div
+                class="w-11
+                       h-11
+                       rounded-xl
+                       bg-green-50
+                       text-brand-green
+                       flex
+                       items-center
+                       justify-center
+                       flex-shrink-0"
+            >
+
+                <i class="fas fa-shield-halved"></i>
+
+            </div>
+
+
+            <div>
+
+                <h3
+                    class="font-semibold
+                           text-stone-900"
+                >
+
+                    Your account is secure
+
+                </h3>
+
+
+                <p
+                    class="text-sm
+                           text-stone-500
+                           mt-1"
+                >
+
+                    Your email is used to securely identify your account.
+                    Contact support if you need to change your email address.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- ================================================= -->
+<!-- IMAGE PREVIEW -->
+<!-- ================================================= -->
+
+<script>
+
+const imageInput =
+    document.getElementById("profile_image");
+
+const profilePreview =
+    document.getElementById("profilePreview");
+
+const profilePlaceholder =
+    document.getElementById("profilePlaceholder");
+
+const imageName =
+    document.getElementById("imageName");
+
+const selectedImageName =
+    document.getElementById("selectedImageName");
+
+
+if (imageInput) {
+
+    imageInput.addEventListener(
+        "change",
+        function () {
+
+            const file = this.files[0];
+
+            if (!file) {
+                return;
+            }
+
+
+            /* Show filename */
+
+            if (imageName && selectedImageName) {
+
+                selectedImageName.textContent =
+                    file.name;
+
+                imageName.classList.remove("hidden");
+
+            }
+
+
+            /* Preview */
+
+            const reader =
+                new FileReader();
+
+
+            reader.onload = function (event) {
+
+                if (profilePreview) {
+
+                    profilePreview.src =
+                        event.target.result;
+
+                } else if (profilePlaceholder) {
+
+                    profilePlaceholder.outerHTML = `
+
+                        <img
+                            id="profilePreview"
+                            src="${event.target.result}"
+                            class="w-24
+                                   h-24
+                                   rounded-full
+                                   object-cover
+                                   border-4
+                                   border-white
+                                   shadow-lg"
+                        >
+
+                    `;
+
+                }
+
+            };
+
+
+            reader.readAsDataURL(file);
+
+        }
+    );
+
+}
+
+</script>
+{% endblock %}

@@ -1,0 +1,361 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="min-h-screen pt-28 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-[#fbfbfa] via-[#f3f2eb] to-[#e8e6dc] flex items-center justify-center px-4 py-12 relative overflow-hidden">
+
+    <!-- Decorative Organic Ambient Background Glows -->
+    <div class="absolute -top-40 -left-40 w-96 h-96 bg-[#2d4a36]/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-40 -right-40 w-96 h-96 bg-[#f58c22]/10 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="w-full max-w-5xl relative z-10">
+
+        <div class="bg-white/90 backdrop-blur-xl rounded-[35px] overflow-hidden shadow-[0_30px_90px_rgba(45,74,54,0.12)] border border-white/80 grid lg:grid-cols-2">
+
+            <!-- IMAGE PANEL -->
+            <div class="relative hidden lg:block min-h-[680px] overflow-hidden group">
+
+                <img
+                    src="https://images.unsplash.com/photo-1473445361085-b9a07f55608b?auto=format&fit=crop&w=1200&q=90"
+                    class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+                    alt="Nature Sanctuary"
+                >
+
+                <div class="absolute inset-0 bg-gradient-to-t from-[#142218] via-[#2d4a36]/50 to-transparent"></div>
+
+                <!-- Floating Trust Badge -->
+                <div class="absolute top-8 left-8 inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white text-xs font-medium tracking-wide">
+                    <span class="w-2 h-2 rounded-full bg-[#f58c22] animate-pulse"></span>
+                    Verified Eco-Luxury Sanctuary
+                </div>
+
+                <div class="absolute bottom-0 p-12 text-white">
+
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#f58c22] to-[#d97311] flex items-center justify-center mb-6 shadow-lg shadow-[#f58c22]/30">
+                        <i class="fa-solid fa-leaf text-2xl text-white"></i>
+                    </div>
+
+                    <h1 class="font-serif text-5xl leading-tight tracking-tight">
+                        Your next
+                        <span class="text-[#f58c22] italic font-normal">
+                            escape
+                        </span>
+                        <br>starts here.
+                    </h1>
+
+                    <p class="mt-5 text-white/80 leading-relaxed max-w-md font-light text-sm sm:text-base">
+                        Login to manage your stays, discover new curated destinations and create unforgettable memories in nature.
+                    </p>
+
+                    <!-- Mini Testimonial / Rating Pill -->
+                    <div class="mt-8 flex items-center gap-4 pt-6 border-t border-white/15">
+                        <div class="flex -space-x-2">
+                            <img class="w-8 h-8 rounded-full border-2 border-[#18291d]" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80" alt="Guest">
+                            <img class="w-8 h-8 rounded-full border-2 border-[#18291d]" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=100&q=80" alt="Guest">
+                            <img class="w-8 h-8 rounded-full border-2 border-[#18291d]" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=100&q=80" alt="Guest">
+                        </div>
+                        <div class="text-xs text-white/90">
+                            <span class="font-semibold text-white">4.9/5.0</span> from over 2,000 nature lovers
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- FORM PANEL -->
+            <div class="md:p-8 p-3 pt-16 sm:p-12 lg:p-14 flex items-center bg-white">
+
+                <div class="w-full max-w-md mx-auto">
+
+                    {% comment %} <div class="lg:hidden flex justify-center mb-6">
+                        <div class="w-14 h-14 rounded-2xl bg-[#2d4a36] text-white flex items-center justify-center shadow-lg shadow-[#2d4a36]/20">
+                            <i class="fa-solid fa-leaf text-xl"></i>
+                        </div>
+                    </div>
+ {% endcomment %}
+
+                    <div class="text-center mb-8">
+                        <span class="inline-block px-3.5 py-1.5 rounded-full bg-[#f58c22]/10 text-[#f58c22] text-[11px] font-bold uppercase tracking-[0.2em] mb-3">
+                            Welcome Back
+                        </span>
+                        <h1 class="font-serif text-xl md:text-3xl sm:text-4xl text-[#1e3324] tracking-tight">
+                            Sign in to your account
+                        </h1>
+                        {% comment %} <p class="text-gray-500 text-sm mt-2">
+                            Enter your credentials to access HR Farm Stays.
+                        </p> {% endcomment %}
+                    </div>
+
+
+                    <div
+                        id="loginMessage"
+                        class="hidden mb-6 rounded-2xl px-4 py-3.5 text-sm transition-all duration-300"
+                    ></div>
+
+
+                    <form id="loginForm" class="space-y-5">
+
+                        {% csrf_token %}
+
+                        <!-- EMAIL -->
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-[#334438] mb-2">
+                                Email address
+                            </label>
+                            <div class="relative group">
+                                <span class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-gray-400 group-focus-within:text-[#2d4a36] transition-colors">
+                                    <i class="fa-regular fa-envelope"></i>
+                                </span>
+                                <input
+                                    type="email"
+                                    id="email"
+                                    name="email"
+                                    class="w-full h-14 rounded-2xl border border-gray-200 bg-[#f8f8f5] pl-11 pr-5 text-gray-800 text-sm outline-none focus:bg-white focus:border-[#2d4a36] focus:ring-4 focus:ring-[#2d4a36]/10 transition-all duration-200"
+                                    placeholder="you@example.com"
+                                    required
+                                >
+                            </div>
+                        </div>
+
+
+                        <!-- PASSWORD -->
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <label class="text-xs font-bold uppercase tracking-wider text-[#334438]">
+                                    Password
+                                </label>
+                                <a
+                                    href="{% url 'forgot-password' %}"
+                                    class="text-xs font-semibold text-[#f58c22] hover:text-[#d97311] transition-colors"
+                                >
+                                    Forgot password?
+                                </a>
+                            </div>
+                            <div class="relative group">
+                                <span class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-gray-400 group-focus-within:text-[#2d4a36] transition-colors">
+                                    <i class="fa-regular fa-lock"></i>
+                                </span>
+                                <input
+                                    type="password"
+                                    id="password"
+                                    name="password"
+                                    class="w-full h-14 rounded-2xl border border-gray-200 bg-[#f8f8f5] pl-11 pr-12 text-gray-800 text-sm outline-none focus:bg-white focus:border-[#2d4a36] focus:ring-4 focus:ring-[#2d4a36]/10 transition-all duration-200"
+                                    placeholder="Enter your password"
+                                    required
+                                >
+                                <button
+                                    type="button"
+                                    onclick="toggleLoginPassword(this)"
+                                    class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 p-2 transition-colors focus:outline-none"
+                                    aria-label="Toggle password visibility"
+                                >
+                                    <i class="fa-regular fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+
+
+                        <button
+                            type="submit"
+                            id="loginBtn"
+                            class="w-full h-14 mt-2 rounded-2xl bg-[#2d4a36] hover:bg-[#203827] active:scale-[0.99] text-white font-semibold text-sm shadow-xl shadow-[#2d4a36]/20 transition-all duration-200 flex items-center justify-center cursor-pointer"
+                        >
+                            <i class="fa-solid fa-arrow-right-to-bracket mr-2.5"></i>
+                            Sign In
+                        </button>
+
+                    </form>
+
+
+                    <div class="flex items-center gap-4 my-7">
+                        <div class="h-px bg-gray-100 flex-1"></div>
+                        <span class="text-[11px] font-bold tracking-widest text-gray-400">
+                            OR
+                        </span>
+                        <div class="h-px bg-gray-100 flex-1"></div>
+                    </div>
+
+
+                    <p class="text-center text-sm text-gray-500">
+                        New to HR Farm Stays?
+                        <a
+                            href="{% url 'register' %}"
+                            class="font-bold text-[#f58c22] hover:underline ml-1"
+                        >
+                            Create an account
+                        </a>
+
+
+                          <a
+                            href="/"
+                            class="inline-flex items-center text-xs font-semibold text-gray-400 hover:text-[#2d4a36] transition-colors"
+                        >
+                            <i class="fa-solid fa-arrow-left mr-1.5"></i>
+                            Back to home website
+                        </a>
+                    </p>
+
+
+                    {% comment %} <div class="text-center mt-8 pt-6 border-t border-gray-100">
+                        <a
+                            href="/"
+                            class="inline-flex items-center text-xs font-semibold text-gray-400 hover:text-[#2d4a36] transition-colors"
+                        >
+                            <i class="fa-solid fa-arrow-left mr-1.5"></i>
+                            Back to home website
+                        </a>
+                    </div> {% endcomment %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+function toggleLoginPassword(button) {
+
+    const input = document.getElementById("password");
+    const icon = button.querySelector("i");
+
+    if (input.type === "password") {
+
+        input.type = "text";
+
+        icon.classList.remove("fa-eye");
+        icon.classList.add("fa-eye-slash");
+
+    } else {
+
+        input.type = "password";
+
+        icon.classList.remove("fa-eye-slash");
+        icon.classList.add("fa-eye");
+
+    }
+
+}
+
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const form = document.getElementById("loginForm");
+    const button = document.getElementById("loginBtn");
+    const message = document.getElementById("loginMessage");
+
+    function showMessage(text, success = false) {
+
+        message.classList.remove("hidden");
+
+        message.innerText = text;
+
+        message.className = success
+            ? "mb-6 rounded-2xl px-4 py-3.5 text-sm bg-emerald-50 border border-emerald-200 text-emerald-800 flex items-center gap-2.5 shadow-sm"
+            : "mb-6 rounded-2xl px-4 py-3.5 text-sm bg-rose-50 border border-rose-200 text-rose-800 flex items-center gap-2.5 shadow-sm";
+
+    }
+
+
+    form.addEventListener("submit", async function (e) {
+
+        e.preventDefault();
+
+        const email = document.getElementById("email").value.trim();
+        const password = document.getElementById("password").value;
+
+        button.disabled = true;
+
+        button.innerHTML =
+            '<i class="fa-solid fa-spinner fa-spin mr-2"></i> Signing in...';
+
+        try {
+
+            const response = await fetch(
+                "{% url 'login-api' %}",
+                {
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json",
+
+                        "X-CSRFToken":
+                            document.querySelector(
+                                "[name=csrfmiddlewaretoken]"
+                            ).value
+                    },
+
+                    body: JSON.stringify({
+                        email: email,
+                        password: password
+                    })
+                }
+            );
+
+            const data = await response.json();
+
+            if (!response.ok) {
+
+                let error =
+                    data.error ||
+                    "Invalid email or password.";
+
+                if (data.errors) {
+
+                    error =
+                        Object.values(data.errors)
+                        .flat()
+                        .join(" ");
+
+                }
+
+                showMessage(error);
+                return;
+
+            }
+
+            showMessage(
+                "Login successful. Redirecting...",
+                true
+            );
+
+            setTimeout(function () {
+
+                window.location.href =
+                    data.redirect_url || "/";
+
+            }, 500);
+
+        }
+        catch (error) {
+
+            console.error(error);
+
+            showMessage(
+                "Something went wrong. Please try again."
+            );
+
+        }
+        finally {
+
+            button.disabled = false;
+
+            button.innerHTML =
+                '<i class="fa-solid fa-arrow-right-to-bracket mr-2"></i> Sign In';
+
+        }
+
+    });
+
+});
+
+</script>
+
+{% endblock %}
